@@ -1,0 +1,82 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+*.env
+*.env.*
+!/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credential.*
+*credentials*
+*secret.*
+*secret*.json
+secrets
+secrets.*
+.secrets*
+*api_key*
+*api-key*
+*apikey*
+.netrc
+.npmrc
+.aws/
+id_rsa
+id_ed25519
+
+# Frontend
+node_modules/
+dist/
+
+# Runtime and logs
+runtime/
+*.log
+
+# SQLite databases and sidecars at any depth
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+*.db-mj*
+*.db3-mj*
+*.sqlite-mj*
+*.sqlite3-mj*
+
+# Private acceptance tests
+private/
+private_acceptance/
+tests/private/
+*ground_truth*
+*ground-truth*
+*groundtruth*
+*ground truth*
+*private*answer*
+*acceptance*answer*
+*answer_key*
+*answer-key*
+*answerkey*
+*answer key*
+*expected_outcomes*
+*expected_answers*
+
+# Source assets pending explicit review
+data/sources/
+data/documents/
+*.zip
+
+# Local Word references and Office lock files
+/docs/**/*.docx
+/docs/**/*.doc
+
+# Operating system
+.DS_Store
+Thumbs.db

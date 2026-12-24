@@ -1,0 +1,301 @@
+# Master implementation plan
+
+The [approved V1.0 plan](Revenue_Intelligence_Agent_Lab_Master_Implementation_Plan_V1.0.docx) governs scope. Dependencies below follow its delivery order. Each package requires prior gate evidence and explicit owner approval. Review design before implementation, test against original evidence, review actual failures and checkpoint approved changes. See [progress](BUILD_PROGRESS.md) for live status.
+
+The estimate is 12.5 focused engineer-days, or 15–16 working days with contingency. These are planning figures.
+
+## WP01 Project setup and scope freeze
+
+**Requires** owner-approved standalone scope.
+
+Establish a clean, controlled local development environment, separate from OntoWeave AI.
+
+1. Create the new project workspace and Git repository. Confirm the folder is not inside an unintended repository.
+2. Establish the Python virtual environment and verify required local tools.
+3. Create the agreed folders, .gitignore and .env.example. Keep actual credentials in a local ignored environment file.
+4. Document approved scope, architecture decisions, technology stack, build progress and test approach.
+5. Define model-usage and spending controls. No paid calls at this stage.
+6. Verify staged contents and create the initial local Git checkpoint.
+
+**Exit gate** Environment operational, scope documented and initial Git checkpoint created. Zero model calls.
+
+## WP02 Validate the data foundation
+
+**Requires** WP01.
+
+Reuse the existing generated data rather than regenerating it. Verify SQLite tables and primary/foreign keys. Claim, encounter, remittance and authorization links. Financial amounts. All original PDFs. And configured mappings and fictional payer rules. Derive private expected outcomes independently and record source hashes.
+
+- All ten cases are accounted for.
+- Deliberately absent authorization records and contradictory evidence remain intact.
+- Financial values reconcile with source evidence. Missing values are not zero.
+- Every expected finding has a source row or original PDF page reference.
+
+**Exit gate** Validated and frozen data foundation. Source hashes captured. No model calls.
+
+## WP03 Deterministic tools
+
+**Requires** WP02.
+
+Build and independently test ordinary Python functions before exposing them to agents. Use typed, bounded, read-only access and explicit business rules.
+
+| Category | Tool functions |
+|---|---|
+| Claims and clinical | get_claim(), get_remittance(), get_encounter() |
+| Authorization | get_authorization(), validate_authorization() |
+| Documents | find_documents(), extract_pdf_text(), get_document_page() |
+| Financial | calculate_exposure() |
+| Business rules | get_denial_definition(), get_payer_rules(), validate_recovery_option() |
+| Evidence | assemble_evidence_package() |
+
+**Exit gate** All tools pass independent source-based tests for valid input, invalid IDs, missing information and conflicts.
+
+## WP04 Shared contracts and traceability
+
+**Requires** WP03.
+
+| Contract | Purpose |
+|---|---|
+| AgentTask | Typed task, scope and correlation IDs |
+| AgentResult | Structured findings, status and evidence refs |
+| EvidenceReference | Source record or original PDF page locator |
+| InvestigationState | Shared case information and checkpoints |
+| TraceEvent | Agent, tool, model or human activity |
+| HumanReviewDecision | Approval, rejection or escalation |
+
+Record invocation IDs, input/output references, tool calls, evidence, duration, status, errors and model usage where available. Do not expose private answer keys to the agent or log private model reasoning. Build an independent invocation and comparison harness.
+
+**Exit gate** Invoke any component independently, inspect the persisted trace and compare its result against expected source-derived facts.
+
+## WP05 A02 Claims Intelligence Agent
+
+**Requires** WP04.
+
+Objective. Establish the financial and denial context for a claim.
+
+| Component | Specification |
+|---|---|
+| Trigger | Claim ID |
+| Input | Claim identifier and investigation objective |
+| Approved tools | get_claim(), get_remittance(), get_encounter(), get_denial_definition(), calculate_exposure() |
+| LLM responsibility | Optional interpretation of free-text denials. Use code for known codes and financial calculation. |
+| Structured output | ClaimAssessment: claim_id, denial, financial_measures, exposure, evidence_refs, gaps, recommended_direction |
+
+1. Retrieve the claim, encounter and remittance through typed tools.
+2. Interpret configured denial codes and descriptions. Use AI only for unresolved language.
+3. Calculate expected payer reimbursement less reported payer payment with exact arithmetic, when supported.
+4. Return structured findings and evidence. Flag missing or conflicting input.
+
+Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+
+**Exit gate** All claim retrieval, denial classification and financial calculations are correct. Deterministic cases run without an LLM.
+
+## WP06 A03 Authorization Investigator Agent
+
+**Requires** WP05.
+
+Objective. Determine whether authorization exists and applies to the denied claim. Preserve discrepancies and detect evidence gaps.
+
+| Component | Specification |
+|---|---|
+| Trigger | Validated claim assessment or returned A04 evidence |
+| Input | Claim, patient, service and authorization context. Validated findings |
+| Approved tools | get_authorization(), get_encounter(), validate_authorization(), get_case_evidence() |
+| LLM responsibility | Interpret ambiguous evidence or propose additional evidence needs. Applicability is checked in code. |
+| Structured output | AuthorizationAssessment: status, authorization_ref, match_results, evidence_refs, conflicts, gaps, evidence_request |
+
+1. Use the claim and service identifiers to search the structured authorization source.
+2. Validate identity, service, date and authorization status. Do not infer approval from missing records.
+3. Return a valid, missing, invalid, conflicting or uncertain assessment.
+4. If necessary, return a bounded evidence request for A04. When supplied document evidence, reassess applicability.
+
+Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+
+**Exit gate** A03 correctly distinguishes every required evidence status and produces an appropriate evidence request or escalation.
+
+## WP07 A04 Document Intelligence Agent
+
+**Requires** WP06.
+
+Objective. Find and interpret relevant original document evidence without requiring a vector database.
+
+| Component | Specification |
+|---|---|
+| Trigger | Request for additional document evidence |
+| Input | Patient, claim, service, date context and requested evidence fields |
+| Approved tools | find_documents(), get_document_metadata(), extract_pdf_text(), get_document_page() |
+| LLM responsibility | Interpret document language and extract bounded relevant facts. |
+| Structured output | DocumentEvidencePackage: search_scope, documents_found, extracted_fields, source_passages, page_refs, uncertainties |
+
+1. Search the local metadata index using permitted case criteria.
+2. Locate matching PDFs and extract original page text using PyMuPDF.
+3. Pass only bounded relevant original text and a narrow extraction objective to the model, when needed.
+4. Obtain structured fields and verify supporting passages against the page text.
+5. Return filename, page references, extracted facts and uncertainty. A03 validates applicability.
+
+Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+
+**Exit gate** No unsupported facts. Each relevant extraction has original-page evidence. No embeddings or vector infrastructure.
+
+## WP08 A05 Revenue Recovery Agent
+
+**Requires** WP07.
+
+Objective. Prepare a governed next action using validated findings and configured fictional payer rules.
+
+| Component | Specification |
+|---|---|
+| Trigger | Completed claims and authorization assessments |
+| Input | Validated evidence, potential exposure and relevant rules |
+| Approved tools | get_payer_rules(), get_case_evidence(), calculate_exposure(), validate_recovery_option(), assemble_evidence_package() |
+| LLM responsibility | Synthesize and explain evidence-backed recommendations. Do not invent policy or amounts. |
+| Structured output | RecoveryRecommendation: proposed_action, rationale, potential_recovery, evidence_refs, policy_refs, review_requirement |
+
+1. Obtain validated assessments and applicable configured fictional payer rules.
+2. Evaluate allowed correction, appeal, escalation or no-action outcomes.
+3. Confirm any potential amount using deterministic calculation.
+4. Assemble source and policy references. Validate the proposed action.
+5. Return the recommendation and review requirement without executing a transaction.
+
+Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+
+**Exit gate** Correct permitted recommendation, valid evidence and policy references, explicit review requirements. No live claim or financial action.
+
+## WP09 A01 Supervisor Agent
+
+**Requires** WP04 and independent passes for WP05–WP08.
+
+Objective. Coordinate already-tested specialists. Propose the next permissible action based on case state. Mandatory routes and stop conditions remain deterministic.
+
+| Component | Specification |
+|---|---|
+| Trigger | New investigation or completed specialist task |
+| Input | Current shared case state and agent results |
+| Approved tools | get_case_state(), get_agent_capabilities(), get_investigation_policy() |
+| LLM responsibility | Propose a next investigation step only where ambiguity exists. Runtime validates permitted transitions. |
+| Structured output | SupervisorDecision: next_action, target_agent, task_request, evidence_requirements, rationale, disposition |
+
+1. Define the capability registry and routing policy.
+2. Prepare states representing completed specialist tasks and evidence gaps.
+3. Use code for mandatory routing, guardrails, retry and budget limits.
+4. If needed, interpret ambiguous state with a narrow model prompt. Validate its decision.
+5. Return the next permitted action or disposition.
+
+Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+
+**Exit gate** Every decision is appropriate and permitted according to the current state. Invalid transitions are rejected.
+
+## WP10 Multi agent orchestration
+
+**Requires** all five WP05–WP09 independent passes.
+
+After all five independently tested components pass their gates, connect them using LangGraph. A01 proposes tasks, the runtime validates and dispatches them, and typed results update shared state. Apply explicit routing, bounded loops and budget limits. Persist checkpoints.
+
+- A: Valid structured authorization — bypass A04.
+- B: PDF-only authorization — invoke A04, then return to A03.
+- C: Conflicting evidence — stop for human clarification.
+- D: Already-paid claim — avoid unnecessary investigation.
+
+**Exit gate** Integrated routes reflect actual evidence and permitted transitions. No UI or pre-scripted success results needed.
+
+## WP11 Resilience persistence and governance
+
+**Requires** WP10.
+
+Implement controlled retries, malformed output rejection, model and tool timeouts, durable partial state, human review, resume from checkpoint, idempotency and budget enforcement. Source evidence remains read-only.
+
+| Failure or control scenario | Expected behavior |
+|---|---|
+| Model API unavailable | Controlled failure or bounded retry. |
+| Invalid model output | Reject output. Preserve error status. |
+| PDF extraction failure | Record failure and retry if permitted. |
+| Application restart | Recover persisted investigation state. |
+| Human approval rejected | Stop simulated action. |
+| Repeated resume request | No duplicate action. |
+| Maximum budget reached | Stop gracefully. |
+
+**Exit gate** Complete governed backend operates independently of any frontend. Pause, restart and resume behavior verified.
+
+## WP12 FastAPI application layer
+
+**Requires** WP11.
+
+Expose a minimal API. The React application uses only this boundary. There are no direct browser calls to the model or data stores.
+
+| Endpoint | Purpose |
+|---|---|
+| GET /cases | Retrieve investigation candidates. |
+| GET /cases/{id} | View case and investigation details. |
+| POST /cases/{id}/investigate | Start a bounded investigation. |
+| GET /cases/{id}/activity | Retrieve persisted activity and traces. |
+| GET /cases/{id}/evidence | Retrieve supporting evidence. |
+| POST /cases/{id}/review | Record human review decision. |
+| POST /cases/{id}/resume | Resume an eligible investigation. |
+
+**Exit gate** API request/response contracts, errors and supported status transitions independently tested before connecting React.
+
+## WP13 Revenue Intelligence Workbench
+
+**Requires** WP12.
+
+Build a modern, business-facing React experience rather than a technical Streamlit dashboard. Use React with TypeScript, Vite, Tailwind CSS and shadcn/ui, calling the tested FastAPI endpoints. Keep the proof of concept narrow and use clear business language.
+
+| Workspace | Business-facing capability |
+|---|---|
+| Revenue Intelligence Command Center | Overview of claims, denials, potential exposure, investigation status and prioritized worklist. |
+| Case Investigation Workbench | Patient and claim context, findings, authorization status, financial exposure and source evidence. |
+| Agent Activity Center | Actual agent invocations, delegation, tool and model calls, input/output references, errors, duration and available model consumption. |
+| Recovery Review Center | Recommendations, evidence packages, applicable fictional payer rules and human approval or rejection. |
+
+1. Select an eligible case from the worklist and explicitly start the investigation.
+2. Display persisted status and progress as the backend executes. Distinguish live activity from saved results.
+3. Inspect claims and authorization findings, original evidence and potential exposure.
+4. Inspect actual event history and correlated task, parent task and tool-call IDs.
+5. Review a permitted action or request clarification. Resume only from an eligible checkpoint.
+
+Do not fabricate activity, hardcode successful outcomes, label saved events as live activity or present unsupported amounts as recovered revenue.
+
+**Exit gate** React displays actual API results, evidence and trace history. Native browser validation includes navigation, case selection, status, errors, evidence inspection and approval/resume. No backend redesign is required for presentation polish.
+
+## WP14 End to end validation and business value
+
+**Requires** WP01–WP13 and approved fresh-test budget.
+
+Run source-derived acceptance tests across all ten synthetic cases and additional held-out wording, evidence and failure variations. Retain failed as well as successful results. Automated tool and stubbed-agent tests cannot substitute for fresh model validation.
+
+### Proposed targets (unmeasured)
+
+| Acceptance criterion | Target |
+|---|---|
+| Core synthetic cases with correct disposition | 10/10 |
+| Supported financial calculations | 100% correct |
+| Valid structured cases unnecessarily invoking A04 | 0 |
+| Unsupported recovery recommendations | 0 |
+| Source data modifications | 0 |
+| Consequential actions bypassing approval | 0 |
+| Agent tasks with correlated execution records | 100% |
+| Actual live model failures hidden by offline test results | 0 |
+
+Compare approaches on the same cases, sources, rules and truth criteria. Assess whether agentic routing adds meaningful value over simpler alternatives.
+
+| Approach | Evaluation |
+|---|---|
+| Manual investigation | Analyst effort, correctness, evidence completeness and rework. |
+| Traditional automation | Fixed Python workflow and configured rules. Correctness, effort and cost. |
+| Traditional automation plus document LLM | Isolate the value of AI extraction without agentic routing. |
+| Multi-agent investigation | Adaptive investigation, evidence-driven collaboration and validated outcomes. |
+
+Measure correctness, evidence completeness, analyst effort, cost, latency and unfamiliar exception handling. Track false recovery recommendations, missed approvals and escalations. Potential exposure is not recovered cash. A small synthetic POC does not establish enterprise ROI or production readiness.
+
+**Exit gate** Fresh, source-based agent and end-to-end results are documented. Scope, unresolved defects and limitations are explicit. Compare incremental capability before claiming value.
+
+## WP15 Release and overall implementation effort
+
+**Requires** WP14 and explicit release and publication authorization.
+
+- Run final regression tests and visually inspect the complete application.
+- Review Git changes and exclude credentials, private acceptance answers and local runtime artifacts.
+- Prepare installation/run instructions, architecture documentation, actual test results and known limitations.
+- Summarize business case observations and record the demonstration.
+- Create the final Git checkpoint and publish the approved repository/branch to GitHub.
+
+**Exit gate** Final release checklist passed. Git reference, results and limitations documented.
