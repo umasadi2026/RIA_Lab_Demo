@@ -71,6 +71,9 @@ tests/private/
 # Source assets pending explicit review
 data/sources/
 data/documents/
+data/registries/
+scenario_master.*
+validation_results.*
 *.zip
 
 # Local Word references and Office lock files

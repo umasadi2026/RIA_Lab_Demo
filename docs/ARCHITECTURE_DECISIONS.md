@@ -10,7 +10,7 @@ React uses FastAPI exclusively for cases, investigations, activity, evidence, re
 
 A01 proposes a task. The runtime validates capabilities, state, transitions and budget before dispatch. Specialists return Pydantic results through shared state. Direct specialist calls are prohibited.
 
-A02 establishes denial and payment context. Paid claims stop early. A03 checks authorization applicability. Sufficient structured evidence avoids document work. For gaps, A04 searches local documents and returns page-linked facts to A03 for validation. Conflicts require clarification. A05 may recommend only policy-supported options for human review. Rejection stops the proposed action.
+A02 establishes denial and payment context. Paid claims stop early. Under BR05, A03 checks the correspondence index by member and payer for every eligible denial. Search for alternative evidence when structured evidence is missing or incomplete. Inspect relevant indexed correspondence even when a structured approval matches. Skip patient document inspection only when no relevant correspondence exists. A04 returns page-linked facts for A03 to validate. Unresolved conflicts require clarification. A05 may recommend only policy-supported options for human review. Rejection stops the proposed action.
 
 ## 03 — Deterministic financial and policy controls
 
@@ -31,6 +31,12 @@ Before live model testing, obtain explicit owner approval for the purpose, model
 ## 06 — Local references and Git exclusions
 
 Keep Word references under docs/ locally until publication is approved. Links to those files require local copies. Keep credentials and runtime databases out of Git and private answers outside agent access. Filename exclusions catch common mistakes but cannot detect arbitrary sensitive content. Inspect every commit candidate.
+
+## 07 — Frozen V1.0 source layout
+
+On 2026-12-24 the owner approved the nine files identified by the [WP02 SHA-256 manifest](TEST_RESULTS.md#wp02-baseline). Preserve them unchanged, including missing and contradictory evidence. This freeze records a version and hashes without changing file permissions.
+
+The future source-access layer owns path resolution. Map structured/healthcare_sources.db to data/sources/healthcare_sources.db, indexed unstructured/ PDF paths to allowlisted files under data/documents/, and runtime/configuration/ to data/registries/. The package's runtime base is distinct from application runtime/ execution storage. Leave source paths intact. No resolver was implemented during WP02.
 
 ## Deferred and open decisions
 
