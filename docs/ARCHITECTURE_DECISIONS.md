@@ -38,6 +38,16 @@ On 2026-12-24 the owner approved the nine files identified by the [WP02 SHA-256 
 
 The future source-access layer owns path resolution. Map structured/healthcare_sources.db to data/sources/healthcare_sources.db, indexed unstructured/ PDF paths to allowlisted files under data/documents/, and runtime/configuration/ to data/registries/. The package's runtime base is distinct from application runtime/ execution storage. Leave source paths intact. No resolver was implemented during WP02.
 
+## 08 — WP03C local PDF reader
+
+WP03C uses the existing Git for Windows Xpdf pdftotext executable, with PATH lookup as a fallback. PyMuPDF was absent. This choice follows the owner's existing-capability requirement and leaves future WP07 reader selection open. Only indexed, allowlisted PDFs reach the subprocess. Capture UTF-8 text in memory with one-based page numbers and no OCR. Report an unavailable reader explicitly.
+
+## 09 — WP03E scope approved 2026-12-25
+
+The 12-tool scope includes get_patient and the three deterministic business checks. The owner approved consolidating get_document_page into extract_pdf_text because each page already carries the indexed path, document ID, one-based page number and text. Defer assemble_evidence_package until WP04 defines evidence contracts to avoid two package formats. Require it before WP08 acceptance.
+
+BR05 blocks clearance while indexed correspondence lacks supported review. A reviewed transcription requires a trusted reviewer and page-level field checks. No rule gives precedence to competing statuses or selects among multiple applicable references. Return those gaps for clarification. BR07 support applies only to recommending a mock correction. BR09 approval and BR03 active-case checking remain separate controls. No active-case store exists in the frozen data.
+
 ## Deferred and open decisions
 
 Exclude enterprise ontology discovery, Neo4j, embeddings, vector databases, general enterprise Q&A, external agent messaging, live EHR/RCM/payer connections, autonomous submission and real transactions. Model choice, budgets, tool signatures and persistence schema require later review. Reconcile the WP06 case-evidence and WP07 metadata helpers with the WP03 tool list before implementation. Record future changes with date, owner authorization, rationale and affected gates.

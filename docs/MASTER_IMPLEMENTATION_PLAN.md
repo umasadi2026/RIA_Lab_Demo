@@ -40,12 +40,13 @@ Build and independently test ordinary Python functions before exposing them to a
 
 | Category | Tool functions |
 |---|---|
-| Claims and clinical | get_claim(), get_remittance(), get_encounter() |
+| Claims and clinical | get_claim(), get_patient(), get_remittance(), get_encounter() |
 | Authorization | get_authorization(), validate_authorization() |
-| Documents | find_documents(), extract_pdf_text(), get_document_page() |
+| Documents | find_documents(), extract_pdf_text() including numbered pages |
 | Financial | calculate_exposure() |
 | Business rules | get_denial_definition(), get_payer_rules(), validate_recovery_option() |
-| Evidence | assemble_evidence_package() |
+
+Owner-approved WP03E revision (2026-12-25). The WP03 gate covers 12 tools. Use the page_number and source fields returned by extract_pdf_text() in place of a separate get_document_page(). Defer assemble_evidence_package() until WP04 defines the evidence contracts. Complete and test it before WP08 acceptance.
 
 **Exit gate** All tools pass independent source-based tests for valid input, invalid IDs, missing information and conflicts.
 
@@ -122,7 +123,7 @@ Objective. Find and interpret relevant original document evidence without requir
 |---|---|
 | Trigger | Request for additional document evidence |
 | Input | Patient, claim, service, date context and requested evidence fields |
-| Approved tools | find_documents(), get_document_metadata(), extract_pdf_text(), get_document_page() |
+| Approved tools | find_documents(), get_document_metadata(), extract_pdf_text() including individual pages |
 | LLM responsibility | Interpret document language and extract bounded relevant facts. |
 | Structured output | DocumentEvidencePackage: search_scope, documents_found, extracted_fields, source_passages, page_refs, uncertainties |
 

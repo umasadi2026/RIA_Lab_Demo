@@ -77,6 +77,56 @@ Active-investigation state was unavailable, so duplicate suppression remains unv
 
 The owner approved V1.0 following the independent review. The approved aggregate was 10/10 passed, 0 partial, 0 failed, both intentional conflicts preserved and no critical discrepancies. No private answers were consulted during closure. All nine imported SHA-256 hashes matched the WP02 baseline again. That manifest defines the frozen bytes. Earlier pending review and freeze entries describe their respective stages. Duplicate suppression still requires active-investigation records. API spend was $0.00.
 
+## WP03A — 2026-12-25
+
+The sandbox blocked the Python version probe. The approved external run of `.venv\Scripts\python.exe -B -m unittest discover -s tests/unit -v` passed 13/13 with zero failures, errors or skips. Eleven independent fixture tests covered retrieval, provenance, nullable references, invalid and absent IDs, injection, denied paths, simulated junctions, missing files, corruption and write protection. Two smoke tests resolved the frozen paths and checked one claim identity and source key. All nine SHA-256 values matched the WP02 baseline before and after testing. No API calls or spend. Detailed local record in runtime/reports/WP03A_Validation.md.
+
+### WP03A owner acceptance
+
+Owner reported three manual passes for get_claim. CLM-002 retrieved successfully, CLM-999 returned not_found and INVALID returned invalid_input. WP03A approved.
+
+## WP03B — 2026-12-25
+
+The sandbox denied access to the base interpreter before test discovery. The authorized external retry ran the same unittest command as WP03A. All 24 tests passed (13 regressions, 10 new fixture tests and one read-only smoke test covering all five new tools). Zero failures, errors or skips. Fixtures covered primary-key ordering, per-row provenance, NULL preservation, conflicting candidates, correspondence filtering, invalid and missing IDs, injection and source failures. All nine SHA-256 hashes matched the baseline before and after. API spend $0.00. Local report in runtime/reports/WP03_B_ImplementationValidation_V1.0.md.
+
+### WP03B owner acceptance
+
+The owner confirmed successful manual checks of get_patient, get_encounter, get_remittance, get_authorization and find_documents and approved WP03B after 24 automated passes.
+
+## WP03C — 2026-12-25
+
+The restricted interpreter probe failed before discovery. The approved external interpreter ran 41 tests successfully with no failures, errors or skips. The 24 regressions and 17 new tests covered page order, blank pages, document identity, controlled errors, registry fidelity and exact integer cents. Encryption detection used a synthetic marker and access denial was simulated. Xpdf 4.06 extracted all five frozen PDFs. All nine source hashes matched before and after. No API calls or costs. Local report in runtime/reports/WP03_C_ImplementationValidation_V1.0.md.
+
+### WP03 owner acceptance
+
+Owner approved WP03A–C and reported 12/12 successful manual invocations in total. The earlier claim and structured checks are recorded above. The remaining checks covered PDF extraction, BR05 retrieval, exposure calculation and missing financial input handling.
+
+## WP03D — 2026-12-25
+
+Sandbox interpreter startup failed before discovery. The approved external retry passed all 41 tests in 0.517 seconds with no failures, errors or skips. A separate read-only comparison verified all ten claim chains, eight authorization rows, four correspondence rows, five original pages and nine registered rules. All ten exposure calculations matched the registry formula. Nulls, empty lookups and opposing statuses survived retrieval. All nine baseline hashes matched before and after. No API usage or spend.
+
+Xpdf 4.06 was available. Encryption-marker and junction checks used simulations. See [setup](../README.md#pdf-runtime-and-tool-checks) and local runtime/reports/WP03_D_FinalValidation_V1.0.md. Results cover only the nine owner-specified tools.
+
+## WP03E — 2026-12-25
+
+Sandbox Python startup was denied before discovery. The authorized retry passed 54/54. After adding mixed-candidate safeguards and a test for competing references, 55/55 passed (41 prior tests and 14 WP03E fixtures). No failures, errors or skips. Read-only checks on all ten claims verified result states and mandatory approval without private comparisons. All nine source hashes matched before and after. Active-case suppression cannot be verified from these inputs. No API calls or cost. See runtime/reports/WP03_E_ImplementationValidation_V1.0.md locally.
+
+## WP03 final acceptance — 2026-12-25
+
+The owner confirmed five WP03E manual passes, bringing the total to 17/17 including the earlier 12.
+
+| Owner check | Observed result |
+|---|---|
+| Authorization without reviewed evidence | incomplete |
+| AUTHORIZATION denial definition | BR01 retrieved |
+| Recovery without reviewed evidence | clarification_required |
+| Authorization with manually reviewed evidence | valid |
+| Recovery with reviewed evidence | supported, human approval required |
+
+The sandbox blocked interpreter startup before discovery. The approved external retry ran all 55 tests in 0.560 seconds with zero failures, errors or skips. All nine SHA-256 values matched the WP02 manifest before and after. Xpdf 4.06 was available. API spend was $0.00.
+
+Duplicate-investigation suppression remains unverified because active-case state is unavailable. Transcription checks cannot establish semantic correctness or authenticate reviewers. Validate interpretation against original pages during A04 acceptance in WP07. Evidence package assembly is deferred until after WP04 and required before WP08 acceptance. Human approval remains mandatory for mock corrections.
+
 ## Future run record
 
 Append one record per attempt. Link retests to the original failure and retain both. Use sanitized references only.

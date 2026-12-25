@@ -12,3 +12,38 @@ These rules apply throughout this repository.
 8. Persist every execution attempt, including failures, retries, tool and model activity, evidence links, usage and human decisions. Redact secrets and omit private reasoning. Record actual failures and retests separately in docs/TEST_RESULTS.md. Update docs/BUILD_PROGRESS.md and record approved design changes in docs/ARCHITECTURE_DECISIONS.md.
 9. Require human review for consequential recommendations. Never perform live claims or financial actions. Do not fabricate traces, success or business value.
 10. Keep credentials in ignored local configuration and execution artifacts under runtime/. Check untracked and staged paths and review staged content before each authorized checkpoint. Never force-add exclusions. Obtain explicit permission for commits and publication. Stop after reporting results, limitations and gate status.
+
+## Permanent execution reporting standard
+
+Apply this standard to WP03A and every subsequent work package. At the end of each implementation, validation or troubleshooting activity, including failed or blocked attempts, save a complete Markdown report under `runtime/reports/` before responding.
+
+Use `WP{number}_{phase}_{activity}_V{version}.md`, for example `WP03_A_ImplementationValidation_V1.0.md`. Choose an unused version for every new report or revision. Never overwrite, rename or delete earlier reports. Verify the report is ignored by Git and untracked. Keep secrets and private acceptance answers out of reports.
+
+Each report must cover all of the following. Mark unavailable evidence or inapplicable items explicitly.
+
+- Objective and scope
+- Implementation details
+- Files created and modified
+- Tests executed, passed, failed and pending, including failures and retries
+- Evidence and validation results
+- Architectural decisions and rationale
+- Discrepancies and limitations
+- Governance and source integrity checks
+- API usage and cost
+- Recommended next steps and approval needed
+
+Keep docs/BUILD_PROGRESS.md and docs/TEST_RESULTS.md current with concise, approved milestone summaries. Preserve failure and retest history. Keep detailed execution reports out of Git.
+
+### Final chat response
+
+Use at most 150 words. Follow the nine lines below in order, replace placeholders with actual results and link the saved report using a clickable workspace-relative Markdown link. Do not repeat the report.
+
+- **Work package:** {number and phase}
+- **Status:** {outcome}
+- **Tests passed / failed / pending:** {counts}
+- **Critical findings:** {summary}
+- **Files changed:** {paths}
+- **API spending:** {actual cost}
+- **Ready for next step:** Yes / No
+- **Detailed report:** [Execution report](runtime/reports/WP{number}_{phase}_{activity}_V{version}.md)
+- **Approval required:** {decision needed}
