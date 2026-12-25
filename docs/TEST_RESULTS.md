@@ -191,6 +191,40 @@ Owner accepted WP04A–F and confirmed the supported and negative governance pat
 
 Aggregate-only Golden Set V1.0 registration was accepted. No private cases were accessed or scored. Actual agent accuracy remains untested. API spending $0.00. Technical acceptance is complete and the Git checkpoint awaits authorization. See runtime/reports/WP04_Final_Closure_V1.0.md.
 
+## WP05A · 2026-12-25
+
+Sandbox interpreter probe denied before testing. Authorized project interpreter ran 7/7 synthetic A02 tests and then 147/147 unit tests (including those seven) plus 5/5 integration tests. 152 unique passes, zero failures or skips. Round trips, correlation, strict inputs, provenance, conflicts, unknown amounts and exact cents passed. Frozen hashes matched 9/9 before and after. No agent accuracy assessment. Owner review pending.
+
+## WP05B · 2026-12-25
+
+Owner accepted WP05A after manual verification of 7/7 contract tests, 147/147 unit and 5/5 integration tests (152 unique).
+
+Sandbox denied the interpreter probe. Authorized project interpreter succeeded. Initial WP05B run passed 12 focused, 159 unit and 5 integration tests. After adding malformed-source and contradictory paid-status coverage, 14/14 focused, 161/161 unit and 5/5 integration passed (166 unique, no failures or skips). Two selected manual checks also passed. One frozen claim smoke check passed on both runs. All nine hashes matched before and after. No private comparison or independent acceptance. Active-case suppression remains unverified.
+
+## WP05C · 2026-12-25
+
+Owner accepted WP05B. Successful synthetic investigation, conflicting evidence handling and standalone CLM-002 demonstration passed alongside 161/161 unit and 5/5 integration tests (166 unique).
+
+WP05C initially passed 10 focused tests, 161 unit and 15 integration. Expanded suite passed 11/12 focused and 16/17 integration with the same incorrect test expectation. Claim lookup handles OSError as technical_failure. Corrected the fixture to also exercise an uncaught RuntimeError as tool_exception. Final 12/12 focused, 161/161 unit and 17/17 integration (178 unique). Temporary demonstration verified eight correlated calls and two versions. Frozen SHA-256 matched 9/9 before and after. Independent acceptance pending.
+
+## WP05D.1 · 2026-12-25
+
+Owner accepted WP05C after runtime and trace demonstration, 161/161 unit and 17/17 integration passes (178 unique). WP05D.1 executed the ten frozen claims once each in disposable storage. All ten observations validated structurally with version 2 saved, 76 tool calls and 172 trace events. Zero technical failures or blocked executions. Nine source hashes matched before and after. Both observation artifact hashes rechecked. No scoring or private comparison.
+
+## WP05D.2 · 2026-12-25
+
+Environment probe failed. Python was absent from PATH and the sandbox denied the virtual environment access to base Python. No cases scored during the probe.
+
+Authorized interpreter retry succeeded. Independent deterministic evaluation of the sealed WP05D.1 batch verified 10/10 private bindings, 2/2 observation hashes and 9/9 frozen source hashes. Rubric 1.0 returned 10 PASS, 0 PARTIAL, 0 FAIL, 0 NOT_RUN. All 120 criteria matched. Supplemental source and trace checks found no discrepancies. No agent reruns, model calls or API cost. Active-case suppression remains outside scope. Owner decision pending. Sanitized report in runtime/reports/WP05_D2_IndependentAcceptance_V1.0.md.
+
+## WP05E · 2026-12-25
+
+Owner accepted deterministic V1.0 A02. The sanitized independent report verified ten private bindings, 10 PASS, 0 PARTIAL, 0 FAIL and 0 NOT_RUN. All 120 applicable checks matched across ten observations with 76 tool invocations and 172 events. No private comparison was repeated at closure.
+
+Final rerun passed 161/161 unit and 17/17 integration tests. All nine frozen source hashes, both artifact digests and 19 backend file hashes matched. API spending remained $0.00.
+
+The evaluator checked identity, billing, lifecycle, threshold, advice, rule references and trace relationships outside dedicated scorer fields. The roster did not independently exercise the exact threshold, missing amounts or materially conflicting A02 inputs. Held-out evaluation remains pending.
+
 ## Future run record
 
 Append one record per attempt. Link retests to the original failure and retain both. Use sanitized references only.

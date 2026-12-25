@@ -2,6 +2,7 @@
 import json
 import re
 from dataclasses import dataclass
+from ._instrument import _observed
 from typing import Literal
 
 from .sources import resolve_source
@@ -26,6 +27,7 @@ class RuleResult:
     error: str | None = None
 
 
+@_observed
 def get_payer_rules(rule_id: str | None = None) -> RuleResult:
     """Omit the ID to list the registry in source order."""
     if rule_id is not None and (
@@ -62,6 +64,7 @@ class Exposure:
     currency: str = "USD"
 
 
+@_observed
 def calculate_exposure(expected_payment_cents: int | None,
                        paid_amount_cents: int | None) -> Exposure:
     """V1.0 exposure_formula. BR02 eligibility and collections are separate."""

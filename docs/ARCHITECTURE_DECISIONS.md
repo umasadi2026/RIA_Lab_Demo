@@ -150,6 +150,24 @@ The owner accepted aggregate-only registration of RIA-WP02 V1.0 as the complete 
 
 Keep private answers inaccessible to development agents and operational runtime components, including prompts, state, traces, feedback, logs and Git. Metadata and synthetic tests establish neither individual bindings nor actual agent accuracy. The other limitations in decisions 15–19 remain in force.
 
+## WP05A · Deterministic A02
+
+The owner approved a single deterministic V1.0 path. Configured categories and exact arithmetic allow reproducible assessments. Defer AI interpretation, dynamic LLM tool selection and any AI alternative. The WP05 tool list is exhaustive. Routing belongs to the orchestrator.
+
+Specialize AgentTask and AgentResult without changing WP04. Echo claim and investigation version alongside invocation and task identifiers. Map claims.claim_status to submission_status separately from remittances.adjudication_status. Retain row and rule locators, including competing rows. Leave disputed values unresolved and describe conflicts. A null submitted authorization reference says nothing about authorization existence. Unknown amounts stay null. Exposure is potential only. Contract validation cannot prove row relationships or financial correctness.
+
+## WP05C · Standalone invocation
+
+Use `backend.agents.a02_runtime.run_a02(investigation_id, expected_version=...)` after initializing state and trace storage. Bind the existing run to a fresh task and invocation. Context-local observation covers only the seven authorized tools, including the nested BR01 lookup. Store safe locators and bounded statuses. Unsupported categories and missing inputs are business outcomes. Arithmetic has no independent source record.
+
+Use active, unreviewed A02 cases. Refresh the shared Findings fields and append task identity, retaining immutable history. Reject loss of prior source references. Detailed assessment and advisory direction remain on the returned A02Result. Complete findings leave the case running. Unresolved findings block it. A technical failure does not advance state.
+
+Each trace append and the version-checked snapshot save commit separately. Save before recording agent completion. A failed terminal append can leave committed findings and an open trace. Inspect saved_version, history and timeline before retrying. No automatic routing or workflow-level duplicate suppression.
+
+## WP05E · Accepted scope and handoff limits
+
+Owner acceptance covers the deterministic V1.0 investigator on the frozen ten-case roster. A02 requires no LLM. Held-out evaluation and full active-investigation and duplicate suppression remain unverified. Future restart, retry and multi-agent orchestration must account for separate state and trace transactions. Retain the validated A02Result with its run, task, invocation and state version for downstream context. The shared snapshot and trace alone cannot reconstruct all assessment fields. No downstream handoff was implemented in WP05.
+
 ## Deferred and open decisions
 
 Exclude enterprise ontology discovery, Neo4j, embeddings, vector databases, general enterprise Q&A, external agent messaging, live EHR/RCM/payer connections, autonomous submission and real transactions. Model choice, budgets, tool signatures and persistence schema require later review. Reconcile the WP06 case-evidence and WP07 metadata helpers with the WP03 tool list before implementation. Record future changes with date, owner authorization, rationale and affected gates.

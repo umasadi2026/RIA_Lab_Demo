@@ -2,6 +2,7 @@
 import json
 import re
 from dataclasses import dataclass
+from ._instrument import _observed
 from datetime import date
 
 from .claims import get_claim
@@ -60,6 +61,7 @@ class Recovery:
     human_approval_required: bool = True
 
 
+@_observed
 def get_denial_definition(category: str) -> Definition:
     if type(category) is not str or not category.strip():
         return Definition("invalid_input")

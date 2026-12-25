@@ -21,7 +21,7 @@ class Record(TraceEvent):
     parent_task_id: UUID4 | None = None
     tool_name: ToolName | None = None
     outcome: Literal["ok", "not_found", "invalid_input", "technical_failure",
-                     "exception"] | None = None
+                     "exception", "unsupported", "missing_input"] | None = None
     error_code: Literal["technical_failure", "tool_exception", "timeout",
                         "execution_failed", "invalid_input"] | None = None
     model_name: str | None = None
@@ -41,7 +41,8 @@ class Record(TraceEvent):
         if (self.kind == "tool") != (self.tool_name is not None):
             raise ValueError("Tool events require a known tool name")
         if self.outcome is not None:
-            expected = "succeeded" if self.outcome in ("ok", "not_found") else "failed"
+            expected = "succeeded" if self.outcome in (
+                "ok", "not_found", "unsupported", "missing_input") else "failed"
             if self.kind != "tool" or self.status != expected:
                 raise ValueError("Inconsistent tool outcome")
         if self.parent_task_id and not self.parent_invocation_id:

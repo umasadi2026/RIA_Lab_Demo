@@ -1,4 +1,5 @@
-"""Optional instrumentation for the two demonstrated WP03 lookups."""
+"""WP04 lookups and context-local observation of A02 tools."""
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from time import monotonic_ns
 from uuid import uuid4
@@ -21,7 +22,7 @@ class ToolTraceFailure(TraceFailure):
 
 
 def _finish(start, started, outcome, evidence=()):
-    failure = outcome not in ("ok", "not_found")
+    failure = outcome not in ("ok", "not_found", "unsupported", "missing_input")
     end = start.model_copy(update={
         "event_id": uuid4(), "timestamp": datetime.now(UTC),
         "duration_ms": (monotonic_ns() - started) // 1_000_000,
@@ -72,3 +73,48 @@ def trace_tool(context: Record):
         raise ToolTraceFailure(result.status) from exc
     _finish(start, started, result.status, evidence)
     return result
+
+
+def _references(name, result):
+    if name in ("get_payer_rules", "get_denial_definition"):
+        rules = result.rules if name == "get_payer_rules" else (result.rule,)
+        return tuple(EvidenceReference(kind="rule", source_id=r.id, source_version=r.version)
+                     for r in rules if r)
+    if name == "calculate_exposure":
+        return ()  # Arithmetic has no independent source locator.
+    rows = (result.evidence,) if name == "get_claim" else tuple(m.evidence for m in result.matches)
+    return tuple(EvidenceReference(kind="row", table=r.table, source_id=r.primary_key,
+                                   source_version=r.version) for r in rows if r)
+
+
+@contextmanager
+def _observe_a02(parent, name):
+    if name not in {"get_claim", "get_patient", "get_encounter", "get_remittance",
+                    "calculate_exposure", "get_denial_definition", "get_payer_rules"}:
+        raise TraceFailure("Unsupported A02 tool")
+    start = Record(investigation_id=parent.investigation_id, run_id=parent.run_id,
+                   agent_id="A02", kind="tool", tool_name=name, task_id=parent.task_id,
+                   invocation_id=uuid4(), attempt_id=uuid4(), parent_task_id=parent.task_id,
+                   parent_invocation_id=parent.invocation_id, timestamp=datetime.now(UTC),
+                   status="running")
+    try:
+        append(start)
+    except ValueError as exc:
+        raise TraceFailure("Tool start rejected") from exc
+    started = monotonic_ns()
+
+    def record(result):
+        try:
+            refs = _references(name, result)
+        except ValueError as exc:
+            raise ToolTraceFailure(result.status) from exc
+        _finish(start, started, result.status, refs)
+
+    try:
+        yield record
+    except TraceFailure:
+        # A failed nested append is not a failure of the business tool.
+        raise
+    except Exception:
+        _finish(start, started, "exception")
+        raise

@@ -2,6 +2,7 @@
 import re
 import sqlite3
 from dataclasses import dataclass
+from ._instrument import _observed
 from typing import Literal
 
 from .sources import _claim_row
@@ -40,6 +41,7 @@ class ClaimResult:
     error: str | None = None
 
 
+@_observed
 def get_claim(claim_id: str) -> ClaimResult:
     """Accept V1.0 identifiers (CLM- plus three ASCII digits)."""
     if type(claim_id) is not str or not re.fullmatch(r"CLM-[0-9]{3}", claim_id):

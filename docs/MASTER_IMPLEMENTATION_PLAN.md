@@ -112,7 +112,7 @@ Owner-approved WP03E revision (2026-12-25). The WP03 gate covers 12 tools. Use t
 
 **WP04 exit gate** Demonstrate independent component invocation, durable state, inspectable traces, distinct review gates, metadata registration and reproducible synthetic evaluation. A fixture pass establishes foundation behavior only. Obtain separate checkpoint and progression approvals.
 
-## WP05 A02 Claims Intelligence Agent
+## WP05 A02 Claims Investigator
 
 **Requires** WP04.
 
@@ -122,18 +122,20 @@ Objective. Establish the financial and denial context for a claim.
 |---|---|
 | Trigger | Claim ID |
 | Input | Claim identifier and investigation objective |
-| Approved tools | get_claim(), get_remittance(), get_encounter(), get_denial_definition(), calculate_exposure() |
-| LLM responsibility | Optional interpretation of free-text denials. Use code for known codes and financial calculation. |
-| Structured output | ClaimAssessment: claim_id, denial, financial_measures, exposure, evidence_refs, gaps, recommended_direction |
+| Approved tools | get_claim(), get_patient(), get_encounter(), get_remittance(), get_denial_definition(), calculate_exposure(). Use get_payer_rules() only where approved rules require it. |
+| Execution | Deterministic V1.0 only. Defer AI interpretation, dynamic model tool selection and alternative AI execution. |
+| Structured output | A02Result carries claim context, submission and adjudication, denial, amounts, evidence, gaps, conflicts, business outcome and advisory next step. |
+
+WP05A covers A02Task and A02Result contracts and synthetic validation only. Require round trips, strict fields, provenance and preservation of unknown amounts before owner acceptance. Execution requires separate approval.
 
 1. Retrieve the claim, encounter and remittance through typed tools.
-2. Interpret configured denial codes and descriptions. Use AI only for unresolved language.
+2. Resolve patient context by member and match configured denial categories. Flag unresolved language.
 3. Calculate expected payer reimbursement less reported payer payment with exact arithmetic, when supported.
-4. Return structured findings and evidence. Flag missing or conflicting input.
+4. Flag gaps and conflicts. Suggest whether authorization investigation is warranted. Only the orchestrator routes. A02 cannot inspect authorization documents, validate recovery actions, approve corrections or call agents.
 
-Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+Run the full independent acceptance matrix with evaluator-held expectations after execution is separately authorized.
 
-**Exit gate** All claim retrieval, denial classification and financial calculations are correct. Deterministic cases run without an LLM.
+**Exit gate** All claim retrieval, denial classification and financial calculations are correct without an LLM.
 
 ## WP06 A03 Authorization Investigator Agent
 

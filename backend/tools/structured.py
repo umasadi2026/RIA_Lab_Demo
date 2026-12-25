@@ -2,6 +2,7 @@
 import re
 import sqlite3
 from dataclasses import dataclass
+from ._instrument import _observed
 from typing import Literal
 
 from .claims import Provenance
@@ -128,15 +129,18 @@ def _lookup[T](model: type[T], *values: str) -> LookupResult[T]:
     return LookupResult("ok", matches) if matches else LookupResult("not_found")
 
 
+@_observed
 def get_patient(member_id: str) -> LookupResult[Patient]:
     """Keep all matching patients if a member ID occurs across payers."""
     return _lookup(Patient, member_id)
 
 
+@_observed
 def get_encounter(encounter_id: str) -> LookupResult[Encounter]:
     return _lookup(Encounter, encounter_id)
 
 
+@_observed
 def get_remittance(claim_id: str) -> LookupResult[Remittance]:
     return _lookup(Remittance, claim_id)
 
