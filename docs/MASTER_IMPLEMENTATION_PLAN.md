@@ -50,22 +50,67 @@ Owner-approved WP03E revision (2026-12-25). The WP03 gate covers 12 tools. Use t
 
 **Exit gate** All tools pass independent source-based tests for valid input, invalid IDs, missing information and conflicts.
 
-## WP04 Shared contracts and traceability
+## WP04 — Shared foundations, human governance and evaluation
 
-**Requires** WP03.
+**Technical acceptance, 2026-12-25.** WP03 closed on main at `208fcb5`. The owner accepted WP04A–F under the revised Golden Set scope below. Git checkpoint authorization remains separate. See the [architecture decisions](ARCHITECTURE_DECISIONS.md) for review validity, privacy and scoring rules.
 
-| Contract | Purpose |
-|---|---|
-| AgentTask | Typed task, scope and correlation IDs |
-| AgentResult | Structured findings, status and evidence refs |
-| EvidenceReference | Source record or original PDF page locator |
-| InvestigationState | Shared case information and checkpoints |
-| TraceEvent | Agent, tool, model or human activity |
-| HumanReviewDecision | Approval, rejection or escalation |
+### WP04A — Common contracts
 
-Record invocation IDs, input/output references, tool calls, evidence, duration, status, errors and model usage where available. Do not expose private answer keys to the agent or log private model reasoning. Build an independent invocation and comparison harness.
+- **Objective** Define what components can exchange and what only the independent evaluator may see.
+- **Deliverables** Versioned AgentTask, AgentResult, EvidenceReference, InvestigationState, TraceEvent, HumanReviewDecision, HumanFeedback, EvaluationCase and EvaluationResult schemas. The WP04A owner specification uses EvaluationCase and places run_id on EvaluationResult. Include correlation IDs, typed statuses, field constraints, sanitized examples and compatibility rules. Represent source keys, PDF page and excerpt, policy version, integer cents and unknown values explicitly. Separate executable inputs from evaluator-only criteria.
+- **Dependencies** Approved WP03 interfaces and a decision on the Pydantic dependency before implementation.
+- **Independent tests** Round-trip valid examples. Reject missing identifiers, unsupported versions, invalid pages, lost nulls, conflicting review types, unsupported clarifications and expected-answer fields in task payloads.
+- **Acceptance criteria** All schema fixtures pass or fail as specified. Both review paths and all four evaluation states are representable. No private answers enter execution contracts.
+- **Explicit exclusions** Persistence, actual reviews, evaluator execution, agent prompts and evidence package assembly.
 
-**Exit gate** Invoke any component independently, inspect the persisted trace and compare its result against expected source-derived facts.
+### WP04B — Shared investigation state and runtime SQLite
+
+- **Objective** Preserve investigation progress across process boundaries while keeping source evidence immutable.
+- **Deliverables** Separate ignored runtime database, schema initialization and versioning, transactional state snapshots, case/run IDs, task references, gaps, evidence and recommendation versions, review status, budget and checkpoint pointers. Define active-case uniqueness and stale-write handling.
+- **Dependencies** WP04A contracts and the frozen source/runtime path separation.
+- **Independent tests** Use temporary databases for create, reload, rollback, concurrent duplicate starts, stale updates, case isolation and reopening after interruption. Compare source hashes.
+- **Acceptance criteria** Reopened state matches the last committed version. A duplicate start cannot create a second active investigation for a claim. Failed writes preserve prior state. All nine source hashes remain unchanged.
+- **Explicit exclusions** Source writes, production concurrency guarantees, LangGraph, live dispatch and automated recovery orchestration.
+
+### WP04C — Append-only execution traces
+
+- **Objective** Reconstruct every attempted invocation, including failed, interrupted and retried work.
+- **Deliverables** Append and query interfaces for immutable events with sequence and event IDs, run, parent task, task, invocation, attempt and tool IDs, UTC times, duration, outcome, bounded redacted input/output references, evidence, errors and usage/cost when available.
+- **Dependencies** WP04A identifiers and WP04B runtime transactions.
+- **Independent tests** Replay successful and failed fixture calls, interrupted starts, retries, duplicate event delivery, equal timestamps, redaction and attempted updates/deletions.
+- **Acceptance criteria** Ordered history reconstructs each attempt once. Retries preserve earlier errors. Incomplete attempts stay visible. Mutation is rejected and secrets, private reasoning and answer keys are absent.
+- **Explicit exclusions** Live model calls, workflow scheduling, trace UI and claims of tamper-proof storage.
+
+### WP04D — Versioned review and feedback
+
+- **Objective** Resolve evidence gaps separately from permission to prepare a mock correction.
+- **Deliverables** Persist review requests, immutable decisions, evidence snapshots, supersession links, feedback candidates and correlated trace events. Record reviewer identity, decision, rationale, evidence references, recommendation version and UTC timestamp. Bind decisions to the exact reviewed state.
+- **Dependencies** WP04A review types, WP04B state revisions and WP04C history.
+- **Independent tests** Exercise unsupported clarification, evidence-backed clarification, rejection, escalation, approval, repeat submission, stale approval, changed evidence, revised recommendation and feedback isolation.
+- **Acceptance criteria** Unsupported clarification leaves the gap open. Clarification never grants action approval. Only current explicit approval clears the review gate. Material changes invalidate prior authority while retaining history. Feedback has no automatic effect.
+- **Explicit exclusions** Authentication infrastructure, reviewer UI, executing corrections, learning pipelines, rule edits, automatic Golden Set changes and training.
+
+### WP04E — Independent evaluator and Golden Set V1.0 registration
+
+**Owner-approved scope, 2026-12-25.** Aggregate metadata registration satisfies WP04. Before evaluating applicable actual agent outputs, a separately authorized independent acceptance process must verify individual private scenario bindings, applicable version matches and coverage. Keep expected answers outside Git, the development workspace, development agents and operational runtime components. Actual agent accuracy remains unestablished.
+
+- **Objective** Demonstrate reproducible independent comparison with synthetic fixtures.
+- **Deliverables** Offline comparator, synthetic evaluation tests, versioned rubric, aggregate reporting and [Golden Set V1.0 metadata](../evaluation/golden_set_v1.json) identifying the ten-scenario population, frozen source manifest, registry and rubric versions.
+- **Dependencies** WP04A–D gates and approved aggregate WP02 documentation.
+- **Independent tests** Use new synthetic fixtures for exact matches, noncritical omissions, wrong amounts, unsupported citations, hidden conflicts, stale approvals, execution failures, missing prerequisites and deliberate answer-leak checks. Exercise each scoring state.
+- **Acceptance criteria** All fixture verdicts match the approved rubric deterministically. Mandatory evidence and governance failures cannot pass or receive partial credit. Verify the aggregate count and version metadata without accessing private cases. Report all four counts and distinguish simulation from measured performance.
+- **Explicit exclusions** Agent access to private data, automatic baseline promotion, live agent accuracy claims, model calls and use of additional held-out scenarios.
+
+### WP04F — Combined validation and checkpoint preparation
+
+- **Objective** Verify the foundations together before requesting the WP04 checkpoint.
+- **Deliverables** Regression results, synthetic integration run, persisted trace and review audit, evaluator registration confirmation, source hash comparison, limitations and exact Git candidate list.
+- **Dependencies** Evidence of acceptance for WP04A–E.
+- **Independent tests** Rerun WP03 regressions and WP04 suites. Exercise a tool-backed fixture through save, restart, clarification, revised recommendation, stale decision rejection, renewed approval and independent scoring. Include a failed attempt and retry. Check Git exclusions and whitespace.
+- **Acceptance criteria** Required tests pass, all attempts and decision versions reconcile, stale approval cannot authorize work, Golden Set V1.0 contains aggregate metadata only, nine hashes match and no private or runtime artifacts appear in candidate files. Document actual failures and obtain owner review before checkpointing.
+- **Explicit exclusions** Automatic staging or commits, WP05 implementation, integration of agents, live acceptance, production deployment and WP14 held-out evaluation.
+
+**WP04 exit gate** Demonstrate independent component invocation, durable state, inspectable traces, distinct review gates, metadata registration and reproducible synthetic evaluation. A fixture pass establishes foundation behavior only. Obtain separate checkpoint and progression approvals.
 
 ## WP05 A02 Claims Intelligence Agent
 

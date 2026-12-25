@@ -127,6 +127,70 @@ The sandbox blocked interpreter startup before discovery. The approved external 
 
 Duplicate-investigation suppression remains unverified because active-case state is unavailable. Transcription checks cannot establish semantic correctness or authenticate reviewers. Validate interpretation against original pages during A04 acceptance in WP07. Evidence package assembly is deferred until after WP04 and required before WP08 acceptance. Human approval remains mandatory for mock corrections.
 
+## WP04 planning review — 2026-12-25
+
+Verified WP03 checkpoint `208fcb5` on main. The sandbox denied Python startup. An authorized read-only retry confirmed Python 3.14.11, SQLite 3.50.4 and unittest. Pydantic and pytest were absent. No WP04 implementation tests or Golden Set runs were performed. The WP03 counts above are historical. No project API usage or cost.
+
+## WP04A — 2026-12-25
+
+Sandbox startup failed before pip could run. The authorized external retry verified the project .venv, Python 3.14.11 and compatible Windows wheels. Pydantic 2.14.4 imported from .venv and pip check passed. All 16 independent synthetic contract tests passed. Repeated discovery patterns selected only the 13 claim tests in the first regression invocation. The remaining three modules passed 42/42 separately. Total 55/55 regressions, zero failures, errors or skips. Nine frozen SHA-256 hashes matched before and after. No model calls or spend. Owner manual results pending. See runtime/reports/WP04_A_ImplementationValidation_V1.0.md locally.
+
+### WP04A owner acceptance
+
+Owner confirmed Pydantic 2.14.4 and all nine contract imports, 16/16 independent contract tests and 71/71 full tests. WP04A accepted.
+
+## WP04B — 2026-12-25
+
+The sandbox denied interpreter startup before discovery. Using the authorized project interpreter, 15/15 temporary-store tests passed independently, then 71/71 existing tests passed. Combined rerun passed 86/86 with no failures, errors or skips. A forced insert failure rolled back the pointer and active flag. Concurrent writers produced one committed update and one stale rejection. Two simultaneous local starts for one claim produced one row. This does not establish workflow-wide duplicate suppression.
+
+The ignored runtime database initialized twice and contained zero investigations. All nine source hashes matched the frozen baseline before and after. No project API calls or cost. Owner acceptance pending. See runtime/reports/WP04_B_ImplementationValidation_V1.0.md locally.
+
+### WP04B owner acceptance
+
+Owner confirmed investigation creation and retrieval, state revision and history, and 86/86 regression passes. WP04B accepted.
+
+## WP04C — 2026-12-25
+
+Restricted Python startup was denied before discovery. The authorized interpreter passed 16 initial tests, then 18/18 after expanding reference and malformed-provenance checks. All 86 existing tests passed independently. The combined suite passed 104/104, with zero failures, errors or skips. Separate manual command rehearsals passed for correlated success and not_found. Owner WP04C verification remains pending.
+
+Temporary databases preserved ordered history across connection closure and reinitialization. Injected failures blocked execution before a start commit or left an incomplete start and raised a recording error after execution. Reinitializing the working trace schema preserved WP04B compatibility. All nine frozen hashes matched before and after. No API calls or cost. See runtime/reports/WP04_C_ImplementationValidation_V1.0.md locally.
+
+### WP04C owner acceptance
+
+Owner confirmed parent-child invocation tracking, not-found business outcome traceability and 104/104 regression passes. WP04C accepted.
+
+## WP04D — 2026-12-25
+
+The sandbox denied Python startup before discovery. The approved external interpreter passed 17 initial tests, then 19/19 after adding rule-version and foreign-trace checks. All 104 prior tests passed independently. The combined run passed 123/123 with zero errors, failures or skips. Both focused owner commands passed in rehearsal. Manual acceptance remains pending.
+
+Temporary SQLite tests used synthetic evidence, rule fixtures and controlled deterministic validation responses. The store rejected unsupported approvals and stale or mismatched reviews, retained prior decisions and conflicting snapshots, and isolated feedback. Forced failures after inserts rolled back decision and feedback writes. Trace links were checked against existing events. Joint trace writes were not tested or implemented. All nine frozen hashes matched before and after. No API usage or cost. See runtime/reports/WP04_D_ImplementationValidation_V1.0.md.
+
+### WP04D owner acceptance
+
+Owner confirmed human decision persistence and version binding, stale decision detection and history preservation, and 123/123 regression passes. WP04D accepted.
+
+## WP04E — 2026-12-25
+
+The sandbox denied interpreter startup before discovery. The authorized project interpreter passed the isolated synthetic evaluation suite 17/17 and then the 123 existing regressions. Both focused verification commands passed in rehearsal. The combined suite passed 140/140 with no failures, errors or skips. These are test counts, not agent accuracy. The critical approval fixture correctly returned FAIL for both absent and denied approval.
+
+The registration uses only aggregate WP02 records. No private comparison, Golden Set execution, model calls or spending occurred. All nine source hashes matched the frozen manifest before and after. See runtime/reports/WP04_E_ImplementationValidation_V1.0.md locally.
+
+### WP04E owner acceptance
+
+Owner confirmed correct synthetic output evaluation, critical approval failure detection and 140/140 regression passes. WP04E accepted.
+
+## WP04F — 2026-12-25
+
+The sandbox denied interpreter startup during the environment check. The authorized external retry confirmed all five exact pins, Pydantic 2.14.4 and a clean pip check. Unit discovery passed 140/140 in 1.641 seconds. Independent integration discovery passed 5/5 in 0.383 seconds. 145 unique tests, zero failures, errors, skips or pending automated tests. Both focused verification commands and the combined command passed in rehearsal.
+
+Four synthetic tests exercised all twelve tools across temporary stores, including review freshness, retained conflicts, technical failure and retry, isolated histories, feedback and deterministic grading. The expected governance FAIL was correctly detected. One separate read-only smoke test checked frozen locators. Reinitializing populated stores retained their histories. Nine SHA-256 hashes matched before and after. No live accuracy measurement, private comparison or API spending. Manual acceptance pending. See runtime/reports/WP04_F_IntegratedValidation_V1.0.md.
+
+## WP04 final acceptance — 2026-12-25
+
+Owner accepted WP04A–F and confirmed the supported and negative governance pathways, 140/140 unit tests and 5/5 integration tests. Final independent rerun passed 140 in 1.675 seconds and five in 0.367 seconds. Total 145 unique passes, zero failures, errors, skips or pending WP04 tests. The sandbox denied startup before pip check. The authorized project interpreter verified all five pins and dependency consistency. All nine source SHA-256 hashes matched.
+
+Aggregate-only Golden Set V1.0 registration was accepted. No private cases were accessed or scored. Actual agent accuracy remains untested. API spending $0.00. Technical acceptance is complete and the Git checkpoint awaits authorization. See runtime/reports/WP04_Final_Closure_V1.0.md.
+
 ## Future run record
 
 Append one record per attempt. Link retests to the original failure and retain both. Use sanitized references only.

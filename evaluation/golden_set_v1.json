@@ -1,0 +1,20 @@
+{
+  "golden_set_id": "RIA-WP02",
+  "version": "1.0",
+  "baseline_scenarios": 10,
+  "source_foundation_version": "1.0",
+  "source_manifest": "docs/TEST_RESULTS.md#wp02-baseline",
+  "business_rules_version": "1.0",
+  "rubric_version": "1.0",
+  "scope": "Synthetic outpatient MRI claims, source evidence, finances, tools, conflicts, review and policy safeguards",
+  "review_status": "WP02 Part B independently reviewed 10 of 10 baseline scenarios",
+  "approval_status": "Owner approved the frozen WP02 business baseline",
+  "registration": "aggregate_metadata_only",
+  "private_binding": "not_verified_in_WP04E",
+  "limitations": [
+    "No private scenarios loaded or scored in WP04E",
+    "No live component accuracy measured",
+    "Active-case suppression and reviewer authentication remain unverified",
+    "Additional held-out scenarios reserved for later acceptance"
+  ]
+}
