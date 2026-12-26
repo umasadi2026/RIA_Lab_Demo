@@ -130,6 +130,7 @@ def _supported(review):
     return True
 
 
+@_observed
 def validate_authorization(claim_id: str, reviewed: tuple[ReviewedEvidence, ...] = ()) -> Validation:
     """BR04–06/08. Missing page reviews cannot be waived by a caller flag."""
     checks = []

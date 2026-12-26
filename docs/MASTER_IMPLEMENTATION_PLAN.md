@@ -145,18 +145,27 @@ Objective. Determine whether authorization exists and applies to the denied clai
 
 | Component | Specification |
 |---|---|
-| Trigger | Validated claim assessment or returned A04 evidence |
-| Input | Claim, patient, service and authorization context. Validated findings |
-| Approved tools | get_authorization(), get_encounter(), validate_authorization(), get_case_evidence() |
-| LLM responsibility | Interpret ambiguous evidence or propose additional evidence needs. Applicability is checked in code. |
-| Structured output | AuthorizationAssessment: status, authorization_ref, match_results, evidence_refs, conflicts, gaps, evidence_request |
+| Trigger | Independent task or subsequent revalidation with trusted evidence |
+| Input | A03Task with claim, objective, version and correlation. Optional A02Result context and reviewed WP03 transcriptions. |
+| Approved tools | get_authorization(), find_documents(), validate_authorization(), get_payer_rules() |
+| Execution | Entirely deterministic V1.0. No model, separate rules engine or direct routing. |
+| Structured output | A03Result with execution status, authorization outcome, sufficiency, row or page candidates, applicability findings, rule and index references, gaps, conflicts, summary and advisory step. |
 
-1. Use the claim and service identifiers to search the structured authorization source.
-2. Validate identity, service, date and authorization status. Do not infer approval from missing records.
-3. Return a valid, missing, invalid, conflicting or uncertain assessment.
-4. If necessary, return a bounded evidence request for A04. When supplied document evidence, reassess applicability.
+WP06A covers message contracts and synthetic validation only. Require round trips, identity preservation, provenance and rejection of unsupported combinations. No investigation execution.
 
-Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+### WP06B standalone deterministic investigation
+
+Use validate_authorization(claim_id, reviewed) as the authoritative applicability check. It loads claim, encounter and patient, then calls get_authorization(member_id, payer_id) for all candidate records and find_documents(member_id, payer_id) for BR05 correspondence regardless of approval. Reviewed pages use extract_pdf_text internally, which resolves indexed documents. Do not call these nested dependencies separately by default. Reuse Validation.checks and rules. Request raw candidate or index metadata only when missing from that output. Use get_payer_rules(rule_id) for necessary policy text and version provenance. Preserve auth_record_id independently of authorization_id.
+
+| WP03 observations | A03 classification and advice |
+|---|---|
+| valid, applicable approval supported, BR05 complete, no unresolved gaps or contradictions | sufficient, A05 assessment only |
+| incomplete with relevant pending correspondence, including a structured approval awaiting inspection | incomplete, A04 |
+| conflicting, including contradictions that pending correspondence could clarify | conflicting, human clarification or A04 for that pending review. Keep the conflict. |
+| invalid, incomplete or absent authorization evidence after alternatives exhausted | insufficient, human clarification |
+| technical_failure or failed validation execution | failed execution, technical_failure and controlled_error |
+
+Inspect check reasons alongside status. An authorization lookup returning no rows does not establish absence. A top-level not_found can mean missing claim context. Do not claim exhausted alternatives after an early stop. Treat invalid_input as a controlled input failure. Unsupported page evidence remains unresolved. Do not infer a technical cause from an incomplete check. Revalidate trusted page transcriptions through WP03. Run the independent acceptance matrix only when separately authorized.
 
 **Exit gate** A03 correctly distinguishes every required evidence status and produces an appropriate evidence request or escalation.
 

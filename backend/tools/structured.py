@@ -145,11 +145,13 @@ def get_remittance(claim_id: str) -> LookupResult[Remittance]:
     return _lookup(Remittance, claim_id)
 
 
+@_observed
 def get_authorization(member_id: str, payer_id: str) -> LookupResult[Authorization]:
     """REL04 candidates, including cancellations and disputed records."""
     return _lookup(Authorization, member_id, payer_id)
 
 
+@_observed
 def find_documents(member_id: str, payer_id: str) -> LookupResult[DocumentReference]:
     """REL05 correspondence metadata, independent of structured approval status."""
     return _lookup(DocumentReference, member_id, payer_id)

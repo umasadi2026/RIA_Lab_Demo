@@ -13,6 +13,14 @@ These rules apply throughout this repository.
 9. Require human review for consequential recommendations. Never perform live claims or financial actions. Do not fabricate traces, success or business value.
 10. Keep credentials in ignored local configuration and execution artifacts under runtime/. Check untracked and staged paths and review staged content before each authorized checkpoint. Never force-add exclusions. Obtain explicit permission for commits and publication. Stop after reporting results, limitations and gate status.
 
+## Permanent decision and deferral register
+
+Before starting each package or phase, read [the register](docs/DECISION_AND_DEFERRAL_REGISTER.md) alongside the authoritative plan, architecture, progress and test records. Review section E, applicable decision IDs, due and overdue deferrals, risks and unresolved dependencies. Report blockers and scope conflicts before dependent work. Ask the owner to reconcile discrepancies. A review date or planned capability grants no implementation authority.
+
+During work, record approved decisions and amendments, new risks and limitations, and deliberate deferrals with a named trigger or milestone. Use the register's fields and lifecycle labels. Keep IDs stable, never reuse or delete them, and link each change to dated scope, implementation or validation evidence. Keep the tracked record useful without local reports. Never include private answers, detailed case evidence or sensitive runtime content.
+
+At each acceptance gate, reconcile sections A–E, counts, approvals, closures, outstanding and overdue work, and risks carried into later packages. Preserve historical entries and supersession links in D. Require evidence and owner approval to close, exclude or resolve an item. Record the old target, rationale and new trigger for every postponement. Never silently drop, repeatedly defer without explanation or revive excluded work. Keep the master plan and architecture decisions consistent with approved register changes. Leave proposed changes visibly pending until authorized.
+
 ## Permanent execution reporting standard
 
 Apply this standard to WP03A and every subsequent work package. At the end of each implementation, validation or troubleshooting activity, including failed or blocked attempts, save a complete Markdown report under `runtime/reports/` before responding.
@@ -31,6 +39,7 @@ Each report must cover all of the following. Mark unavailable evidence or inappl
 - Governance and source integrity checks
 - API usage and cost
 - Recommended next steps and approval needed
+- A concise register update listing new or amended decision IDs, new or amended deferral IDs, new, changed or resolved risk IDs, outstanding items due before the next package and required owner decisions. State “none” for empty categories.
 
 Keep docs/BUILD_PROGRESS.md and docs/TEST_RESULTS.md current with concise, approved milestone summaries. Preserve failure and retest history. Keep detailed execution reports out of Git.
 

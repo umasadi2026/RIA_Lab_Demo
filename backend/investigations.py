@@ -209,6 +209,13 @@ def get_state(investigation_id: UUID, version: int | None = None) -> Investigati
 
 def save_state(investigation_id: UUID, state: InvestigationState, *,
                expected_version: int) -> InvestigationState:
+    with _saving_state(investigation_id, state, expected_version=expected_version) as (_, validated):
+        return validated
+
+
+@contextmanager
+def _saving_state(investigation_id, state, *, expected_version):
+    """Allow an internal version-bound detail insert before snapshot commit."""
     key = _key(investigation_id)
     state = _validate(state)
     _positive(expected_version)
@@ -230,7 +237,7 @@ def save_state(investigation_id: UUID, state: InvestigationState, *,
         if changed.rowcount != 1:
             raise VersionConflict("Concurrent revision")
         _append(db, state)
-    return state
+        yield db, state
 
 
 def get_history(investigation_id: UUID) -> tuple[InvestigationState, ...]:

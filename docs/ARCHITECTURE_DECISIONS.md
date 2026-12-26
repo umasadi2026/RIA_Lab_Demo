@@ -168,6 +168,28 @@ Each trace append and the version-checked snapshot save commit separately. Save 
 
 Owner acceptance covers the deterministic V1.0 investigator on the frozen ten-case roster. A02 requires no LLM. Held-out evaluation and full active-investigation and duplicate suppression remain unverified. Future restart, retry and multi-agent orchestration must account for separate state and trace transactions. Retain the validated A02Result with its run, task, invocation and state version for downstream context. The shared snapshot and trace alone cannot reconstruct all assessment fields. No downstream handoff was implemented in WP05.
 
+## WP06A · Deterministic A03 evidence assessment
+
+The registry owns policy and WP03 implements the checks. A03 will coordinate retrieval and assess sufficiency. Only the future orchestrator routes. A04 interprets correspondence and A05 assesses recovery. A03 neither invokes them nor approves action. Prior A02 context never substitutes for current source validation.
+
+Use backend.contracts.a03 for the typed task and result. Bind structured candidates to authorizations row keys even when references repeat. Bind document candidates to source pages and indexed rows. Use the inherited evidence tuple for rule, row and page provenance. Correspondence checked means the index was inspected. Pending document IDs identify remaining review. Sufficient evidence requires explicit BR04 and BR05 support, one unambiguous applicable reference and reviewed support for every indexed document. A possible review may coexist with a conflict.
+
+Only trusted WP03 ReviewedEvidence transcriptions may enter reviewed. Model candidates remain unverified. Contract validation checks representation and consistency. It cannot authenticate reviewers, verify page meaning, prove retrieval completeness or validate source joins. WP03 page support can conflate extraction failure with unsupported transcription. Preserve uncertainty and report any need for a validator change separately.
+
+## WP06C · Version-bound A03 results and nested traces
+
+Under D09, D10 and D25, initialize the additive A03 detail store after investigation and trace storage. Use explicit run_a03 calls only. Correlate supplied A02 results with their original successful invocation, task and snapshot. A02 fields outside persisted findings still require trusted custody. Never derive them from traces.
+
+An immutable a03_results row and the next snapshot share the existing version-checked write transaction. Keep the input version on A03Result and the new version on its storage reference. The successful agent terminal event links the result ID separately. Reject stale references by default and require explicit historical reads. A committed snapshot alone cannot establish completion. Reconcile interrupted writes before resuming. No automatic replay.
+
+Trace nested lookups under the actual validator invocation. Preserve page locators with redacted excerpts. Failed extraction prevents a successful assessment. Readable but unsupported evidence stays unresolved. F20 remains in progress for cross-agent context and restart.
+
+## WP06E · Initial A03 acceptance boundary
+
+Owner acceptance covers deterministic initial authorization assessment and advisory routing for the applicable V1.0 population. A saved handoff snapshot retains the ordered distinct union of upstream and assessment evidence. Compare the detailed A03 result against its own references. A02 setup tools retain the A02 invocation as parent, including rule retrieval. A03 validation and registry lookup are direct children of A03. Lookups inside validation belong to that validator invocation.
+
+These conventions explain the WP06D.2 comparison correction. Neither separate persistence transactions nor trace redaction provide complete replay. A03 still depends on WP03 descriptions. Actual semantic document interpretation, recovery assessment and multi-agent dispatch remain deferred. See the [register](DECISION_AND_DEFERRAL_REGISTER.md) for residual risks and review gates.
+
 ## Deferred and open decisions
 
 Exclude enterprise ontology discovery, Neo4j, embeddings, vector databases, general enterprise Q&A, external agent messaging, live EHR/RCM/payer connections, autonomous submission and real transactions. Model choice, budgets, tool signatures and persistence schema require later review. Reconcile the WP06 case-evidence and WP07 metadata helpers with the WP03 tool list before implementation. Record future changes with date, owner authorization, rationale and affected gates.

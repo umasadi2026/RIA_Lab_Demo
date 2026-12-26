@@ -15,13 +15,20 @@ ToolName = Literal["get_claim", "get_patient", "get_encounter", "get_remittance"
                    "get_denial_definition", "validate_recovery_option"]
 
 
+SUCCESS_OUTCOMES = ("ok", "not_found", "unsupported", "missing_input",
+                    "valid", "invalid", "incomplete", "conflicting")
+
+
 class Record(TraceEvent):
     """TraceEvent plus run context and optional actual measurements."""
     run_id: UUID4
     parent_task_id: UUID4 | None = None
     tool_name: ToolName | None = None
     outcome: Literal["ok", "not_found", "invalid_input", "technical_failure",
-                     "exception", "unsupported", "missing_input"] | None = None
+                     "exception", "unsupported", "missing_input", "valid",
+                     "invalid", "incomplete", "conflicting"] | None = None
+    assessment: Literal["sufficient", "insufficient", "conflicting", "incomplete",
+                        "technical_failure"] | None = None
     error_code: Literal["technical_failure", "tool_exception", "timeout",
                         "execution_failed", "invalid_input"] | None = None
     model_name: str | None = None
@@ -40,9 +47,12 @@ class Record(TraceEvent):
             raise ValueError("Success cannot carry an error")
         if (self.kind == "tool") != (self.tool_name is not None):
             raise ValueError("Tool events require a known tool name")
+        if self.assessment is not None and (
+                self.agent_id != "A03" or self.kind != "agent" or
+                self.status != ("failed" if self.assessment == "technical_failure" else "succeeded")):
+            raise ValueError("Invalid A03 assessment")
         if self.outcome is not None:
-            expected = "succeeded" if self.outcome in (
-                "ok", "not_found", "unsupported", "missing_input") else "failed"
+            expected = "succeeded" if self.outcome in SUCCESS_OUTCOMES else "failed"
             if self.kind != "tool" or self.status != expected:
                 raise ValueError("Inconsistent tool outcome")
         if self.parent_task_id and not self.parent_invocation_id:

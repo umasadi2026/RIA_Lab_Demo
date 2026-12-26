@@ -1,6 +1,6 @@
 # Build progress
 
-**2026-12-25 · WP05 accepted for deterministic V1.0 · Git checkpoint pending**
+**2026-12-25 · WP06 initial deterministic A03 accepted · Git checkpoint pending**
 
 WP01 closed on main at `a2b8924f35e723c7e7454f1ead07c22b9913ac92`. The working tree was clean before WP02.
 
@@ -26,8 +26,9 @@ WP02 closed on main at `c32767016ea58615a736c78664d48f4250bd6721`. The V1.0 free
 |---|---|
 | WP03 | Closed on main at `208fcb5a09686f9fc66b693e410ff41181c685cf`. 12 deterministic tools, 55/55 automated passes, 17/17 manual passes and nine unchanged source hashes at closure. |
 | WP04 | Owner accepted A contracts, B persistence, C traces, D review and feedback, E evaluation and F integration. Final rerun passed 145/145. [Golden Set V1.0](../evaluation/golden_set_v1.json) metadata satisfies WP04. Independent private binding and coverage verification is mandatory before applicable agent evaluation. Committed on main at `990e381`. |
-| WP05 | Owner accepted A02 contracts, standalone investigation and runtime integration. Ten frozen executions passed independent evaluation across all 120 checks. WP05E reran 178 tests successfully. Await Git checkpoint authorization. |
-| WP06–WP09 | Pending separate authorization and independent acceptance for A03, A04, A05 and A01. |
+| WP05 | Owner accepted A02 contracts, standalone investigation and runtime integration. Ten frozen executions passed independent evaluation across all 120 checks. WP05E reran 178 tests successfully. Committed on main at `46d9156`. |
+| WP06 | Owner accepted initial deterministic A03, including the safety safeguards, register and runtime integration. WP06D.1 froze eight applicable investigations. WP06D.2 initially flagged all eight due to evaluator assumptions. Corrected comparison passed 8/8, 80/80 checks and both paid exclusions. WP06E reran 226 tests successfully. Git checkpoint authorization pending. |
+| WP07–WP09 | Document interpretation, recovery assessment and supervision await separate authorization and acceptance. |
 | WP10–WP11 | Pending. Integrate and verify governed restart and resume. |
 | WP12–WP13 | Pending. Test API then React workbench. |
 | WP14 | Pending. Validate outcomes and compare business value. |

@@ -225,6 +225,32 @@ Final rerun passed 161/161 unit and 17/17 integration tests. All nine frozen sou
 
 The evaluator checked identity, billing, lifecycle, threshold, advice, rule references and trace relationships outside dedicated scorer fields. The roster did not independently exercise the exact threshold, missing amounts or materially conflicting A02 inputs. Held-out evaluation remains pending.
 
+## WP06A · 2026-12-25
+
+Initial 10 focused, 171 unit and 17 integration checks passed. Added JSON origin and unexamined correspondence safeguards. Final 11/11 synthetic contract tests, 172/172 unit including those 11, and 17/17 integration passed (189 unique). No failures or skips. Verified all nine frozen hashes before and after. No A03 investigation or accuracy assessment. Owner verification pending.
+
+## WP06B · 2026-12-25
+
+Owner verified WP06A contracts 11/11, unit 172/172 and integration 17/17 (189 unique). Initial WP06B run passed 12 focused, 184 unit and 17 integration. After expanding upstream and early failure coverage, 14/14 focused, 186/186 unit and 17/17 integration passed (203 unique). Zero failures or skips. One standalone frozen-source demonstration completed without state writes or downstream execution. All nine frozen hashes matched before and after. No independent acceptance comparison.
+
+## WP06B.1 · 2026-12-25
+
+Owner verified WP06B (14 focused, 186 unit and 17 integration) and the standalone demonstration with correct provenance. Before correction, five synthetic safety tests recorded 24 failed subtests and two errors, including premature A05 advice and uncaught malformed responses. After A03-only checks, all five passed. Expanded verification passed 7/7 safety, 21/21 investigator, 193/193 unit and 17/17 integration (210 unique). No final failures or skips. Nine source hashes matched before and after. WP03 unchanged.
+
+## WP06C · 2026-12-25
+
+Owner accepted the register and WP06B.1 after 7/7 focused, 193/193 unit and 17/17 integration checks (210 unique). WP06C initially passed 15 focused checks. Added a concurrent writer test and strengthened correlation. Final 16/16 focused, 193/193 unit and 33/33 integration passed (226 unique, zero failures or skips). Disposable demo retrieved an identical typed result after reopening. Snapshot and detail rolled back together on an injected detail failure. A missing terminal trace prevented completed retrieval. Extraction tests used a synthetic reader boundary. All nine hashes matched before and after. Independent A03 acceptance pending.
+
+## WP06D.1 · 2026-12-25
+
+Owner accepted WP06C after 16/16 focused, 193/193 unit and 33/33 integration passes (226 unique) and identical result retrieval after reopening. WP06D.1 reconciled ten unique claims against frozen A02 outputs. Two paid claims required no new calls. Eight fresh A02 setups matched their frozen findings (64 calls, 144 events). Eight initial A03 executions succeeded once each (56 calls, 128 events). All eight saved results matched retrieval. No technical failures, incomplete executions or retries. Both observation digests verified and all nine frozen source hashes unchanged. Business sufficiency and semantic correctness were not scored.
+
+## WP06E · 2026-12-25
+
+Owner accepted initial deterministic A03 only. Preserved the WP06D.2 failure and corrected comparison above. The sanitized evaluator report confirms unchanged sealed criteria. Closure independently verified the ordered cumulative evidence in all eight version-3 snapshots, A02 agent parenting and 40 nested A03 validator calls. No private criteria were opened and no observations were rescored.
+
+Final regression passed 193/193 unit and 33/33 integration tests (226 unique). Both original observation hashes, 22/22 backend implementation digests and 9/9 frozen source hashes matched. No critical discrepancies or API spending. Held-out performance and document interpretation remain unverified.
+
 ## Future run record
 
 Append one record per attempt. Link retests to the original failure and retain both. Use sanitized references only.
@@ -239,3 +265,7 @@ Append one record per attempt. Link retests to the original failure and retain b
 | Cost | Duration, calls, tokens, retries and actual spend where available |
 | Verdict | Pass, fail, blocked or skipped with reason and gate impact |
 | Follow-up | Actual error, defect owner, correction, retest ID, limitations and reviewer decision |
+
+## WP06D.2 · 2026-12-25
+
+Sandbox interpreter probe denied. Authorized retry succeeded. Verified 10 private bindings, both batch artifacts, 22 implementation files and 9 frozen sources. First evaluator pass flagged all eight applicable cases because it expected standalone version 3 evidence and immediate parent nesting for the A02 rules lookup. Preserved the failures externally. Retested against the documented cumulative snapshot and agent parent for setup, retaining validator nesting for A03. Same frozen criteria and observations, unchanged scorer. Final 8 PASS, 0 PARTIAL, 0 FAIL, 0 NOT_RUN, 80/80 criteria matched. Two correct paid exclusions, zero incorrect. Verified 56 A03 calls across 128 events separately from 64 setup calls across 144 events. No agent reruns or API spend. Initial investigation only. Owner closure pending.

@@ -1,4 +1,4 @@
-"""WP04 lookups and context-local observation of A02 tools."""
+"""WP04 lookups and context-local observation of standalone tools."""
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from time import monotonic_ns
@@ -8,7 +8,8 @@ from backend import investigations
 from backend.contracts import EvidenceReference
 from backend.tools.claims import get_claim
 from backend.tools.structured import get_remittance
-from .store import Record, RejectedEvent, TraceFailure, append
+from .store import SUCCESS_OUTCOMES, Record, RejectedEvent, TraceFailure, append
+from backend.tools._instrument import _parent
 
 _LOOKUPS = {"get_claim": get_claim, "get_remittance": get_remittance}
 
@@ -22,7 +23,7 @@ class ToolTraceFailure(TraceFailure):
 
 
 def _finish(start, started, outcome, evidence=()):
-    failure = outcome not in ("ok", "not_found", "unsupported", "missing_input")
+    failure = outcome not in SUCCESS_OUTCOMES
     end = start.model_copy(update={
         "event_id": uuid4(), "timestamp": datetime.now(UTC),
         "duration_ms": (monotonic_ns() - started) // 1_000_000,
@@ -76,6 +77,12 @@ def trace_tool(context: Record):
 
 
 def _references(name, result):
+    if name == "validate_authorization":
+        return ()  # Nested calls supply actual row locators.
+    if name == "extract_pdf_text":
+        return tuple(EvidenceReference(kind="page", source_version="1.0", source_id=p.document_id,
+                                       page_number=p.page_number, excerpt="[omitted]")
+                     for p in result.pages)
     if name in ("get_payer_rules", "get_denial_definition"):
         rules = result.rules if name == "get_payer_rules" else (result.rule,)
         return tuple(EvidenceReference(kind="rule", source_id=r.id, source_version=r.version)
@@ -87,13 +94,20 @@ def _references(name, result):
                                    source_version=r.version) for r in rows if r)
 
 
+_ALLOWED = {
+    "A02": {"get_claim", "get_patient", "get_encounter", "get_remittance",
+            "calculate_exposure", "get_denial_definition", "get_payer_rules"},
+    "A03": {"validate_authorization", "get_claim", "get_patient", "get_encounter",
+            "get_authorization", "find_documents", "extract_pdf_text", "get_payer_rules"},
+}
+
+
 @contextmanager
-def _observe_a02(parent, name):
-    if name not in {"get_claim", "get_patient", "get_encounter", "get_remittance",
-                    "calculate_exposure", "get_denial_definition", "get_payer_rules"}:
-        raise TraceFailure("Unsupported A02 tool")
+def _observe(parent, name):
+    if name not in _ALLOWED.get(parent.agent_id, ()):
+        raise TraceFailure("Unsupported tool")
     start = Record(investigation_id=parent.investigation_id, run_id=parent.run_id,
-                   agent_id="A02", kind="tool", tool_name=name, task_id=parent.task_id,
+                   agent_id=parent.agent_id, kind="tool", tool_name=name, task_id=parent.task_id,
                    invocation_id=uuid4(), attempt_id=uuid4(), parent_task_id=parent.task_id,
                    parent_invocation_id=parent.invocation_id, timestamp=datetime.now(UTC),
                    status="running")
@@ -110,6 +124,7 @@ def _observe_a02(parent, name):
             raise ToolTraceFailure(result.status) from exc
         _finish(start, started, result.status, refs)
 
+    token = _parent.set(start) if name == "validate_authorization" else None
     try:
         yield record
     except TraceFailure:
@@ -118,3 +133,6 @@ def _observe_a02(parent, name):
     except Exception:
         _finish(start, started, "exception")
         raise
+    finally:
+        if token is not None:
+            _parent.reset(token)

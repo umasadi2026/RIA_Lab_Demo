@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from ._instrument import _observed
 from .sources import _connection, resolve_source
 
 
@@ -77,6 +78,7 @@ def _extract(path: Path, document_id: str, reference: str) -> Extraction:
     return Extraction("ok", pages)
 
 
+@_observed
 def extract_pdf_text(document_id: str) -> Extraction:
     """Return every page, including blank pages, in one-based source order."""
     if type(document_id) is not str or not re.fullmatch(r"DOC-[0-9]{3}", document_id):
