@@ -4,10 +4,10 @@ from datetime import UTC, datetime
 from time import monotonic_ns
 from uuid import UUID, uuid4
 
-from backend import investigations as states, traceability as trace
+from backend import document_reviews as reviews, investigations as states, traceability as trace
 from backend.agents.a03 import investigate_authorization
 from backend.contracts.a02 import A02Result
-from backend.contracts.a03 import A03Result, A03Task
+from backend.contracts.a03 import A03Result, A03Task, ReviewBinding
 from backend.tools._instrument import _parent
 from backend.tools.validation import ReviewedEvidence
 
@@ -18,6 +18,22 @@ class Execution:
     result: A03Result
     saved_version: int | None
     result_id: UUID | None
+
+
+@dataclass(frozen=True)
+class _Handoff:
+    record: reviews.Record
+    rows: tuple[ReviewedEvidence, ...]
+    binding: ReviewBinding
+
+    def check_result(self, result):
+        expected = [(r.document_id, r.page_number, r.authorization_id) for r in self.rows]
+        actual = [(c.source.source_id, c.source.page_number, c.authorization_id)
+                  for c in result.candidates if c.source.kind == "page"]
+        if (result.review_binding != self.binding or sorted(actual) != sorted(expected)
+                or {e.source_id for e in result.evidence if e.table == "document_index"}
+                != {r.document_id for r in self.rows}):
+            raise reviews.StaleReview("Assessment does not cover the complete reviewed scope")
 
 
 class IncompleteTrace(trace.TraceFailure):
@@ -45,7 +61,7 @@ def initialize() -> None:
 
 def get_result(investigation_id: UUID, *, version: int, invocation_id: UUID,
                result_id: UUID, historical: bool = False) -> A03Result:
-    """Require the exact saved reference and a committed successful terminal event."""
+    """Assessment detail only. Governed consumers must use a04_runtime.get_review_binding."""
     key = states._key(investigation_id)
     with states._transaction() as db:
         meta = states._get(db, key)
@@ -83,6 +99,12 @@ def _context(state, meta, task):
     agents = {e.task_id: e for e in events if e.kind == "agent" and e.status == "succeeded"}
     if any(key not in agents for key in state.task_ids):
         raise ValueError("Unverified task history")
+    if any(agents[key].agent_id == "A04" for key in state.task_ids):
+        raise ValueError("Use governed document revalidation")
+    if task.reviewed:
+        with states._transaction() as db:
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE name='a04_results'").fetchone():
+                raise ValueError("A04-enabled stores require a persisted document review")
     prior = task.upstream
     upstream_ids = [key for key in state.task_ids if agents[key].agent_id == "A02"]
     if prior:
@@ -122,18 +144,33 @@ def _context(state, meta, task):
     return None
 
 
-def _save(state, result, previous, result_id):
-    if previous and not set(previous.evidence) <= set(result.evidence):
-        raise ValueError("Revalidation cannot discard prior evidence")
-    updated = state.model_copy(update=dict(
+def _successor(state, result):
+    return state.model_copy(update=dict(
         investigation_version=state.investigation_version + 1,
         evidence_version=state.evidence_version + 1,
         task_ids=state.task_ids + (result.task_id,),
         status="running" if result.sufficiency == "sufficient" else "blocked",
         evidence=tuple(dict.fromkeys(state.evidence + result.evidence)),
         evidence_status=result.evidence_status, gaps=result.gaps, conflicts=result.conflicts))
+
+
+def _save(state, result, previous, result_id, handoff):
+    if previous and not set(previous.evidence) <= set(result.evidence):
+        raise ValueError("Revalidation cannot discard prior evidence")
+    updated = _successor(state, result)
+    if handoff:
+        prepared = reviews.prepare_documents(handoff.record.decision.request.candidate.task)
+        if prepared.limitations or reviews._bindings(prepared) != handoff.record.sources:
+            raise reviews.StaleReview("Sources changed during assessment")
     with states._saving_state(state.investigation_id, updated,
                               expected_version=state.investigation_version) as (db, saved):
+        if handoff:
+            # BEGIN IMMEDIATE already protects the staged snapshot and detail here.
+            meta = states._get(db, str(state.investigation_id))
+            if (states._snapshot(db, meta, state.investigation_version) != state
+                    or reviews._bound_record(db, state, handoff.binding.request_id) != handoff.record):
+                raise reviews.StaleReview("Review changed during assessment")
+            handoff.check_result(result)
         db.execute("""INSERT INTO a03_results
                       (result_id, investigation_id, version, invocation_id, payload)
                       VALUES (?, ?, ?, ?, ?)""",
@@ -161,11 +198,23 @@ def run_a03(investigation_id: UUID, *, claim_id: str, expected_version: int,
     previous = _context(state, meta, task)
     if previous and not upstream:
         task = task.model_copy(update={"parent_invocation_id": previous.invocation_id})
+    return _execute(meta, state, task, previous)
+
+
+def _execute(meta, state, task, previous, *, handoff: _Handoff | None = None):
+    """Shared execution after the invoking adapter validates its own predecessor."""
+    investigation_id = meta.investigation_id
+    upstream = task.upstream
+    parent = upstream or previous
+    review_id = handoff.binding.request_id if handoff else None
+    if handoff and (task.reviewed != handoff.rows or task.parent_invocation_id != handoff.binding.invocation_id
+                    or handoff.binding.evidence_version != state.evidence_version):
+        raise reviews.StaleReview("Mismatched review input")
     start = trace.Record(investigation_id=investigation_id, run_id=meta.run_id, agent_id="A03",
                          task_id=task.task_id, invocation_id=task.invocation_id, attempt_id=uuid4(),
                          parent_invocation_id=task.parent_invocation_id,
-                         parent_task_id=upstream.task_id if upstream else (
-                             previous.task_id if previous else None),
+                         input_ref=str(review_id) if review_id else None,
+                         parent_task_id=parent.task_id if parent and not review_id else None,
                          kind="agent", status="running", timestamp=datetime.now(UTC))
     trace.append(start)
     started = monotonic_ns()
@@ -178,7 +227,7 @@ def run_a03(investigation_id: UUID, *, claim_id: str, expected_version: int,
             raw = investigate_authorization(task)
         finally:
             _parent.reset(token)
-        if type(raw) is not A03Result:
+        if type(raw) is not A03Result or raw.review_binding is not None:
             raise ValueError("Invalid A03 response")
         result = A03Result.model_validate(raw.model_dump(warnings=False))
         for key in ("investigation_id", "investigation_version", "claim_id", "agent_id",
@@ -203,7 +252,9 @@ def run_a03(investigation_id: UUID, *, claim_id: str, expected_version: int,
                     or any(e.status == "failed" for e in events)):
                 raise trace.TraceFailure("Missing or unsuccessful A03 tool evidence")
             identifier = uuid4()
-            saved = _save(state, result, previous, identifier)
+            if handoff:
+                result = A03Result.model_validate(result.model_dump() | {"review_binding": handoff.binding})
+            saved = _save(state, result, previous, identifier, handoff)
             result_id = identifier
         status, assessment, evidence = result.status, result.sufficiency, result.evidence
         return Execution(meta.run_id, result, saved, result_id)

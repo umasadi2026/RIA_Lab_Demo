@@ -169,31 +169,52 @@ Inspect check reasons alongside status. An authorization lookup returning no row
 
 **Exit gate** A03 correctly distinguishes every required evidence status and produces an appropriate evidence request or escalation.
 
-## WP07 A04 Document Intelligence Agent
+## WP07 A04 Document Investigator
+
+**Current disposition · WP07G.1.** Implementation and evaluation complete. Original independent business gate **FAIL** (historical 1/1, fresh 0/3). Owner Option A accepts only the limited synthetic demonstration under D29. The exit criterion below remains unmet. Historical phase permissions are spent or expired. Preserve failures and mandatory human verification. No further A04 live calls, retries or spending. Checkpoint pending. WP14 robustness design and WP15 readiness reviews require separate approval.
 
 **Requires** WP06.
 
-Objective. Find and interpret relevant original document evidence without requiring a vector database.
+Objective. Find and interpret relevant original document evidence. Require human verification of material facts and correspondence coverage before any trusted use.
+
+Each phase requires separate authorization. The original E.2 grant covered one owner-operated OpenAI Responses input count and at most one gpt-6.1-terra initial interpretation for synthetic CLM-002 and DOC-001. Standard global tier, 12,000 input and 4,000 output tokens including reasoning, USD 0.25 cumulative ceiling, zero retries. No tools, streaming, continuation or fallback. The owner launched once and stopped before reservation. E.2A diagnosis and E.2B.1 validation are accepted. Owner accepted E.2B.2 and test portability. E.2C.1 covers offline operator preparation only. Resume remains disabled. The separately authorized C.2 resume consumed the grant. The owner recorded and retrieved D.1 source verification at v4. Owner approved D28. E.2D.2A covers the binding contract and isolated mapping only. B.1 actual mapping accepted. B.2 authorizes runtime integration and synthetic validation only. Owner accepted one actual D.3 revalidation and governed retrieval. Provider billing remains unresolved. No additional execution or F.1 is authorized.
+
+| Phase | Scope | Acceptance gate |
+|---|---|---|
+| WP07A | A04 scope and contracts | Independent contract validation |
+| WP07B | Deterministic document preparation and evidence grounding | Source retrieval and grounding tests |
+| WP07C | Bounded LLM interface and standalone A04 with simulated responses | Model-independent investigation validation |
+| WP07D.1 | Mandatory human document evidence verification | Source-based human governance tests |
+| WP07D.2 | Runtime integration, traceability and A03 compatibility | Persistent results and controlled evidence handoff |
+| WP07E.1 | Offline OpenAI Responses adapter and budget enforcement | Mock HTTP tests, replay rejection and live proposal |
+| WP07E.2 | Separately authorized initial interpretation of synthetic DOC-001 for CLM-002 | Actual interpretation, human source verification and reconciled cost |
+| WP07F.1 | F.1A public framework, then separately authorized capture | One non-blind reuse and three proposed fresh letters. Seal private criteria before capture and originals before corrections. Separate deterministic policy review by a human, negative controls and six exclusions. |
+| WP07F.2 | Independent Golden Set acceptance | Interpretation accuracy, grounding and governed outcome evaluation under D13. F.1A.1 permits procedural custody for synthetic V1.0 only, with prior independent seal and owner authorization at every transition. |
+| WP07G | Final closure and Git checkpoint | Full regression, integrity and owner acceptance |
+
+Require original PDF pages and surrounding correspondence for accuracy and completeness review, including omissions, conditions, restrictions, cancellations and conflicts. Preserve original extraction, corrections and approved findings separately. Evaluate raw AI accuracy separately from corrected outcomes. Record observed effort and corrections only. WP13 must show original PDFs beside facts and citations with access beyond highlights.
 
 | Component | Specification |
 |---|---|
 | Trigger | Request for additional document evidence |
 | Input | Patient, claim, service, date context and requested evidence fields |
-| Approved tools | find_documents(), get_document_metadata(), extract_pdf_text() including individual pages |
+| Source boundary | find_documents() and extract_pdf_text() for indexed documents. Resolve the planned get_document_metadata() helper against existing metadata before implementation (R17). |
 | LLM responsibility | Interpret document language and extract bounded relevant facts. |
-| Structured output | DocumentEvidencePackage: search_scope, documents_found, extracted_fields, source_passages, page_refs, uncertainties |
+| Structured output | A04Task defines scope. DocumentInterpretation contains only untrusted candidates. A04Result records coverage, grounding findings and advice. DocumentReviewRequest and DocumentReviewDecision are separate human records. |
 
 1. Search the local metadata index using permitted case criteria.
-2. Locate matching PDFs and extract original page text using PyMuPDF.
-3. Pass only bounded relevant original text and a narrow extraction objective to the model, when needed.
-4. Obtain structured fields and verify supporting passages against the page text.
-5. Return filename, page references, extracted facts and uncertainty. A03 validates applicability.
+2. Resolve authorized index IDs through existing Xpdf 4.06 extraction. No embeddings, vector database or added retrieval framework for V1.0.
+3. Only after separate owner approval of model, purpose, call and retry limits and spending, supply bounded original text and a narrow extraction objective.
+4. Associate fields with individual decisions and check passage support. Grounding cannot establish meaning. Preserve uncertainty and conflicting records.
+5. A04 returns candidate findings only. Require human review of original evidence and coverage even for empty findings. Keep incompatible findings unresolved. Only a separately authorized handoff may supply representable verified transcriptions to A03. Document verification never authorizes recovery.
 
 Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
 
-**Exit gate** No unsupported facts. Each relevant extraction has original-page evidence. No embeddings or vector infrastructure.
+**Exit gate** Independent semantic acceptance, complete correspondence review and original-page support for every trusted material fact. No model self-verification or direct downstream calls.
 
 ## WP08 A05 Revenue Recovery Agent
+
+**Not started or authorized.** Before any progression the owner must explicitly address the failed WP07 prerequisite and approve scope. No permission follows from D29 or a Git checkpoint.
 
 **Requires** WP07.
 

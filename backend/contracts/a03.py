@@ -1,9 +1,9 @@
 """A03 transport invariants only. WP03 owns applicability and page checks."""
 from dataclasses import fields
 import re
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import model_validator
+from pydantic import Field, UUID4, model_validator
 
 from backend.tools.validation import ReviewedEvidence
 from .a02 import A02Result
@@ -55,6 +55,60 @@ class AuthorizationCandidate(Contract):
         return self
 
 
+Index = Annotated[int, Field(ge=0)]
+
+# Closed D28-v1 vocabulary. Only the source-context mapper can establish support.
+SUBMISSION = "Include the authorization reference when submitting the corresponding claim."
+PAYMENT = "Authorization alone does not guarantee payment."
+TRAINING = "For simulation and training only. All identifiers and policy terms are fictional."
+WARNING = "SYNTHETIC - NOT FOR CARE OR BILLING"
+STATEMENT_EFFECTS = {
+    ("conditions", SUBMISSION): "include_authorization_reference",
+    ("limitations", PAYMENT): "payment_not_guaranteed",
+    ("limitations", TRAINING): "training_only",
+    ("limitations", WARNING): "no_care_or_billing",
+}
+
+
+class ReviewedStatement(Contract):
+    """Zero-based occurrence and passage positions in one immutable document decision."""
+    document_id: Annotated[str, Field(pattern=r"^DOC-[0-9]{3}$")]
+    decision_id: Key
+    field: Literal["conditions", "limitations"]
+    item_index: Index
+    value: Text
+    passage_indices: tuple[Index, ...] = Field(min_length=1)
+    effect: Literal["include_authorization_reference", "payment_not_guaranteed",
+                    "training_only", "no_care_or_billing"]
+
+    @model_validator(mode="after")
+    def check_mapping(self) -> Self:
+        if STATEMENT_EFFECTS.get((self.field, self.value)) != self.effect:
+            raise ValueError("Unsupported statement or effect")
+        return self
+
+
+class ReviewBinding(Contract):
+    """Transport reference only. Consumers must resolve and compare the verified record."""
+    request_id: UUID4
+    result_id: UUID4
+    invocation_id: UUID4
+    evidence_version: Version
+    mapping_revision: Literal["D28-v1"]
+    statements: tuple[ReviewedStatement, ...]
+
+    @model_validator(mode="after")
+    def check_positions(self) -> Self:
+        counts = {}
+        for item in self.statements:
+            key = (item.document_id, item.decision_id, item.field)
+            if (item.item_index != counts.get(key, 0)
+                    or tuple(sorted(set(item.passage_indices))) != item.passage_indices):
+                raise ValueError("Invalid statement occurrence or passage order")
+            counts[key] = item.item_index + 1
+        return self
+
+
 class A03Result(AgentResult):
     agent_id: Literal["A03"] = "A03"
     claim_id: ClaimID
@@ -67,11 +121,19 @@ class A03Result(AgentResult):
     candidates: tuple[AuthorizationCandidate, ...] = ()
     correspondence_checked: bool
     pending_documents: tuple[Key, ...] = ()
+    # None means unavailable, never an assertion of unrestricted evidence.
+    review_binding: ReviewBinding | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def check_support(self) -> Self:
         rows = {e.source_id for e in self.evidence if e.table == "authorizations"}
         indexed = {e.source_id for e in self.evidence if e.table == "document_index"}
+        binding = self.review_binding
+        if binding is not None:
+            pages = {e.source_id for e in self.evidence if e.kind == "page" and e.origin == "source"}
+            if (self.parent_invocation_id != binding.invocation_id or not pages
+                    or any(item.document_id not in pages for item in binding.statements)):
+                raise ValueError("Unrelated reviewed document binding")
         pending = set(self.pending_documents)
         if not pending <= indexed or len(pending) != len(self.pending_documents):
             raise ValueError("Pending documents require distinct index references")

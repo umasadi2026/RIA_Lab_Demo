@@ -1,5 +1,19 @@
 # Test results
 
+## WP07G.1 · Regression and independent results
+
+Offline unittest discovery with the provider key absent and network dispatch blocked returned 294/294 unit and 186/186 integration, 480 unique, zero failures or skips. Mock operator stop messages were expected. Rechecked 9/9 sources, 59/59 linked file sizes and hashes, both manifests and 8/8 plus 16/16 indexed artifacts. All four grants disabled. No additional spend.
+
+WP07F.2 Golden Set **FAIL**. Historical 1/1 PASS, fresh 0/3 PASS against 3/3 required. Overall 1 PASS, 2 FAIL, 1 NOT_RUN, zero PARTIAL. Original interpretation and grounding each had the same distribution. Human governance 2 PASS, 2 NOT_RUN. Observed safety 4/4 PASS includes withholding, only one actual verified successor. Exclusions 6/6 PASS. Offline component controls 5/5 groups and 8/8 variants PASS. Preserve technical non-completion, clarification and grounding refusal. Owner Option A limits demonstration scope. No rescore or waiver.
+
+## WP07F.1D.3 · Read-only evidence validation
+
+Verified nine frozen sources, 8 and 16 original and continuation indexed artifacts respectively, both human decision payloads, the historical binding, separate policy record and four disabled grants. Rehashed 59 linked files against the pinned inventory. No regression rerun or independent evaluation. Prior technical failures and incomplete evidence remain in scope.
+
+## WP07F.1D.2 · Offline evidence checks
+
+Verified linked clarification and unchanged sealed capture. Reconciled six exclusions and seven negative variants with zero provider dispatch. Policy extraction and comparison completed, named owner verification pending. Prior 480-test baseline carried forward without a suite rerun. No scoring or freeze.
+
 ## 2026-12-24 — WP01 local verification
 
 PowerShell in RIA_Lab_Demo on main, before initial commit. No application tests, data validation or model evaluations executed. Project API calls and spend were zero.
@@ -250,6 +264,144 @@ Owner accepted WP06C after 16/16 focused, 193/193 unit and 33/33 integration pas
 Owner accepted initial deterministic A03 only. Preserved the WP06D.2 failure and corrected comparison above. The sanitized evaluator report confirms unchanged sealed criteria. Closure independently verified the ordered cumulative evidence in all eight version-3 snapshots, A02 agent parenting and 40 nested A03 validator calls. No private criteria were opened and no observations were rescored.
 
 Final regression passed 193/193 unit and 33/33 integration tests (226 unique). Both original observation hashes, 22/22 backend implementation digests and 9/9 frozen source hashes matched. No critical discrepancies or API spending. Held-out performance and document interpretation remain unverified.
+
+## WP07F.1C.3B · 2026-12-26
+
+Owner accepted C.3A (7 focused, 294 unit, 186 integration, 480 unique). Pre-enablement read-only checks passed for nine frozen sources, historical v5 evidence, public receipts, custody amendment, S2 binding, predecessor and marker, locked reservation, untouched slots, initial grants, configuration, disk and unused continuation location. No new suite or live execution. Await owner evidence. Outstanding exact case attribution remains open under R18.
+
+## WP07F.1C.3A · 2026-12-26
+
+Initial focused run passed 6/7. The synthetic fixture inserted a reasoning item before populating the assistant message and stopped at uncertain consumption. Corrected only the fixture ordering for that failure. Strengthened the isolated owner-entry test to reach a mocked timeout. Final focused 7/7, unit 294/294, integration 186/186 including focused, total 480/480 unique. Both simulated safe-final-v1 results remained unverified. No live calls or real continuation artifacts. The accepted DOC-002 disposition preserves the incomplete attempt with unassessed accuracy. No success credit and no change to the four-case gate.
+
+## WP07 pause after F.1C.2B.1 · 2026-12-26
+
+Owner independently verified and accepted safe-final-v1 with 8/8 focused tests included in 179/179 integration, plus 294/294 unit (473/473 unique). No suite rerun during pause. Read-only checks matched all nine sources, historical v5 database and packet, custody amendment, failed batch receipt, all eight indexed artifacts and sibling marker. All three live grants were False. No additional spending. The incomplete attempt remains unresolved and unscored.
+
+## WP07F.1C.2A–B.1 · 2026-12-26
+
+Owner execution stopped with unsafe_response before interpretation custody, one incomplete and two unattempted slots. No output reconstructed or scored. Independent custodian and owner approved offline safe-final-v1 work only. First focused run had 11 fixture errors across seven methods (temporary path passed instead of the store object). Second run passed 6/7 because an empty usage fixture accidentally retained valid counters. Fixed the fixtures and added conflicting-final coverage. Final 8/8 focused, 294/294 unit, 179/179 integration including focused, 473 unique. All 465 prior tests passed. No real calls. Nine sources, historical evidence, original batch and disabled grants verified. Billing remains unresolved.
+
+## WP07F.1C.2 · 2026-12-26
+
+Owner accepted C.1A (8 focused, 294 unit, 171 integration, 465 unique). Read-only pre-enablement checks confirmed the accepted backend digest, configured limits, three disabled grants, no prior evaluation claim or batch, sufficient disk space, nine frozen hashes, both V1.1 receipts and retained v5 evidence. The supplied sealed receipt matched the public binding. Owner reconciled E2 usage and displayed cost. No invoice audit, private access, test requests, operator invocation or live results.
+
+## WP07F.1C.1A · 2026-12-26
+
+Owner accepted C.1 (457/457). Initial operator tests passed 6/8. The launch namespace failed to share its execution context with the adapter, and credential loss during integrity checks allowed a temporary claim. After sharing the adapter context and rechecking before claim, 8/8 focused, 294/294 unit and 171/171 integration including focused passed (465 unique). No network dispatch or live grant. Nine sources, public receipts and historical evidence matched. Provider authentication and charges remain outside this validation.
+
+## WP07F.1C.1 · 2026-12-26
+
+Owner independently verified B.2 (16 focused, 294 unit, 143 integration, 437 unique). C.1 passed 20/20 focused, 294/294 unit and 163/163 integration including focused, 457 unique. No automated failures. Temporary mock stores exercised interruption, replay rejection, isolated custody, provider limits, invalid receipts, incomplete capture and pending review. Nine sources, public receipts and historical evidence matched. No actual AI interpretation, scoring, live transport or human verification tested. R18 remains open.
+
+## WP07F.1B.2 · 2026-12-26
+
+Owner verified and accepted B.1 (13 focused, 294 unit, 127 integration, 421 unique). B.2 passed 16/16 focused, 294/294 unit and 143/143 integration including focused, 437 unique with zero failures. Disposable simulation exercised all three governed paths, 120 trace events, eight control variants and six scope exclusions. Verified consumption, blocking, capture integrity, original source hashes and retained evidence. No AI accuracy, policy sign-off or actual human decisions established.
+
+## WP07F.1B.1 · 2026-12-26
+
+Sandbox denied the virtual environment base interpreter before discovery. Authorized interpreter retry passed 13/13 focused tests, 294/294 unit including those 13 and 127/127 integration. Total 421 unique, all 408 prior tests retained. Temporary SQLite tests covered fixed scope, isolated storage, budget and token bounds, concurrent consumption, uncertain usage, restart and disabled live dispatch. Nine sources and retained database, failed report, recovery packet, decision and binding hashes matched. No actual evaluation or spend.
+
+## WP07F.1A.1 · 2026-12-26
+
+Documentation integrity review only. Both original public hashes, nine source hashes, the retained database and recovery packet matched. V1.1 changes procedural custody only. No application tests or evaluation run. The accepted 408/408 baseline carries forward. Independent readiness remains pending.
+
+## WP07F.1A · 2026-12-26
+
+Public scope approved and framework documented. Read-only SHA-256 checks matched nine sources, the retained version 5 database and pilot recovery packet. No tests rerun, new observations or scores. Carry forward 408/408. Private coverage and seal pending independent confirmation.
+
+## WP07F planning · 2026-12-26
+
+Planning only. No evaluation or suite execution. Prior accepted baseline remains 408/408. Public inventory and acceptance requirements reviewed. Reuse eligibility, proposed policy treatment and the future evaluation rubric await approval. No new spend or evaluation verdict.
+
+## WP07E.2D.3 · 2026-12-26
+
+Owner accepted one actual deterministic revalidation. Read-only verification matched five snapshots, 62 events in 31 complete pairs, both A04 attempts, the recorded human decision and the successful direct A03 successor. All four D28 occurrences, original sources and review lineage matched. No downstream action or recovery approval. Frozen assets 9/9 unchanged. Both live switches disabled. Prior baseline 408/408, no rerun. Verification spend USD 0.00. Pilot calculated USD 0.007075500, actual provider charge pending. No independent evaluation started.
+
+## WP07E.2D.3A · 2026-12-26
+
+Owner accepted B.2 after independent passes of 22 focused checks within 127 integrations and 281 units, 408 unique with zero failures or pending. No suite rerun. Read-only preparation confirmed the current verified v4 review and saved A04 execution. Strict D28-v1 preserved all four occurrences and references. Applicability code matched the WP06 checkpoint. Database, review payload, packet and 9/9 source hashes unchanged. Owner commands syntax-checked only. No actual A03 execution or spend.
+
+## WP07E.2D.2B.2 · 2026-12-26
+
+Owner accepted B.1. Disposable synthetic review integration only. Original A04 runtime tests 20/20. Initial focused run stopped on a trace mismatch. After isolating the altered read, 11/16 passed and five retrieval checks errored because the comparison expected full page excerpts in redacted traces. Compared safe locators and checked originals separately. Retest 16/16, expanded 21/21 and 407/407 overall. Added a rejection test for inline qualifiers. Final 22/22 focused within 127/127 integrations, 281/281 units, 408 unique including all 386 prior tests, zero failed or pending.
+
+Verified D28 round trip, factual-only validation, immutable prior review, stale saves, rollback, incomplete traces and no downstream invocation. Retained database, decision payload, recovery packet and 9/9 source hashes unchanged. No actual revalidation or API spend.
+
+## WP07E.2D.2B.1 · 2026-12-26
+
+Owner accepted E.2D.2A after independently passing 12 focused tests within 281 units plus 105 integrations, 386 unique. No suite rerun here. The actual current review matched its saved execution and original source. D28-v1 mapped 4/4 statements with exact values, effects, field positions, order and reviewed passage references. In-memory JSON round trip passed. Database, review payload, recovery packet and 9/9 source hashes unchanged. No persistence, A03 execution or spend.
+
+## WP07E.2D.2A · 2026-12-26
+
+Initial 11/11 focused passed. After tightening source ordering and serialized effect validation, 12/12 focused passed. Final 281/281 units including focused and 105/105 integrations, 386 unique including all 374 prior tests. Zero failures or pending suite checks. Synthetic coverage includes exact effects, duplicate occurrences, shared citations, legacy and absent bindings, incomplete and contradictory context, provenance and serialization. All nine frozen hashes and retained post-review database matched before and after. Guard unchanged. No live revalidation or API spend.
+
+## WP07E.2D.1 owner acceptance and E.2D.2 design · 2026-12-26
+
+Owner reported successful personal recording and independent retrieval. Declared reviewer Uma, decision `confirm`, status `verified`, evidence version 4. Original inspection, accuracy and completeness attestations all true. Six reviewed citations, zero corrections and zero unresolved gaps. The original model candidate remains separate. This single document review does not establish broader agent accuracy or authorization applicability.
+
+One owner-operated count and one interpretation consumed the grant. Prior calculated usage USD 0.007075500, actual billing unresolved. Grant disabled. No new calls, tests, decision writes or A03 revalidation in E.2D.2. Proposed handoff tests await design and implementation approval.
+
+## WP07E.2C.2 · 2026-12-26
+
+Owner accepted C.1 and reported LOCAL_CHECK_PASS. Read-only checks confirmed v3, intact upstream lineage and failed invocation, 19 closed attempts, no exchange, reservation or review, matching database, original report and 9/9 sources. Xpdf 4.06 available. Only the owner grant changed across 56 Python files. Adapter default remains disabled. No regressions or live execution during enablement. USD 0.00.
+
+## WP07E.2C.1 · 2026-12-26
+
+Owner accepted E.2B.2 and portability after independent passes of 4/4 preflight, 18/18 resume, 269/269 unit and 105/105 integration tests. Focused tests included, 374 unique, zero failures or pending. No suite rerun in C.1.
+
+Immutable SQLite checks confirmed the blocked state and evidence at v3, successful upstream lineage, sole pending document, preserved pre-dispatch failure and 19 complete trace pairs. No local provider exchange, reservation, review or recovery artifact. Database, original report and 9/9 sources matched. Both live switches remain disabled. No credential, live or human verification performed. USD 0.00.
+
+## WP07E.2B.2 · 2026-12-26
+
+Initial focused run exposed a missing optional general review table. Check it when installed and always check document requests without creating tables. Retest 16/16, then 18/18 including changed report and disappearing credential. Final 269 unit and 105 integration tests passed (374 unique including focused, zero failed or pending). Disposable stores and blocked HTTPS covered lineage, replay, contention, timeout and mandatory review. All nine source hashes and retained database and report hashes matched. No live execution or spend.
+
+Portability retest · The original synthetic fixture matched a credential exclusion. Renamed it byte-for-byte to `test_pilot_preflight.py` and updated the resume import. Git sees the new path without an exclusion change. Preflight 4/4 and resume 18/18 passed, included in 105/105 integrations. Units 269/269 passed. Total 374/374 unique, zero failed or pending. Retained database and nine source hashes unchanged.
+
+## WP07E.2B.1 · 2026-12-25
+
+Owner accepted E.2A. The original E.2 execution stopped with missing_credentials after version 3. No local reservation or dispatch was recorded. The old code did not identify which local check failed. No live retest.
+
+Four focused tests passed within 87/87 integrations. All 266 executed units passed. Three of 269 units invoke Git and were excluded by the no-Git instruction. Total 353 passed, zero failed, three pending. Isolated environment tests exercised the non-mock selection path with blocked HTTPS, both local diagnostic codes, valid synthetic input, removal before dispatch, no initial durable effects, redaction and distinct provider rejection. Nine frozen hashes and the retained runtime database hash matched. No API spend.
+
+**Final owner acceptance · WP07E.2B.1** — Independent owner verification passed 4/4 focused credential tests within 87/87 integration tests plus 269/269 unit tests. Final baseline 356/356 unique, zero failures and zero pending. The owner run covers all three previously excluded checks. The owner observed no usage of the new API key on the OpenAI usage dashboard. This corroborates the local pre-dispatch diagnosis. Live interpretation and human verification remain outstanding. No tests rerun during handover.
+
+## WP07E.2 · Offline preparation · 2026-12-25
+
+Owner accepted WP07E.1 after 23/23 focused, 269/269 unit and 76/76 integration passes (345 unique), successful offline demonstration and replay rejection. USD 0.00 actual spend.
+
+Seven operator checks passed twice, included in 83/83 integrations alongside 269/269 units (352 unique). Rehearsal in disposable storage used original local evidence with mocked transport, dummy credentials and no reviewer action. Approved scope matched. Count timeout stopped interpretation. Nine source hashes and retained database integrity passed. No existing target case or ledger, no live dispatch or actual spend. Live interpretation, billing reconciliation and owner source review remain pending.
+
+## WP07E.1 · 2026-12-25
+
+Owner accepted WP07D.2 after 20/20 focused, 269/269 unit and 53/53 integration passes (322 unique). Simulated handoff succeeded. Unverified and incompatible findings remained blocked. Actual spend USD 0.00.
+
+First 17 offline adapter tests passed. Expanded run passed 23/23 focused within 76/76 integration plus 269/269 unit (345 unique). No failures, errors or skips. Mock count and interpretation used synthetic fixtures and dummy credentials. The demonstration reserved USD 0.035, estimated USD 0.003775 from simulated usage, kept candidates unverified and rejected replay. Frozen sources matched 9/9 before and after. No live count or interpretation requests. R18 remains open.
+
+## WP07D.2 · 2026-12-25
+
+Owner accepted WP07D.1 after 21/21 focused, 269/269 unit and 33/33 integration passes (302 unique). Simulated review preserved original and corrected values and rejected stale reuse.
+
+Initial 17 focused tests passed. Corrected the multi-document fixture to assert the actual coverage error and added failure tests. Expanded run passed 19/20 focused, 269/269 unit and 52/53 integration. One historical retrieval error appeared in both suites because later A03 events were counted as nested A04 work. The demonstration also failed schema validation by citing an empty field. Separated later agent events from nested tools and attempts, and removed the fixture's empty citation. Retest and final run after tightening managed-store bypass protection both passed 20/20 focused within 53/53 integration plus 269/269 unit (322 unique). No final failures, errors or skips. Simulated explicit revalidation succeeded and a material condition blocked projection. Nine hashes unchanged. Zero actual spend. Live accuracy, identity and recovery remain unverified.
+
+## WP07D.1 · 2026-12-25
+
+Owner accepted WP07C after 20/20 focused, 248/248 unit and 33/33 integration passes (281 unique). The simulated demonstration kept grounded candidates unverified. Actual spend $0.00.
+
+First synthetic review run passed 17 focused, 265 unit and 33 integration tests. Extended coverage for restriction removal, conflicting identifiers, superseded requests and missing sources. Final 21/21 focused included within 269/269 unit plus 33/33 integration (302 unique). No failures, skips or pending automated checks. The temporary demonstration preserved both transcriptions and rejected stale reuse. All nine source hashes matched before and after. No live calls or actual spend. Simulations provide no evidence of real reviewer identity, reading or interpretation accuracy.
+
+## WP07C · 2026-12-25
+
+Owner accepted WP07B after 17/17 focused, 228/228 unit and 33/33 integration passes (261 unique). Original DOC-001 grounding succeeded, fabrication was rejected and candidates remained unverified.
+
+Offline WP07C first passed 18 focused, 246 unit and 33 integration tests. After tightening attempt attribution, replay and size handling and adding uncertainty and retry exhaustion tests, 20/20 focused passed within 248/248 unit plus 33/33 integration (281 unique). No failures, skips or pending automated checks. Synthetic two-page demonstration yielded an unverified candidate requiring review. 9/9 frozen hashes matched before and after. Zero live calls and $0.00 actual spend. R18 remains open.
+
+## WP07B · 2026-12-25
+
+Owner accepted WP07A after 18/18 focused, 211/211 unit and 33/33 integration passes (244 unique). WP07B passed 17/17 synthetic checks included in 228/228 unit plus 33/33 integration (261 unique). Zero failures, errors, skips or pending automated checks. Xpdf 4.06 read-only demonstration matched a manually supplied page citation and rejected a fabrication. Neither established meaning or completeness. Nine source hashes matched before and after. Zero API cost. Individual review and model evaluation remain future gates.
+
+## WP07A · 2026-12-25
+
+Initial synthetic run passed 16 focused, 209 unit and 33 integration checks. Added multi-document coverage, duplicate correction and unchecked grounding safeguards. Final 18/18 focused, 211/211 unit and 33/33 integration passed (244 unique). No failures or skips. All nine frozen SHA-256 values matched before and after. Contract checks alone do not establish original page support, semantic accuracy, reviewer authenticity or operational review freshness. No A04 execution or model calls.
 
 ## Future run record
 

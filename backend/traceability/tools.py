@@ -95,6 +95,7 @@ def _references(name, result):
 
 
 _ALLOWED = {
+    "A04": {"extract_pdf_text"},
     "A02": {"get_claim", "get_patient", "get_encounter", "get_remittance",
             "calculate_exposure", "get_denial_definition", "get_payer_rules"},
     "A03": {"validate_authorization", "get_claim", "get_patient", "get_encounter",

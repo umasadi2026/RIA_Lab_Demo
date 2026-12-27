@@ -1,6 +1,7 @@
 """Versioned investigation snapshots. Each operation owns one short connection."""
 import sqlite3
 from contextlib import closing, contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
@@ -11,6 +12,7 @@ from pydantic import ValidationError
 from .contracts import InvestigationState
 
 _RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+_evaluation_root = ContextVar("evaluation_root", default=None)
 _SCHEMA = (
     """CREATE TABLE investigations (
         investigation_id TEXT PRIMARY KEY,
@@ -62,11 +64,12 @@ class Investigation:
 
 @contextmanager
 def _transaction(*, initialize=False, write=False) -> Iterator[sqlite3.Connection]:
-    path = _RUNTIME / "investigations.db"
+    root = _evaluation_root.get() or _RUNTIME
+    path = root / "investigations.db"
     try:
         if initialize:
-            _RUNTIME.mkdir(exist_ok=True)
-        for item in (_RUNTIME, path):
+            root.mkdir(exist_ok=True)
+        for item in (root, path):
             if item.is_symlink() or item.is_junction():
                 raise StorageError("Redirected runtime path")
         if path.exists() and path.stat().st_nlink != 1:

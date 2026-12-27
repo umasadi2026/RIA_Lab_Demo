@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## WP07G.1 · D29 · Limited demonstration boundary
+
+The owner accepts WP07F.2 as FAIL. Use preserved synthetic examples to demonstrate routing, source grounding, human clarification and safe blocking. The sole verified successor was historical. Literal matches cannot establish completeness or correct date roles. Keep D26–28 mandatory, including inspection of the entire original, independent human disposition, source and version binding, and refusal of unresolved terms. No unattended reliance, production use, new A04 calls, retries or spend. Safe-final-v1 enables bounded capture but cannot restore the lost response. Changes under F14, F17 and F21 require separate approval. WP08 has no authorization.
+
 Approved design for the standalone lab. Implementation is pending. Sources include the [architecture and traceability reference](Revenue_Intelligence_Agent_Lab_Agent_Architecture_and_Traceability_V1.0.docx), [business justification](Revenue_Intelligence_Agent_Lab_Justification_for_Agentic_AI_V1.0.docx) and [plan](MASTER_IMPLEMENTATION_PLAN.md).
 
 ## 01 — One local backend
@@ -189,6 +193,112 @@ Trace nested lookups under the actual validator invocation. Preserve page locato
 Owner acceptance covers deterministic initial authorization assessment and advisory routing for the applicable V1.0 population. A saved handoff snapshot retains the ordered distinct union of upstream and assessment evidence. Compare the detailed A03 result against its own references. A02 setup tools retain the A02 invocation as parent, including rule retrieval. A03 validation and registry lookup are direct children of A03. Lookups inside validation belong to that validator invocation.
 
 These conventions explain the WP06D.2 comparison correction. Neither separate persistence transactions nor trace redaction provide complete replay. A03 still depends on WP03 descriptions. Actual semantic document interpretation, recovery assessment and multi-agent dispatch remain deferred. See the [register](DECISION_AND_DEFERRAL_REGISTER.md) for residual risks and review gates.
+
+## WP07A · Candidate evidence and mandatory human verification
+
+Owner decision, 2026-12-25. Keep metadata discovery and Xpdf 4.06 for V1.0. A04 receives distinct document_index locators and limited upstream context. Typed IDs cannot establish actual access rights. Future execution must check the authoritative index and task scope. Model access is separately gated by decision 05. A04 returns advice only.
+
+Only DocumentInterpretation belongs at the model response boundary. Group decisions by document and decision ID even when references repeat. Cite original page passages per stated field with model_extracted origin. Keep issue dates independent from effective dates. Unstated facts remain unknown. Grounding can check a passage but cannot establish what it means. A04Result remains unverified even on successful execution. Empty findings still require explicit human inspection of all relevant pages.
+
+DocumentReviewRequest embeds the original candidate result, scope and evidence version. DocumentReviewDecision binds the request and result IDs, investigation and revisions to reviewer, UTC time, rationale and original pages. Corrections remain separate from the original. Confirmation or correction requires full declared coverage and supported grounding. Rejection and clarification confer no trust. Verification concerns transcription and coverage only. It cannot clear authorization or approve recovery.
+
+Future persistence may reuse WP04 append-only history, correlation, evidence snapshots, reviewer metadata, supersession and freshness checks. WP04 currently recognizes clarification and recovery approval only. Neither may stand in for document verification. Obtain approval for a distinct persistence design before integration. Recheck authoritative current versions, immutable candidate identity, source pages, review authority and changed evidence at use time. Contract validation alone cannot detect a stale external store, authenticate a reviewer or establish semantic accuracy.
+
+### Future A03 compatibility
+
+After human review and only with separate authorization, consider one WP03 ReviewedEvidence per unambiguous, representable decision. Preserve the indexed document ID and one-based page. Require the exact authorization ID, member, payer, plan, procedure, facility, both ISO effective dates and supported status on that page. A verified approval needs the original APPROVED wording. Preserve the full original, corrections, citations, conditions and issue date alongside any projection. A03 independently validates applicability and BR05 coverage.
+
+Do not map unknown dates, multi-page-only support, restrictions, denials, ambiguous intent, unresolved contradictions, missing attributes or empty findings into a fabricated record. Never infer cancellation dates from issue dates. WP03 recognizes CANCELLED but cannot establish its effect on service from a transcription alone. Preserve such evidence outside clearance for clarification. Never pass only a favorable subset. An incompatible case needs separate design review before changing WP03 or A03.
+
+## WP07B · Source-based verification · 2026-12-25
+
+Only authorized V1.0 index rows enter preparation. Check each PDF against the WP02 digest around WP03 extraction. Preserve original page order and text. Block incomplete context and report overflow without truncation. The configurable default is 32,000 extracted characters across documents, a local guard independent of future prompt and token limits. Extraction completeness refers only to returned page sequences. A missing trailing page or material omission can escape detection.
+
+Ground citations against their own pages with case-sensitive whitespace normalization and original character offsets. Check literal field support per decision, including ISO dates and zero-padded US dates. Intent remains interpretive. A matching token cannot prove entity association, applicability or completeness.
+
+D26 requires original PDF pages and surrounding correspondence even for empty findings. Review accuracy and completeness including conditions, restrictions, cancellations and contradictions. Summaries or highlights alone are insufficient. WP13 must present PDFs alongside facts and passages. Preserve original candidates separately from corrections and approved findings. Independently score original AI accuracy and corrected outcomes. Measure actual effort and corrections where available without estimating savings. D27 keeps verification distinct from action approval. R19 still blocks lossy projection.
+
+## WP07C · Offline standalone A04 · 2026-12-25
+
+Only explicit scripted simulation is supported. Prompt a04-1.0 separates instructions and schema from untrusted pages, omitting claim details. One complete document per request. Preflight all documents before dispatch. Bound extracted characters, request and response UTF-8 bytes and sequential attempts separately. Retry only simulated transport failures within explicit limits. Preserve original replies and simulated metadata in the caller's in-memory attempt record separately from A04Result. Keep rejected outputs out of trusted evidence. Preserve this record before any future persistence or review design.
+
+Prompt wording and offline tests cannot guarantee resistance to injection, semantic accuracy or complete extraction. Even empty results require source-based review. Review D26–27, R02 and R19 before handoff. Before WP07E, D22 and R18 require provider-specific token accounting including framing, output caps, approved model pricing, worst-case cost reservation before each attempt, actual reconciliation, retry and total budget enforcement. Stop on exhausted allowances or unverifiable remaining budget. No live transport is authorized.
+
+## WP07D.1 · Local document decisions · 2026-12-25
+
+D26–27 use separate append-only document_requests and document_decisions tables alongside WP04 snapshots. One latest request per investigation controls freshness locally. A new request with a new result supersedes prior requests. Keep history for audit only. Compare the exact stored candidate, claim, investigation and evidence versions, frozen PDF hashes and ordered page text hashes before recording or reusing a decision. Retrieve whole PDFs by in-scope ID and complete extracted pages through the existing resolver and WP07B. Review decisions do not change investigation state or the WP04 review types.
+
+Require explicit original inspection, accuracy and completeness attestations and full page coverage for verification. Check the original and corrected citations independently. Corrections remain separate and reference an existing decision. Preserve restrictions and conflicts. Escalate unrepresentable omissions for a revised candidate. The WP07C empty result lacks supported grounding and remains eligible for rejection or clarification only. A reviewer may attest ambiguity while leaving the question unresolved. Attestations cannot prove reading, identity or correctness.
+
+Until D.2 the request creator supplies the candidate. Independent runtime provenance, task scope, raw reply custody, freshness across execution and controlled A03 compatibility must be enforced before handoff. Never use a historical record or caller-supplied status as authority. R19 and BR05 remain applicable. No authorization or recovery clearance follows from verification.
+
+## WP07D.2 · Governed local handoff · 2026-12-25
+
+In stores initialized with a04_runtime, require the actual current A03 result, successful execution lineage and complete pending index scope. Bind the candidate's input investigation version to the following saved version, increment evidence version and retain prior findings. Store successful detail and snapshot together. Preserve simulated request bytes, replies and usage in ignored SQLite attempt records. Ordinary traces contain opaque references and redacted locators. Attempts, trace events and decisions commit separately under D25. A missing terminal or inconsistent detail prevents governed use. Recovery and replay remain open.
+
+Require current stored execution, exact review, fresh PDF and page hashes and reviewed corrections. Standalone fixtures confer no runtime authority. In A04-enabled stores the public A03 entry point rejects supplied transcriptions. Use explicit revalidate_a03 with a stored request ID. The shared A03 executor retains WP03 applicability checks, links the review ID and A04 parent, and compares evidence with the exact historical A03 predecessor. No automatic routing.
+
+R19 permits only one fully supported approval per document with a single cited page and matching projected fields across correspondence. Retain issue dates and complete originals in linked records. Block missing effective dates, unsupported status wording, ambiguous or competing decisions, cancellations, restrictions, gaps and unrepresentable findings. Review attestation cannot detect a silently omitted fact or prove reviewer identity. No claim clearance follows from projection itself.
+
+## WP07E.1 · Offline OpenAI adapter · 2026-12-25
+
+OpenAI and the future USD 0.25 total ceiling are approved. E.1 uses dummy credentials and injected HTTP only. Keep live access disabled pending a separate E.2 grant. The proposed [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) path uses standard Responses with no tools, history, retries or fallback. Request store=false without assuming zero retention. Translate all DocumentInterpretation fields to a closed required-key wire schema. Revalidate locally and ground against originals. Preserve bounded successful HTTP bodies and usage separately from ordinary traces.
+
+Count identical model input, instructions and structured format through one [free count request](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) requiring explicit authorization. Reject more than 12,000 input tokens. Limit output to 4,000 including reasoning. At [standard pricing](https://developers.openai.com/api/docs/pricing), reserve USD 0.035 using the [30-minute cache write rate](https://developers.openai.com/api/docs/guides/prompt-caching) for all input plus maximum output. Use integer nano-USD. Exclude premium processing, extended caching and extra services. Stop if charges cannot be bounded.
+
+Consume the single local allowance before preflight, even on failure. One durable database per pilot is essential. Changing or resetting stores loses this protection. Unknown billing stays unknown pending independent reconciliation. Local limits cannot enforce provider billing. Real credentials, account entitlement, schema acceptance and actual model behavior remain untested.
+
+## WP07E.2 · Owner-operated pilot · 2026-12-25
+
+The owner's single-use grant supersedes the E.1 pending-grant status. Only the explicit live command with interactive confirmation enables the adapter during that process. Require owner confirmation of current standard pricing, project terms and retained store because no account probe is authorized. Stop if uncertain. Require all nine frozen hashes, existing runtime database, unused allowance, no previous case and actual A02 and A03 eligibility with exactly DOC-001 pending. See P07 and D22 for limits.
+
+Keep the generated packet and live report local. Distinguish network attempts, provider usage, calculated cost, unresolved billing, grounding and human verification. Preserve the original candidate and full source pages. No confirmation, projection, A03 revalidation or recovery follows from running the command. On failure retain evidence and stop without rerunning.
+
+### 2026-12-26 · WP07E.2B.2 controlled resume
+
+Owner authorized offline preparation only. Pin the unchanged store and original report before using their identities. Recheck eligibility after exclusive recovery report creation. Reuse the current A03 result, governed A04 invocation, original atomic reservation and mandatory document review. Preserve the initial launcher’s duplicate rejection. Any drift or partial recovery requires reconciliation. Live entry remains disabled. D22 and D25 still apply. General restart and replay remain under F10 and F20.
+
+### 2026-12-26 · D28 · Preserving reviewed statements
+
+The owner approved a version-bound reference to the entire verified review, including exact statement occurrences and their passage positions. D28-v1 separates submission, payment, training and no-care-or-billing effects. Unknown, material, mixed or incompletely attributed restrictions require clarification. A missing binding conveys no clearance. The review remains authoritative. Future consumers must resolve it and compare the mapping before use.
+
+E.2D.2A introduced only the optional result field and isolated mapper. E.2D.2B.2 integrates these in the existing explicit review path. Rebuild from the current verified decision and saved A04 execution. Pass only factual rows to WP03. Restricted evidence must pass D28-v1 without fallback. A fully cited legacy factual row with no restrictions receives an explicit empty binding. Unsupported context stops. No changes to WP03 policy or schema.
+
+Save the binding in immutable A03 assessment JSON with the direct successor snapshot. Check source bindings just before saving. Under the SQLite write lock verify the expected prior snapshot, latest request, decision and scope. Trace writes remain separate. An incomplete terminal trace prevents governed use even if persistence succeeded.
+
+Use a04_runtime.get_review_binding for governed context only. Require the latest sufficient direct successor, exact trace lineage, historical A04 custody, current source hashes and equality with a freshly rebuilt binding. The previous document decision stays historical. Raw A03 detail retrieval is for inspection and remains compatible with legacy results. Neither retrieval nor a suggested next agent authorizes action. Wider document formats remain deferred under F21. Actual revalidation requires separate authorization.
+
+## WP07F.1A · Independent evaluation boundary · 2026-12-26
+
+The owner approved one non-blind pilot reuse and three proposed fresh patient interpretations under D13. The decision schema does not represent general policy meaning. Use deterministic policy extraction with actual human verification outside the four-case denominator. Separate raw interpretation, grounding, human disposition and downstream safety. Correct blocking can coexist with accurate interpretation. Preserve original scores after corrections. Private supplements require independent sealing before fresh observations. D22 remains at zero for this phase.
+
+## WP07F.1A.1 · Option A · 2026-12-26
+
+Owner approved procedural custody for synthetic V1.0 to avoid premature infrastructure work. Use separate conversations and an independent evaluation workspace and private directory outside the repository and runtime. Before sealing, authorize only public instructions, metadata, original sources, private baseline and integrity receipts for the custodian. Keep answers and supplements away from development and runtime. Seal independent versioned criteria before observation access or fresh capture. Never tailor criteria retrospectively. Owner retains SHA-256 receipts and authorizes every transition. Return sanitized aggregates only.
+
+Filesystem cross-access remains possible. Under D13 the evaluator may report READY with complete custody, permission, coverage and sealing evidence. Actual boundary violations, unauthorized access, missing integrity evidence or unresolved gaps block readiness. R10 remains open. Review F17 at WP14 and WP15 before any broader claims. No production security assurance.
+
+## WP07F.1B.1 · Offline reservation ledger · 2026-12-26
+
+Under D22, use a dedicated offline SQLite file and one permanent row per approved fresh pair. Serialize capacity checks and transitions with BEGIN IMMEDIATE. Charge the full proposed reservation against the offline ceiling through completion or uncertainty. Persist each consumed slot before recording its outcome. Never release unknown allocations. This protects one intact local ledger across concurrent writers and restarts. File replacement and cross-machine coordination remain outside this mechanism. No transport, credentials, grant or shared-state dependency. E2-live remains consumed. Future runtime and live gates are separate.
+
+## WP07F.1B.2 · Disposable simulation boundary · 2026-12-26
+
+The rehearsal temporarily redirects the existing module-level runtime roots in an exclusive test process. Use only one disposable context with no unrelated runtime work. The fixed batch uses the existing Simulation adapter and governed prerequisites. Consumption commits precede simulated exchanges. A create-only original with verified SHA-256 precedes each pending review request. Batch receipts detect changes while held separately. The pilot is referenced by pinned hashes only. Context exit discards all rehearsal stores. Separate commits and filesystem writes can diverge, so stop on uncertainty and never use rehearsal output as live evidence. D13, D22, R05 and R18 remain applicable.
+
+## WP07F.1C.1 · One-use evaluation store · 2026-12-26
+
+The durable preparation uses context-local roots for the existing SQLite state, trace and reservation interfaces. A separate fixed evaluation adapter shares Responses schema, envelope and usage validation while the E2 grants remain disabled. Exclusive creation of a sibling claim and batch directory prevents normal replay. Opening an existing batch is inspection only. Each exchange consumes its slot before dispatch. Create-only request and response captures preserve partial history independently of the state transaction. Seal originals before pending review and preserve the terminal receipt separately. No automated restart or refund. Store loss, operator identity and billing still require external custody and reconciliation under R05, R10 and R18. No live authorization.
+
+## WP07F.1C.3A · Untouched scenarios only · 2026-12-26
+
+The owner accepted DOC-002 as a permanent technical failure with unassessed interpretation accuracy. A separate disabled entry point reuses the durable batch, safe-final-v1, trace and review paths for CLM-006 / DOC-003 and CLM-007 / DOC-004 only. Verify the original terminal receipt, indexed evidence, claim marker, amendment and unattempted statuses before allocation. Bind the new manifest to the predecessor and V1.1-S2. Use a distinct directory, exclusive claim and SQLite ledger marked with user_version 2 for the two-pair scope and atomic USD 0.070 ceiling. Neither permission nor budget carries over. Require new owner authorization. Preserve the four-case threshold even though full acceptance is now unattainable on this evidence.
+
+## WP07F.1C.2B.1 · Safe interpretation custody · 2026-12-26
+
+Under D13 the custodian and owner approved a narrow amendment to original-v1 for future separately authorized A04 evaluation captures. The former guard rejected the entire reply when a reasoning field was present. The adapter now isolates one completed assistant final, validates its schema and usage, and constructs safe-final-v1 before any response persistence. This incomplete provider representation preserves exact assistant text with selected identifiers, counters, cost and exclusion metadata. Store parsed findings separately. Never retain reasoning items, provider extensions or raw interpretation envelopes. Full envelope replay is unavailable. On ambiguity stop with sanitized diagnostics and retain uncertain consumption. Count receipts remain subject to their own validation.
+
+No change to the original failure, Golden Set, public thresholds, grounding or mandatory verification. Require separate future custody, renewed independent sealing, reconciliation and explicit authorization before further execution, release or comparison.
 
 ## Deferred and open decisions
 
