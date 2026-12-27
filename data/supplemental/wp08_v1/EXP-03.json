@@ -1,0 +1,32 @@
+[
+  {
+    "note_id": "EXP-03-N1",
+    "experiment_id": "EXP-03",
+    "claim_id": "CLM-001",
+    "source_department": "Scheduling",
+    "recorded_date": "2026-11-03",
+    "note_text": "MRI authorization was confirmed before the scheduled appointment. The authorization reference was visible during appointment verification.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-03-N2",
+    "experiment_id": "EXP-03",
+    "claim_id": "CLM-001",
+    "source_department": "Billing",
+    "recorded_date": "2026-11-06",
+    "note_text": "During a review of the November 5 billing work queue, the operator reported clearing the authorization field while correcting a duplicate claim warning. The claim was subsequently released without the field being repopulated.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-03-N3",
+    "experiment_id": "EXP-03",
+    "claim_id": "CLM-001",
+    "source_department": "Authorization",
+    "recorded_date": "2026-11-06",
+    "note_text": "The outbound authorization transaction for AUTH-4601 received a successful acknowledgement from the billing application on November 3. No transmission error was recorded for that transaction.",
+    "synthetic": true,
+    "version": "1.0"
+  }
+]

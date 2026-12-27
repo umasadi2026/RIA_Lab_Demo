@@ -87,10 +87,14 @@ class FoundationTests(unittest.TestCase):
         rules = [dict(id=f"BR{i:02}", name="Fixture", action="Check",
                       condition="adjudication_status=DENIED and denial_category=AUTHORIZATION"
                       if i == 1 else "Fixture") for i in range(1, 10)]
+        formula = "max(0, expected_payment_cents - paid_amount_cents)"
+        rules[1]["condition"] = formula + " >= 50000"
         registry = root / "data/registries/business_rules.json"
+        self.registry = registry
         registry.parent.mkdir()
         registry.write_text(json.dumps(dict(
             version="1.0", rules=rules, min_exposure_cents=50000, policy_id="POL-001",
+            exposure_formula=formula,
             policy_document_id="DOC-005", human_approval_required_for_mock_correction=True,
         )), encoding="utf-8")
         policy = root / "data/documents/DOC-005.pdf"
@@ -155,6 +159,12 @@ class FoundationTests(unittest.TestCase):
         inv.save_state(self.key, next_state, expected_version=1)
         request = reviews.create_request(self.key, expected_version=2, review_type="recovery_approval",
                                          proposed_action=ACTION, trace_event_id=children[1].event_id)
+        original_registry = self.registry.read_bytes()
+        inconsistent = dict(json.loads(original_registry), min_exposure_cents=0)
+        self.registry.write_text(json.dumps(inconsistent), encoding="utf-8")
+        with self.assertRaisesRegex(reviews.ReviewError, "Deterministic validation"):
+            reviews.record_decision(decision(request, refs), reviewer_role="analyst")
+        self.registry.write_bytes(original_registry)
         saved = reviews.record_decision(decision(request, refs), reviewer_role="analyst")
         did = saved.decision.decision_id
         feedback = HumanFeedback(

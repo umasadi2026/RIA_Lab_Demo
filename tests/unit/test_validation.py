@@ -26,10 +26,14 @@ class ValidationTests(unittest.TestCase):
         self.registry.parent.mkdir(parents=True)
         self.registry.write_text(json.dumps(dict(
             version="1.0", policy_id="POL-001", policy_document_id="DOC-005",
+            exposure_formula="max(0, expected_payment_cents - paid_amount_cents)",
             min_exposure_cents=50000, human_approval_required_for_mock_correction=True,
             rules=[dict(id="BR01", name="Fixture definition",
                         condition="adjudication_status=DENIED and denial_category=AUTHORIZATION",
-                        action="Consider investigation")])))
+                        action="Consider investigation"),
+                   dict(id="BR02", name="Exposure threshold",
+                        condition="max(0, expected_payment_cents - paid_amount_cents) >= 50000",
+                        action="Check eligibility")])))
 
         self.c = Claim("CLM-872", "ENC-8721", "MEM-8123", "PAY-001", "MRI-BRAIN-WO",
                        "2027-01-02", "FAC-001", 99999, 50000, None, "2027-01-03", "TEST")
@@ -137,6 +141,49 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(v.get_denial_definition("").status, "invalid_input")
         self.registry.unlink()
         self.assertEqual(v.get_denial_definition("AUTHORIZATION").status, "technical_failure")
+
+    def test_threshold_consistency(self):
+        registry = json.loads(self.registry.read_text())
+        br01, br02 = registry["rules"]
+        formula = registry["exposure_formula"]
+        for changes in [
+            dict(min_exposure_cents=0), dict(min_exposure_cents=50001),
+            dict(rules=[br01]), dict(rules=[br01, br02, br02]),
+            dict(rules=[br01, dict(br02, condition=f"{formula} > 50000")]),
+            dict(exposure_formula="paid_amount_cents"),
+            dict(exposure_formula="paid_amount_cents",
+                 rules=[br01, dict(br02, condition="paid_amount_cents >= 50000")]),
+        ]:
+            with self.subTest(changes=changes):
+                self.registry.write_text(json.dumps(registry | changes))
+                result = v.validate_recovery_option(self.c.claim_id, self.action)
+                self.assertEqual(result.status, "clarification_required")
+                self.assertTrue(result.human_approval_required)
+
+    def test_alternative_minimum(self):
+        registry = json.loads(self.registry.read_text())
+        registry["min_exposure_cents"] = 49999
+        registry["rules"][1]["condition"] = registry["exposure_formula"] + " >= 49999"
+        self.registry.write_text(json.dumps(registry))
+        for paid, status in [(2, "unsupported"), (1, "supported")]:
+            with self.subTest(paid=paid):
+                v.get_remittance.return_value = rows(replace(self.r, paid_amount_cents=paid))
+                self.assertEqual(v.validate_recovery_option(self.c.claim_id, self.action).status,
+                                 status)
+
+    def test_policy_identity(self):
+        page = v.extract_pdf_text.return_value.pages[0]
+        for candidate in [None, replace(page, text=None),
+                          *(replace(page, page_number=n) for n in (None, 0, -1, True, "1", 1.0, 2)),
+                          *(replace(page, document_id=d) for d in (None, "", "bad", "DOC-002"))]:
+            with self.subTest(candidate=candidate):
+                v.extract_pdf_text.return_value = Extraction("ok", (candidate, page))
+                result = v.validate_recovery_option(self.c.claim_id, self.action)
+                self.assertEqual(result.status, "clarification_required")
+                self.assertTrue(result.human_approval_required)
+                self.assertEqual(result.validation.status, "valid")
+                self.assertIn("BR07", result.sources)
+                self.assertFalse(any(".pdf" in ref for ref in result.sources))
 
     def test_supported(self):
         result = v.validate_recovery_option(self.c.claim_id, self.action)

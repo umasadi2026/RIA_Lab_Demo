@@ -214,9 +214,11 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 ## WP08 A05 Revenue Recovery Agent
 
-**Not started or authorized.** Before any progression the owner must explicitly address the failed WP07 prerequisite and approve scope. No permission follows from D29 or a Git checkpoint.
+**WP08C closed, WP08D design only (2026-12-27).** Owner accepted T01–03 revalidation and T03 remediation including canonical formula validation, resolved R21 and accepted the D32 limited T04 adapter. Owner accepted WP08C.3 and T05 and closed F04 for bounded deterministic assembly (H12). F20 remains outstanding. R19 limits reviewed correspondence to context. Owner accepted T06 and C.5 and authorized formal C.6 closure of all six tools within demonstrated limits. WP08D design only. Separate owner approval covers one WP08A–C local checkpoint only. No implementation, agent execution or publication authority. WP07 remains closed with limited POC acceptance, original FAIL and D26–29 restrictions.
 
-**Requires** WP07.
+**Requires** WP07. The owner allowed A, B, C.1 through C.6 and D design only under the limited disposition above. Reconcile the failed prerequisite before further progression.
+
+**Mock correction handoff (D30 and F22, owner approved 2026-12-27).** Design the proposed field changes, evidence and policy references, approval binding and expected output contract. A05 stops at a recommendation. No preparation tool belongs to its allowlist. This placement does not waive any package prerequisites.
 
 Objective. Prepare a governed next action using validated findings and configured fictional payer rules.
 
@@ -225,22 +227,38 @@ Objective. Prepare a governed next action using validated findings and configure
 | Trigger | Completed claims and authorization assessments |
 | Input | Validated evidence, potential exposure and relevant rules |
 | Approved tools | get_payer_rules(), get_case_evidence(), calculate_exposure(), validate_recovery_option(), assemble_evidence_package() |
-| LLM responsibility | Synthesize and explain evidence-backed recommendations. Do not invent policy or amounts. |
+| LLM responsibility | Optional experimental synthesis of cited operational hypotheses, verification questions and preventive suggestions. No decision authority. |
 | Structured output | RecoveryRecommendation: proposed_action, rationale, potential_recovery, evidence_refs, policy_refs, review_requirement |
 
 1. Obtain validated assessments and applicable configured fictional payer rules.
-2. Evaluate allowed correction, appeal, escalation or no-action outcomes.
+2. Check the configured mock correction only. Withhold unsupported remedies, including appeals. Require clarification for material gaps or contradictions.
 3. Confirm any potential amount using deterministic calculation.
 4. Assemble source and policy references. Validate the proposed action.
 5. Return the recommendation and review requirement without executing a transaction.
 
-Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
+### WP08A design and subsequent approval gates
+
+The owner approved the experimental scope. The sequence below is a plan. Obtain separate approval before each later phase.
+
+| Phase | Deliverable and exit evidence |
+|---|---|
+| A — Design | Review the two outputs, evidence boundaries, F04 package, F22 handoff and independent comparison in [D31](ARCHITECTURE_DECISIONS.md). No fixtures or code. |
+| B — Supplemental evidence | Separately review and freeze five isolated CLM-001 note variants. Preserve note IDs, times, provenance, hashes and versions outside the baseline. No new Golden Set patients or changes to A02–A04. |
+| C — Tools | C.1 independently revalidate T01–03. C.2 reconcile T04 evidence retrieval under R17. C.3 assemble T05 under F04. C.4 isolate read-only T06 notes. C.5 verify regression, governance, traces and source integrity. C.6 owner acceptance. Separate approval at each step. |
+| D — Deterministic assessment | Independently validate the original recovery matrix and defensive stops before any model experiment. Verify exact cents, citations, policy, review requirement and unchanged source records. |
+| E — Bounded synthesis | Following separate approval of purpose, model, call and spend caps and retries, capture fresh outputs with traces. No implied budget. Require human verification of insights. |
+| F — Comparison | Independent evaluator compares basic templates, enhanced deterministic rules and bounded AI on identical inputs with a rubric frozen before runs. Preserve failures and negative findings. |
+| G — Acceptance | Report deterministic correctness and AI value separately. Obtain owner disposition for each and separate checkpoint approval. No automatic progression. |
+
+Patrick, partial payments and COB remain outside WP08 under F23. Keep the five variants separate from the ten-claim denominator. Run the full independent acceptance matrix with evaluator-held expectations. No model gate can pass on stubs alone.
 
 **Exit gate** Correct permitted recommendation, valid evidence and policy references, explicit review requirements. No live claim or financial action.
 
 ## WP09 A01 Supervisor Agent
 
 **Requires** WP04 and independent passes for WP05–WP08.
+
+Under D30 and F22, define how A01 proposes the post-approval step. The runtime must verify current approval for the exact recommendation and evidence before dispatch. Clarification cannot authorize preparation.
 
 Objective. Coordinate already-tested specialists. Propose the next permissible action based on case state. Mandatory routes and stop conditions remain deterministic.
 
@@ -266,6 +284,8 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 **Requires** all five WP05–WP09 independent passes.
 
+Under D30 and F22, build and independently test the deterministic tool `prepare_mock_corrected_claim()` before integrating it. Revalidate policy, evidence and approval. Block missing, rejected, stale or mismatched approval. Produce a separate simulated claim, approved field differences and an audit record. Preserve source records, payments and exposure. Never submit externally.
+
 After all five independently tested components pass their gates, connect them using LangGraph. A01 proposes tasks, the runtime validates and dispatches them, and typed results update shared state. Apply explicit routing, bounded loops and budget limits. Persist checkpoints.
 
 - A: Valid structured authorization — bypass A04.
@@ -278,6 +298,8 @@ After all five independently tested components pass their gates, connect them us
 ## WP11 Resilience persistence and governance
 
 **Requires** WP10.
+
+For F22, verify that approval and audit references persist, restart rechecks current approval and retries cannot create duplicate corrections.
 
 Implement controlled retries, malformed output rejection, model and tool timeouts, durable partial state, human review, resume from checkpoint, idempotency and budget enforcement. Source evidence remains read-only.
 
@@ -314,6 +336,8 @@ Expose a minimal API. The React application uses only this boundary. There are n
 ## WP13 Revenue Intelligence Workbench
 
 **Requires** WP12.
+
+For F22, show the original and simulated corrected claim side by side with approved changes, audit references and a downloadable preview clearly marked simulation only. Provide no submission action.
 
 Build a modern, business-facing React experience rather than a technical Streamlit dashboard. Use React with TypeScript, Vite, Tailwind CSS and shadcn/ui, calling the tested FastAPI endpoints. Keep the proof of concept narrow and use clear business language.
 

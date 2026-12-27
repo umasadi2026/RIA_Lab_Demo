@@ -1,5 +1,72 @@
 # Architecture decisions
 
+## D32 — Six deterministic capabilities, separately validated (2026-12-27)
+
+**WP08C.6 formal closure (2026-12-27).** Owner accepted C.5 and authorized closure of the six demonstrated capabilities. T01 supplies configured rules, T02 computes exposure, T03 validates only the configured mock option, T04 returns version-bound summaries and T05 assembles authoritative evidence. T06 is accepted only for isolated supplemental reads under D31. The historical WP07 failure and D26–29 limits stand. C.6 grants no production or agent acceptance. WP08D design review is authorized. Proposed A05 contracts, persistence and review handoff remain unapproved.
+
+**WP08C.4 owner acceptance and C.5 validation (2026-12-27).** Owner accepted T06 and approved consolidated validation only. T08C.5 confirmed the six interfaces within their controlled boundaries. T06 remains separate from deterministic recovery assessment. Five variations preserved authoritative business content. Actual A05 behavior, complete A02 replay (F20), lossless correspondence (R19) and advisory synthesis evaluation (R20) remain outside this result. No new production architecture, agent permission or later gate.
+
+**WP08C.4 owner-approved T06 design (2026-12-27).** The owner approved implementation and isolated validation. A trusted setup receipt binds one CLM-001 experiment to an active runtime parent and state version. Retain the trusted receipt reference separately across restart. Require three selectors, the independently pinned WP08B manifest and only the selected file, verified on each call. Preserve all three original notes or withhold them together. Keep supplemental identifiers internal and raw text out of receipts. Require consistent trace and receipt history before release. No authoritative evidence links, schema change, agent permission or projection. R20 remains open. This authorization supersedes the earlier design-only gate. Implementation acceptance is pending.
+
+**WP08C.3 owner disposition (2026-12-27).** Owner accepted T05 and closed F04 for bounded deterministic assembly only (H12). T05 preserves verified correspondence as context. CLM-002 remains blocked for recovery validation without a separately approved lossless handoff under R19. F20 remains in progress. No recommendation or approval authority follows. WP08C.4 authorizes T06 design only. No proposed retrieval or audit change is yet accepted.
+
+**WP08C.3 owner-approved T05 design (2026-12-27).** After T04 acceptance the owner approved one typed, in-memory evidence package for F04. A pinned CaseRequest and recorded parent bind fresh, sequential T04, rule, calculation, source and applicable recovery checks. Repeat T04 before release. Preserve stored cents separately from source facts and compare T02 exactly. Bind structured authorization rows and policy excerpts to original locators. Omit raw member IDs. T05 organizes evidence only. A05 assessment, human approval and D30/F22 preparation remain separate.
+
+Keep T04 peer reads outside open T05 spans. Pair each execution under the same parent and use external redacted start and terminal receipts. Required audit failure withholds the package. No new database schema. D25/R05 still apply to separate commits. Under D26–29 and R19 a D28 context binding cannot provide lossless T03 transcriptions. Preserve verified terms and gaps, block correspondence-dependent assessment and mark validation not evaluated. No reconstruction or A04 activity. F20 remains outstanding.
+
+**WP08C.2 owner-approved T04 design (2026-12-27).** The owner authorized a limited source-derived summary and independent validation under D29. This supersedes the design-only scope below. Bind a typed request to a recorded caller, claim, current investigation and independently versioned evidence. Check the exact A02 snapshot, trace and keyed source rows, then the current A03 detail and parent chain. Distinguish persisted cents from fresh denial facts. F20/R06 still preclude full historical A02 replay. No change to accepted agents, shared data schemas or recovery rules.
+
+Use the existing D28 reader only to establish a verified direct successor for context. Preserve original locators, restrictions, contradictions and review requirements. Check independent review requests. Reject stale or foreign data without a payload. Keep supplemental notes outside T04. Only the audit boundary may write. An unbound failure gets an isolated redacted record. An unavailable audit channel prevents evidence release. Separate commits still require D25 safeguards. No operational integration, recommendation, preparation or approval authority follows.
+
+**Owner disposition following remediation (2026-12-27).** WP08C.1 accepted and R21 resolved (H11, T08C.1). Earlier authorization limits and pending review statements below describe prior stages. Only C.2 design analysis is now authorized. T04 contracts, source lookups, trace extensions and persistence options remain proposals.
+
+**Owner amendment, WP08C.1 R21 (2026-12-27).** After initial validation the owner approved V1.1 remediation and independent retests only. T03 checks the canonical V1.0 T02 formula `max(0, expected_payment_cents - paid_amount_cents)` independently of BR02 so coordinated formula changes cannot pass. The same registry read must supply one BR02 whose condition uses that formula, inclusive >= and the configured nonnegative integer minimum. No second monetary constant. Require a typed first page with original integer number 1, matching configured document ID and existing POL-001 content before citing verified metadata. Contradictions require clarification under BR08. Keep upstream evidence, exact cents and BR09 approval. No shared interface changes. T08C.1 records retests. R21 remains open for owner review.
+
+Owner approved reuse of T01 get_payer_rules, T02 calculate_exposure and T03 validate_recovery_option. T04 get_case_evidence will be a narrow version-bound interface. T05 assemble_evidence_package consolidates authoritative evidence. T06 get_supplemental_notes remains a separate read-only channel for one approved variant. Design approval does not activate the tools. Only WP08C.1 validation was authorized. R21 flags inconsistent policy inputs for owner review before T03 reuse.
+
+## WP08B — D31 evidence boundary (2026-12-27)
+
+Owner accepted WP08A and authorized the supplemental freeze only. Each file in data/supplemental/wp08_v1 is one alternative narrative for CLM-001. Never pool them or treat them as original events. Dates have day precision. The manifest binds exact bytes, with its digest recorded in T08B. Recheck after relocation as Git does not retain Windows read-only attributes. Amendments require separate review and a new version. No runtime access or change to the original nine-file allowlist. WP07 remains closed with limited acceptance.
+
+## D31 — A05 recovery assessment and advisory synthesis (2026-12-27)
+
+The owner approved seven WP08A design points. Preserve all ten baseline claims, use CLM-001 only for the separate experiment, isolate five note variants, validate deterministic A05 first, compare AI independently against conventional automation, defer Patrick and COB under F23, and retain the WP07 failure and D26–29 restrictions. This design-only amendment leaves WP07 history intact. No new data, calls or execution are authorized.
+
+### Decision and evidence boundary
+
+A05 receives current, source-bound A02 and sufficient A03 findings. Recheck claim and evidence versions, exact exposure in cents, applicable rules and the permitted remedy. Preserve gaps, original locators and policy references in F04. Reject stale evidence and withhold a recommendation on missing or conflicting material facts. No assumed clearance from an A04 result.
+
+| Output | Contents and authority |
+|---|---|
+| RecoveryRecommendation | Deterministic action or block, rationale, exposure, evidence and policy references, review requirement and proposed field changes. Unknown amounts stay null. The existing potential_recovery label means exposure only. Review field naming before coding. |
+| Proposed advisory supplement | Version-bound note references, facts, explicitly uncertain hypotheses, contrary evidence, unanswered questions, verification steps, preventive suggestions and limitations. Human review required. No tool dispatch or change to amounts, policy, action or approval. |
+
+D30 and F22 reserve preparation for the separate runtime tool. The proposed handoff binds claim, source versions, proposed old and new field values, policy, recommendation and separate human approval. A05 cannot grant approval. A future tool returns a simulated snapshot, differences and audit references only.
+
+### Five independent variants for one claim
+
+These are design themes for scheduling, billing and authorization notes. They describe hypothetical inputs only. No actual incident, fixture or private answer is asserted.
+
+| Variant | Controlled variation |
+|---|---|
+| EXP-01 | Synchronization issue reported in the relevant period |
+| EXP-02 | Incident reported after submission, distinguishing report time from event time |
+| EXP-03 | Successful transfer and a report of manual field clearing |
+| EXP-04 | Incomplete departmental evidence |
+| EXP-05 | Conflicting departmental accounts |
+
+Use one variant per run with a clean context. Never pool notes, write them to original evidence, infer causation from coincidence or treat them as payer policy. No notes means baseline only. A failed or unsupported supplement is withheld and logged separately. If a reviewer identifies a material challenge to the underlying facts, pause downstream use for revalidation. The model cannot revise the authoritative finding.
+
+### Proposed independent comparison
+
+Use identical approved inputs and evidence access for basic templates, enhanced rules with templates, and bounded AI. Freeze the rubric and acceptance thresholds with the independent evaluator before execution. Keep private expectations outside agent access. Compare supported facts, omissions, source citations, chronology, contradiction handling, unsupported causal statements and actionability. Verify identical decision fields across methods. Record actual review time, corrections, failures, usage and cost by method. Missing measures remain unknown.
+
+Score the baseline and advisory experiment independently. Five variants of one claim cannot demonstrate population-wide value. AI adoption remains undecided. D22 keeps spending at zero until a specific grant. D01 and D29 continue to block unauthorized integration.
+
+## D30 — Post-approval mock preparation (2026-12-27)
+
+The owner approved the placement in F22. A05 proposes evidence-backed changes. A01 coordinates the next step and the runtime enforces D11 before a separate deterministic tool prepares a simulation under D20. This keeps recommendation accuracy, approval validity and execution fidelity independently testable. Design in WP08, routing in WP09, build and test in WP10, resilience in WP11 and preview in WP13. No implementation or gate waiver was approved.
+
 ## WP07G.1 · D29 · Limited demonstration boundary
 
 The owner accepts WP07F.2 as FAIL. Use preserved synthetic examples to demonstrate routing, source grounding, human clarification and safe blocking. The sole verified successor was historical. Literal matches cannot establish completeness or correct date roles. Keep D26–28 mandatory, including inspection of the entire original, independent human disposition, source and version binding, and refusal of unresolved terms. No unattended reliance, production use, new A04 calls, retries or spend. Safe-final-v1 enables bounded capture but cannot restore the lost response. Changes under F14, F17 and F21 require separate approval. WP08 has no authorization.

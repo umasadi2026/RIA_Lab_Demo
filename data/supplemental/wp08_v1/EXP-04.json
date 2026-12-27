@@ -1,0 +1,32 @@
+[
+  {
+    "note_id": "EXP-04-N1",
+    "experiment_id": "EXP-04",
+    "claim_id": "CLM-001",
+    "source_department": "Scheduling",
+    "recorded_date": "2026-11-04",
+    "note_text": "MRI appointment completed as scheduled. No additional scheduling comments were recorded.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-04-N2",
+    "experiment_id": "EXP-04",
+    "claim_id": "CLM-001",
+    "source_department": "Billing",
+    "recorded_date": "2026-11-15",
+    "note_text": "Claim returned with an authorization-related denial. The original submission contains no authorization reference. The claim has been assigned for follow-up.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-04-N3",
+    "experiment_id": "EXP-04",
+    "claim_id": "CLM-001",
+    "source_department": "Authorization",
+    "recorded_date": "2026-11-16",
+    "note_text": "Authorization AUTH-4601 is present in the authorization application. Historical interface transaction details for this claim are unavailable for review.",
+    "synthetic": true,
+    "version": "1.0"
+  }
+]

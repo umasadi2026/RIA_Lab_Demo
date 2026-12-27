@@ -12,7 +12,8 @@ from backend.contracts import TraceEvent
 ToolName = Literal["get_claim", "get_patient", "get_encounter", "get_remittance",
                    "get_authorization", "find_documents", "extract_pdf_text",
                    "get_payer_rules", "calculate_exposure", "validate_authorization",
-                   "get_denial_definition", "validate_recovery_option"]
+                   "get_denial_definition", "validate_recovery_option", "get_case_evidence",
+                   "assemble_evidence_package", "get_supplemental_notes"]
 
 
 SUCCESS_OUTCOMES = ("ok", "not_found", "unsupported", "missing_input",

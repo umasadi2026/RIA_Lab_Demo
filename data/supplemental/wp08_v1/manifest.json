@@ -1,0 +1,39 @@
+{
+  "dataset_id": "RIA-WP08B-CLM-001",
+  "version": "1.0",
+  "synthetic": true,
+  "provenance": "Owner-approved supplemental narratives, 2026-12-27. Dates are recording dates only. No time of day supplied.",
+  "scope": "One independent variation per run. Never combine variants or append to the Golden Set.",
+  "baseline": "RIA-WP02 V1.0",
+  "claim_id": "CLM-001",
+  "experiment_count": 5,
+  "note_count": 15,
+  "hash_algorithm": "SHA-256 over exact UTF-8 file bytes with LF and final newline",
+  "files": [
+    {
+      "path": "EXP-01.json",
+      "note_count": 3,
+      "sha256": "6459b7c0f4e9eeb91d8e1c17e20cb5b9716227442ee395eb3bc9364a0d74558f"
+    },
+    {
+      "path": "EXP-02.json",
+      "note_count": 3,
+      "sha256": "f47d36581724d1362e4998f2aac3dcf27a3fa6244267f58580d63312280bae32"
+    },
+    {
+      "path": "EXP-03.json",
+      "note_count": 3,
+      "sha256": "e9e1a0b5abfe7fe2efe4042fe87008122b8ccb24a3aad705c7af741ad9e29d4d"
+    },
+    {
+      "path": "EXP-04.json",
+      "note_count": 3,
+      "sha256": "4165fd391e39988185dcb625bf85bd93ff27afd189d540371f0ae0eee6b630b6"
+    },
+    {
+      "path": "EXP-05.json",
+      "note_count": 3,
+      "sha256": "5a94a9f5f39e5a83f31656abfed3fd28aa9b522913e95b8082e6aeaf00de2b57"
+    }
+  ]
+}

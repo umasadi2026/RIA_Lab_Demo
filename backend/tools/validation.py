@@ -225,6 +225,8 @@ def validate_authorization(claim_id: str, reviewed: tuple[ReviewedEvidence, ...]
 def validate_recovery_option(claim_id: str, action: str,
                              reviewed: tuple[ReviewedEvidence, ...] = ()) -> Recovery:
     """Check recommendation support only. Never start a case or execute an action."""
+    from .documents import Extraction, Page
+
     if action != "mock_corrected_claim":
         return Recovery("unsupported", "Only mock_corrected_claim is configured", ("BR07", "BR09"))
     result = get_claim(claim_id)
@@ -254,12 +256,25 @@ def validate_recovery_option(claim_id: str, action: str,
     try:
         registry = json.loads(resolve_source("configuration/business_rules.json").read_text("utf-8"))
         threshold = registry["min_exposure_cents"]
-        doc = registry["policy_document_id"]
-        if (type(threshold) is not int or threshold < 0 or registry["policy_id"] != "POL-001"
-                or registry["human_approval_required_for_mock_correction"] is not True):
+        formula = registry["exposure_formula"]
+        rules = registry["rules"]
+        if (registry["version"] != "1.0" or type(threshold) is not int or threshold < 0
+                or formula != "max(0, expected_payment_cents - paid_amount_cents)"
+                or not isinstance(rules, list)):
+            raise ValueError
+        br02, = (Rule(**entry, version=registry["version"]) for entry in rules
+                 if entry["id"] == "BR02")
+        if (br02.condition != f"{formula} >= {threshold}"
+                or not all(isinstance(s, str) and s.strip() for s in (br02.name, br02.action))):
             raise ValueError
     except (OSError, KeyError, TypeError, ValueError):
-        return Recovery("clarification_required", "Registry unavailable or inconsistent", tuple(refs))
+        return Recovery("clarification_required", "Registry or BR02 inconsistent or unavailable", tuple(refs))
+    if (registry.get("policy_id") != "POL-001"
+            or registry.get("human_approval_required_for_mock_correction") is not True):
+        return Recovery("clarification_required", "Policy or approval configuration invalid", tuple(refs))
+    doc = registry.get("policy_document_id")
+    if type(doc) is not str or not re.fullmatch(r"DOC-[0-9]{3}", doc):
+        return Recovery("clarification_required", "Invalid policy document ID", tuple(refs))
     if amount.potential_exposure_cents < threshold:
         return Recovery("unsupported", "Below BR02 threshold", tuple(refs))
     validation = validate_authorization(claim_id, reviewed)
@@ -267,12 +282,21 @@ def validate_recovery_option(claim_id: str, action: str,
         return Recovery("clarification_required", "Applicable approval unverified", tuple(refs), validation)
     policy = extract_pdf_text(doc)
     # POL-001 p.1 and minimal_business_context.md define the frozen scope.
+    if (not isinstance(policy, Extraction) or policy.status != "ok"
+            or not isinstance(policy.pages, tuple) or not policy.pages
+            or not isinstance(policy.pages[0], Page)):
+        return Recovery("clarification_required", "Policy page unavailable", tuple(refs), validation)
+    page = policy.pages[0]
+    if type(page.document_id) is not str or page.document_id != doc:
+        return Recovery("clarification_required", "Policy document ID mismatch", tuple(refs), validation)
+    if type(page.page_number) is not int or page.page_number != 1:
+        return Recovery("clarification_required", "Invalid policy page number", tuple(refs), validation)
     encounter = get_encounter(c.encounter_id)
     patients = get_patient(c.member_id)
-    if (policy.status != "ok" or not policy.pages or "POL-001" not in policy.pages[0].text
+    if (not isinstance(page.text, str) or "POL-001" not in page.text
             or not encounter.matches or not patients.matches):
         return Recovery("clarification_required", "Policy or context unavailable", tuple(refs), validation)
-    refs.append(f"{doc}.pdf p.1 POL-001")
+    refs.append(f"{page.document_id}.pdf p.{page.page_number} POL-001")
     e = encounter.matches[0].record
     if (c.payer_id != "PAY-001" or c.procedure_code != "MRI-BRAIN-WO"
             or e.encounter_type != "OUTPATIENT" or c.facility_id != "FAC-001"

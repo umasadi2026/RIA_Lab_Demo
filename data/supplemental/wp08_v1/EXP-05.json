@@ -1,0 +1,32 @@
+[
+  {
+    "note_id": "EXP-05-N1",
+    "experiment_id": "EXP-05",
+    "claim_id": "CLM-001",
+    "source_department": "Scheduling",
+    "recorded_date": "2026-11-03",
+    "note_text": "Authorization AUTH-4601 was confirmed and included in the appointment clearance information forwarded to billing.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-05-N2",
+    "experiment_id": "EXP-05",
+    "claim_id": "CLM-001",
+    "source_department": "Billing",
+    "recorded_date": "2026-11-15",
+    "note_text": "The billing analyst reviewed the available work queue history and reported that no authorization reference was received for this encounter before the November 5 claim submission.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-05-N3",
+    "experiment_id": "EXP-05",
+    "claim_id": "CLM-001",
+    "source_department": "Authorization",
+    "recorded_date": "2026-11-16",
+    "note_text": "The authorization team confirmed that AUTH-4601 was transmitted to the billing system on November 3. The interface log records successful delivery. Confirmation that the receiving application applied the authorization to the correct encounter is unavailable.",
+    "synthetic": true,
+    "version": "1.0"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "note_id": "EXP-02-N1",
+    "experiment_id": "EXP-02",
+    "claim_id": "CLM-001",
+    "source_department": "Scheduling",
+    "recorded_date": "2026-11-03",
+    "note_text": "Authorization confirmation was received and the MRI appointment was cleared for November 4.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-02-N2",
+    "experiment_id": "EXP-02",
+    "claim_id": "CLM-001",
+    "source_department": "Billing",
+    "recorded_date": "2026-11-05",
+    "note_text": "The claim was transmitted successfully. The authorization reference was not populated in the outbound claim.",
+    "synthetic": true,
+    "version": "1.0"
+  },
+  {
+    "note_id": "EXP-02-N3",
+    "experiment_id": "EXP-02",
+    "claim_id": "CLM-001",
+    "source_department": "Authorization",
+    "recorded_date": "2026-11-09",
+    "note_text": "An authorization interface outage occurred on November 8 between 02:00 and 06:00. The incident affected newly transmitted outpatient authorization updates. Service was restored that morning.",
+    "synthetic": true,
+    "version": "1.0"
+  }
+]

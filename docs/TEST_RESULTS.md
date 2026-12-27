@@ -1,5 +1,79 @@
 # Test results
 
+## WP08C.6 — 2026-12-27 owner acceptance of C.5 and formal tools closure
+
+Owner accepted all 235 distinct C.5 methods (zero failed, skipped or pending) and 230 separate observations including repeats. The six individually validated tools passed controlled compatibility checks. Five isolated CLM-001 variations preserved authoritative business content. All 16 preflight and postflight references matched. Original R21 controls and both corrected T06 audit checks passed. USD 0.
+
+Closed the bounded tool gate on this evidence without reruns. Earlier failures and retests remain below. Six claims had controlled histories, ten had direct checks. No A05 behavior, AI effectiveness or integration acceptance follows. WP08D design only.
+
+## WP08C.5 — 2026-12-27 consolidated deterministic validation
+
+All 235 distinct methods passed once. The accepted 195 include both corrected T06 audit conditions. Additional coverage comprises 13 claim/source, 16 contract and 11 structured lookup methods. Separately 18 T01, 25 T02, 27 T03, four stress, five confirmation, 70 R21 matrix cases and 70 restored controls passed. Eleven more controlled compatibility runs passed. No unexpected failure or retry. All 16 integrity references matched before and after. USD 0.
+
+Direct checks covered ten claims with three supported mock options, five requiring clarification and two unsupported. Synthetic histories covered six distinct claims, including both pending and verified correspondence states for CLM-002. R19 still blocks recovery validation. Across five isolated CLM-001 contexts the authoritative package was unchanged before and after T06 and equal across runs after excluding execution identifiers. No agent, AI or human decision invariance was tested. R20 stays open.
+
+## WP08C.4 — 2026-12-27 owner acceptance
+
+Owner accepted T06 after both original audit failures and their unchanged retests documented below. Accepted 37 T06 and 158 prior methods, 195 distinct final passes, exact fidelity for 15 notes, 16 unchanged integrity references and zero spend. No other risk or deferral closed.
+
+## WP08C.4 — 2026-12-27 isolated T06 validation
+
+First 28 methods passed. Four additional checks exposed two failures. Loss of the start receipt during retrieval and a conflicting experiment in prior successful audit history both allowed release. Added receipt readback, opening comparison and prior binding checks. All four unchanged checks passed on focused retest. Five additional controls covered source mutation during reading, overlapping activity, denied access, untrusted selector envelopes and receipt collision.
+
+Final 7 unit and 30 integration methods passed. All 15 notes matched eight original fields in source order across five separate runs. Of 86 observed calls, 12 returned three notes each, 56 rejected and 10 unavailable returned none, and eight deliberate audit faults raised TraceFailure. Controlled negatives count within methods. No authoritative trace evidence, case history or prior package changed. Restart used serialized trusted context and reopened storage.
+
+The same 158 regression methods (31 T04, 36 T05, 91 deterministic and shared) passed twice. Final 195 distinct methods passed, zero failed or pending. Across 389 method executions, 387 passed and two earlier failures remain recorded. Separately 70 R21 cases and 70 restoration checks passed. All 16 source comparisons matched before and after. Zero agent or model calls, USD 0. R20 remains open for broader evaluation. Owner acceptance pending.
+
+## WP08C.3 — 2026-12-27 owner acceptance
+
+Owner accepted T05 implementation and independent validation, closing F04 for bounded deterministic assembly (H12). The initial receipt schema mismatch, focused correction check and full retest remain recorded below. Accepted 36 T05, 31 T04 and 91 deterministic regression methods (158 distinct final passes), plus 219 additional source and R21 observations including repeats. All 16 integrity comparisons matched. USD 0. No rerun at acceptance or during C.4 design. R19 remains open. No CLM-002 recovery clearance or complete F20 replay implied.
+
+## WP08C.3 — 2026-12-27 T05 evidence package validation
+
+Seven initial walkthrough methods passed across six business scenarios. The first matrix passed 28 of 29. The external receipt omitted the event link schema version carried by the typed result. Added the version to the receipt. The original equality check then passed alone and the full 29 passed unchanged. Seven additional methods covered missing policy, altered source fields, lost restriction, review concurrency, parent identity, rule failure and audit opening.
+
+Final run passed all 36 T05, 31 T04 and 91 deterministic regression methods, 158 distinct. Across overlapping runs 223 passes and one earlier failure in 224 method executions. Separately 70 independent source checks, four stress probes, five confirmation probes and 70 R21 cases with 70 restoration controls passed. These 219 additional observations include repeats. R21 remains resolved. The three original injected faults still required clarification.
+
+Independent joins and controlled histories showed complete structured evidence and safe stops for missing, conflicting, paid and reviewed correspondence scenarios. Verified D28 context retained all four terms without supplying a T03 transcription. Tests covered trace failure, withholding, no member ID in default output, repeatability, business state and note isolation. All 16 integrity hashes matched before and after. No agent or provider activity. Owner review pending.
+
+## WP08C.2 — 2026-12-27 T04 isolated validation
+
+Owner approved D32 implementation and independent deterministic testing only. Seven initial scenario methods passed. Expanded to 19 T04 and 91 regression passes, then 29 and 91 after additional lineage and failure checks. Final per-lookup trace checks and conflict controls passed 31 T04 methods (27 integration, four unit) and 91 regressions. Across overlapping runs 359 method executions, 122 distinct final methods, zero failures, errors, skips or retries. Injected source, storage and audit failures were expected controls. Two forced fallback failures raised trace errors without evidence.
+
+Six frozen-source scenarios used disposable synthetic runtime histories, direct SQLite comparisons and original page evidence. Structured evidence was retrievable. Historical correspondence alone, pending evidence, conflicts and paid routing could not establish a complete handoff. A separately constructed direct successor resolved all four D28 restrictions. Supersession and dropped restrictions prevented reuse. No current live handoff inferred. Checked stale versions, cross-case, patient and note isolation, review activity, unchanged business stores, redaction and repeatability. All nine WP02 digests, Golden Set metadata, pinned WP08B manifest and five supplemental hashes matched before and after. No agent or model execution. Owner subsequently accepted WP08C.2 on 2026-12-27 based on these results. No new tests, F20 replay, agent acceptance or risk closure.
+
+## WP08C.1 — 2026-12-27 owner acceptance and R21 resolution
+
+Owner accepted T01–03 validation and the targeted T03 remediation for BR02 minimum, canonical exposure formula, original page and document identity. R21 resolved (H11). The initial 95/3 and confirmation 2/3 pass/fail counts, pre-fix failures and errors, and 308 passing post-fix observations below remain separate. The latter include 89 method executions across 58 distinct methods, repeated controls and independent probes. All 16 integrity comparisons matched. No tests rerun at acceptance or in C.2 design. Earlier pending dispositions below are historical.
+
+## WP08C.1 — 2026-12-27 R21 targeted remediation
+
+Before correction the sandbox denied access to base Python (103, no tests). Authorized retry ran four methods. One passed and three exposed 18 failed assertions and two malformed-page errors across methods and subtests. These included acceptance of a newly inconsistent approval request. Original C.1 failures below remain historical evidence.
+
+After correction all four passed. The 70-case independent matrix and 70 restoration controls passed, including conflicting settings in both directions, coordinated formula drift, alternative minimum, exact boundaries, genuine text with incorrect locators and withheld citations. The synthetic foundation test rejected approval on inconsistency and succeeded after restoration. All 58 distinct regression methods passed, including the 27-method focused selection (original 24 plus three new). All 70 prior source checks passed (18/25/27). The four stress and five confirmation probes passed. The three original faults required clarification. Across runs 308 post-fix observations passed, zero failed or pending, including repeats. No unrelated failures.
+
+Ten claims without supplied reviews retained three supported recommendations requiring human approval, five clarifications and two unsupported outcomes. All nine WP02 hashes, Golden Set metadata, WP08B manifest and five supplemental hashes matched before and after. No agents, API spend or transactions. R21 open pending owner review.
+
+## WP08C.1 — 2026-12-27 deterministic reuse checks
+
+First Xpdf version probe rejected exit 99. Retry captured the 4.06 banner and successfully extracted DOC-005 page 1. The focused suite passed 24/24. Independent checks passed T01 18/18, T02 25/25 and T03 27/27 including the ten frozen claims without supplied reviews. Four additional T03 inconsistency probes passed one and failed three. Initial combined result 95 pass, 3 fail, zero pending.
+
+Separate confirmation passed two controls and reproduced all three failures. A synthetic threshold inconsistent with BR02 allowed 49,999 cents. Changing either the returned page number or document ID while retaining the original policy text still yielded support citing DOC-005 page 1. No corrections attempted. R21 open. Total observations including repeats 97 pass and 6 fail. No agent acceptance claim. Nine frozen assets, baseline metadata and WP08B manifest plus five files verified before and after. No API calls.
+
+## WP08B — 2026-12-27 supplemental freeze
+
+Data review only. Five CLM-001 JSON files, three departments per file, 15 unique approved texts with recording dates. All six JSON files including the manifest were made read-only locally. SHA-256 of data/supplemental/wp08_v1/manifest.json is `9dd1d12ee95f0ab059030a78ff514fe4d5fc56facc34443f85ab139f878e8bf6`. Checked all nine WP02 assets before and after. Golden Set V1.0 metadata matches f72a1bf and retained its exact local bytes. No agent or model tests.
+
+Found two duplicate WP08A blocks in the earlier plan edit and restored WP07 and WP09 acceptance text. First combined post-freeze check stopped before execution on a missing newline between validation statements. Retest with separated statements passed all data checks and confirmed one WP08 table, unchanged WP07 and restored WP09 acceptance text. No evidence files rewritten. Runtime isolation and independent acceptance pending.
+
+## 2026-12-27 - WP08A design documentation
+
+Initial cross-reference check failed because a substring split ended WP08 at a subsection. An earlier display probe exceeded a short heading length and was retried safely. Retest with the full package heading passed. Register IDs and lifecycle totals, five variant labels, seven phases and documentation-only scope checked. No software, model or acceptance tests ran.
+
+## 2026-12-27 - WP08 planning review
+
+D30 and F22 documentation checks passed for register inventory, placement across WP08-11 and WP13, and diff whitespace. No software tests, agent runs or change to WP07 acceptance.
+
 ## WP07G.1 · Regression and independent results
 
 Offline unittest discovery with the provider key absent and network dispatch blocked returned 294/294 unit and 186/186 integration, 480 unique, zero failures or skips. Mock operator stop messages were expected. Rechecked 9/9 sources, 59/59 linked file sizes and hashes, both manifests and 8/8 plus 16/16 indexed artifacts. All four grants disabled. No additional spend.
