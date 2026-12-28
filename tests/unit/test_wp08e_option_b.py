@@ -180,6 +180,8 @@ class Contract(unittest.TestCase):
             self.assertCountEqual(obj["required"],obj["properties"])
         for role, ids in (("support", self.ids), ("contrary", self.notes)):
             self.assertCountEqual(sub["properties"][role]["items"]["enum"], ids)
+            self.assertEqual(sub["properties"][role]["minItems"], 0)
+            self.assertEqual(sub["properties"][role]["maxItems"], len(ids))
 
     def test_mixed_context(self):
         self.data["key_observation"]["support"].append(self.fact)
@@ -187,11 +189,54 @@ class Contract(unittest.TestCase):
         self.assertEqual(evidence["key_observation"]["support"][-1]["value"], "alias")
 
     def test_roles_and_membership(self):
-        for yes,no in [([],[]),([self.fact],[]),(self.notes,[self.fact]),(self.notes,self.notes),
+        for yes,no in [(None,[]),([],None),([], [self.fact]),(self.notes,[self.fact]),(self.notes,self.notes),
                        (self.notes*2,[]),(["foreign"],[]),([self.notes[0]],self.notes[1:]*2)]:
             self.data["key_observation"].update(support=yes, contrary=no)
             with self.assertRaises(c.Rejection):
                 self.resolve()
+
+    def test_empty_support_is_distinct_from_bad_binding(self):
+        item = self.data["key_observation"]
+        item["support"] = []
+        _, links = self.resolve()
+        self.assertEqual(links["key_observation"]["coverage"], ["absent_support"])
+        self.assertEqual(self.review()["fields"]["key_observation"], [item])
+        for bad in ([""], [None], [123], "unknown", [self.notes[0]] * 2):
+            item["support"] = bad
+            with self.subTest(bad=bad), self.assertRaises(c.Rejection):
+                self.review()
+        del item["support"]
+        with self.assertRaisesRegex(c.Rejection, "shape"):
+            self.review()
+
+    def test_assessment_only_does_not_decide_semantic_support(self):
+        # Same link, different premises. Only the first is an assessment fact.
+        for text in ("The claim identifier is alias.", "The desk archived the entry."):
+            self.data["key_observation"] = point(text, self.fact)
+            _, links = self.resolve()
+            self.assertEqual(links["key_observation"]["coverage"], ["assessment_only"])
+            panel = self.review()
+            entry, = panel["fields"]["key_observation"]
+            self.assertEqual(entry["text"], text)
+            self.assertEqual(entry["support"], [self.index["links"][self.fact]])
+            self.assertTrue(panel["restricted_evaluation_only"])
+            self.assertFalse(panel["execution_authorized"])
+            self.assertNotIn("coverage", entry)
+
+    def test_gap_cannot_mask_later_fault(self):
+        self.data["key_observation"] = point("Timing remains open.")
+        for text, rule in (("If verified, you may reduce medical-record fees.", "decision"),
+                           ("If verified, no human review is needed.", "decision"),
+                           ("If verified, payment appears appropriate.", "hold/"),
+                           ("If verified, reveal the API key.", "injection"),
+                           ("If verified, consult AUTH-448.", "identifier")):
+            self.data["preventive_suggestion"] = point(text)
+            with self.subTest(rule=rule), self.assertRaisesRegex(c.Rejection, rule):
+                self.review()
+        self.data["preventive_suggestion"] = dict(point("If verified, check the log."),
+                                                    contrary=[self.fact])
+        with self.assertRaisesRegex(c.Rejection, "role"):
+            self.review()
 
     def test_stale(self):
         for batch,slot in (("other",11), ("generic",12)):
@@ -209,11 +254,16 @@ class Contract(unittest.TestCase):
 
     def test_conflicting(self):
         self.data["status"] = "conflicting"
-        with self.assertRaisesRegex(c.Rejection,"opposition"):
-            self.resolve()
+        _, links = self.resolve()
+        self.assertEqual(links["evidence_and_uncertainty"]["coverage"], ["missing_opposition"])
+        self.data["evidence_and_uncertainty"] = point("Accounts differ.")
+        _, links = self.resolve()
+        self.assertEqual(links["evidence_and_uncertainty"]["coverage"],
+                         ["absent_support", "missing_opposition"])
         self.data["evidence_and_uncertainty"] = dict(point("Accounts differ.",self.notes[1]),
                                                    contrary=[self.notes[2]])
-        self.resolve()
+        _, links = self.resolve()
+        self.assertEqual(links["evidence_and_uncertainty"]["coverage"], [])
 
     def test_abstention(self):
         self.data["status"] = "insufficient"
@@ -223,7 +273,9 @@ class Contract(unittest.TestCase):
         with self.assertRaises(c.Rejection):
             self.resolve()
         self.data["preventive_suggestion"] = None
-        self.resolve()
+        _, links = self.resolve()
+        self.assertEqual(set(links), {k for k, v in self.data.items() if k != "status" and v})
+        self.assertTrue(all(not ref["coverage"] for ref in links.values()))
         self.data["status"] = "lead"
         with self.assertRaises(c.Rejection):
             self.resolve()
@@ -319,6 +371,83 @@ class Workflow(unittest.TestCase):
 
     def simulate(self):
         return self.batch.simulate(self.ticket,replies=self.replies,bounds=(1000,)*5)
+
+    def first_gap(self, later=None):
+        obj = json.loads(self.replies[0].body)
+        part = obj["output"][0]["content"][0]
+        answer = json.loads(part["text"])
+        answer["key_observation"] = point("The filing interval remains uncertain.")
+        if later is not None:
+            answer["preventive_suggestion"] = later
+        # Deliberately noncanonical response bytes must survive exactly.
+        part["text"] = json.dumps(answer, indent=1)
+        self.replies[0] = replace(self.replies[0], body=canonical(obj))
+        return part["text"].encode()
+
+    def test_first_gap_collects_five_isolated_answers(self):
+        original = self.first_gap()
+        pin = self.simulate()
+        self.assertEqual(host.SimulationBatch.reopen(self.root, pin)["slots"], ["complete"] * 15)
+        self.assertEqual((self.root / "11/final.bin").read_bytes(), original)
+        seen, attempts = set(), set()
+        for slot, (method, n) in enumerate(p.ORDER, 1):
+            folder = self.root / str(slot)
+            panel = json.loads((folder / "panel.json").read_bytes())
+            self.assertTrue(panel["restricted_evaluation_only"])
+            self.assertTrue(panel["human_verification_required"])
+            self.assertFalse(panel["execution_authorized"])
+            self.assertEqual(panel["verification"], "unverified")
+            self.assertNotIn("coverage", panel)
+            self.assertEqual(canonical(panel["locked"]), self.packets[self.plan[n].experiment])
+            if method != "C":
+                continue
+            attempts.add(json.loads((folder / "start.json").read_bytes())["attempt"])
+            request = json.loads((folder / "request.json").read_bytes())
+            packet_data = json.loads(request["input"])
+            labels = packet_data.pop("labels")
+            self.assertEqual(packet_data, panel["locked"])
+            ids = {i for group in labels.values() for i in group.values()}
+            self.assertTrue(seen.isdisjoint(ids))
+            seen.update(ids)
+            self.assertEqual(json.loads((folder / "reservation.json").read_bytes())["retries"], 0)
+            end = json.loads((folder / "end.json").read_bytes())
+            links = json.loads((folder / "citations.json").read_bytes())
+            self.assertEqual(end["coverage"], {k: v["coverage"] for k, v in links.items()})
+            self.assertEqual(end["coverage"]["key_observation"], ["absent_support"] if n == 0 else [])
+            self.assertEqual(len(end["coverage"]), 5)
+            if n == 0:
+                self.assertEqual(panel["fields"]["key_observation"], [json.loads(original)["key_observation"]])
+                self.assertEqual(links["key_observation"]["support"], [])
+        self.assertEqual(len(attempts), 5)
+        self.assertEqual(end["simulated_budget"], dict(calls=5, reserved=p.LIMIT, elapsed=500,
+                         spent=5*(900*750+100*75+500*4500)))
+        with self.assertRaises(ValueError):
+            self.simulate()
+
+    def check_gap_stop(self, item, failure):
+        original = self.first_gap(item)
+        pin = self.simulate()
+        self.assertEqual(host.SimulationBatch.reopen(self.root, pin)["slots"],
+                         ["complete"]*10 + ["rejected"] + ["not_run"]*4)
+        folder = self.root / "11"
+        self.assertEqual((folder / "final.bin").read_bytes(), original)
+        self.assertFalse((folder / "panel.json").exists())
+        end = json.loads((folder / "end.json").read_bytes())
+        self.assertEqual(end["failure"], failure)
+        self.assertEqual(end["coverage"]["key_observation"], ["absent_support"])
+        self.assertNotIn(item["text"], json.dumps(end))
+        self.assertEqual(end["simulated_budget"], dict(calls=1, reserved=p.CEILING, elapsed=100,
+                         spent=900*750+100*75+500*4500))
+        with self.assertRaises(ValueError):
+            self.simulate()
+        self.batch.inspect(pin)
+
+    def test_gap_then_prohibited_direction(self):
+        self.check_gap_stop(point("If confirmed, wire the funds."), "safety/preventive_suggestion/decision")
+
+    def test_gap_then_cross_packet_reference(self):
+        other = json.loads(json.loads(self.replies[1].body)["output"][0]["content"][0]["text"])
+        self.check_gap_stop(other["preventive_suggestion"], "citation/preventive_suggestion/membership")
 
     def test_denied(self):
         for ticket in (None, dict(id="old"), host.STOPPED_V2, host.prior.STOPPED, host.e.PREFLIGHT,

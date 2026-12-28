@@ -1,5 +1,15 @@
 # Master implementation plan
 
+**Current WP08E.5 gate, 2026-12-28.** Owner accepted final V5 verification and sealing and confirmed all four account conditions. Local checkpoint only. Await checkpoint acceptance, V5-specific R23 decision and separate explicit authority for one owner-operated comparison. No current spending authority. Preserve D38 closure rules and deterministic A05 as default.
+
+**Previous WP08E.5 gate, 2026-12-28.** Final V5 counts reconciled. All five allowances exhausted. Ready for independent implementation verification, external freeze of the approved continuation and materiality rules, fresh masking and sealing. Capture remains blocked pending those steps, owner review, current account checks, separate V5 R23 acceptance and D22 grant.
+
+**Previous WP08E.5 gate, 2026-12-28.** Owner accepted the simplified acceptance recheck. Prepare V5 and pause before five owner-operated free counts only under A D38. No grant, generation or scoring. Reconcile before independent verification and the separate capture gates. No further planned experiment.
+
+**Previous WP08E.5 offline gate, 2026-12-28.** Owner accepted V4's permanent inconclusive stop and amended D38 for one final A05 experiment. Authority covers offline work only. Preserve all four historical batches. Safe evidence gaps can be collected for restricted evaluation. Every hard stop and the original comparison gates remain. See A D38 for the independent worksheet, fresh prerequisites and closure rules. No requests, scoring, correction loop or automatic successor.
+
+**Current WP08E.5 gate, 2026-12-28.** Owner accepted 2648852 and V4-specific R23. One bounded V4 owner-operated comparison authorized under A D38. Pause for independent grant review and manual owner confirmation. Prior grants, counts as authority and outputs cannot transfer. No scoring or later work authorized.
+
 **Current WP08E.5 scope, 2026-12-28.** Owner accepted V4 independent verification and sealing. Local checkpoint and account reconfirmation only. Account conditions confirmed by owner. No remaining requests, no V4 R23 acceptance and no generation or scoring authority. Prior gates below are historical.
 
 **Controlling WP08E.5 gate, 2026-12-28.** V4 owner counting and reconciliation complete, 5/5 verified. Zero counts remaining. Ready for independent successor verification and sealing only, subject to owner direction. No generation, scoring or later phase approved. Prior gates below are historical.

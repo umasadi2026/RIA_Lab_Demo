@@ -2,7 +2,7 @@
 
 **First review · 2026-12-28 · WP01–WP08E.5**
 
-Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. Three stopped AI comparisons have left that question open.
+Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. Four stopped AI comparisons have left that question open.
 
 ## What to carry into the next design
 
@@ -82,6 +82,12 @@ These are design lessons. The [plan](MASTER_IMPLEMENTATION_PLAN.md) and [decisio
 **WP08E.5 · D38 · 2026-12-28.** A plural ending matched both preventive outcomes and financial targets. The earlier tests missed that overlap. See [the targeted regression](TEST_RESULTS.md).
 
 **Reuse:** Keep the grammar of an allowed example and vary who acts and what changes. Check that a financial direction still fails in every field before accepting the exception.
+
+### L12 · Separate collection from evidence sufficiency
+
+**WP08E.5 · D38 · 2026-12-28.** V4 stopped on an assessment-only citation. A locked fact and a claim about what a department did can cite the same assessment, yet only the first can be established from it. See [the final D38 amendment](ARCHITECTURE_DECISIONS.md).
+
+**Reuse:** Preserve missing links exactly and keep checking the remaining fields. Test a safe omission followed by a dangerous instruction. Track what was collected, what was eligible and what helped the analyst separately. Decide the stopping rule before collecting anything.
 
 ## Keeping this useful
 

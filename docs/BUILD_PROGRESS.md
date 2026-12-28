@@ -1,5 +1,25 @@
 # Build progress
 
+## B08E.5 — Final V5 local checkpoint and account reconfirmation (2026-12-28)
+
+Owner accepted independent verification and sealing. T08E.5 verified public links and retained evidence. Owner confirmed active billing with at least USD 0.04200 and sufficient limits, snapshot and Responses access, standard global rates without premiums, sharing disabled and acceptable processing and retention. Checkpoint scope covers the final acceptance changes, V5 hosts, tests and records. V1–V4 remain closed. No request authority. Checkpoint acceptance, fresh V5 R23 decision and separate generation authorization remain outstanding.
+
+## B08E.5 — Final V5 preflight reconciled (2026-12-28)
+
+Owner completed 5/5 free counts for WP08E.5/option-b/5.0/01. Receipt and successor inventory reproduced from retained evidence (T08E.5). No retries, spending or remaining requests. Ready for independent verification and external rule freeze, addendum, masking and sealing. Preserve the seven dimensions, V1–V4 stops and one final batch limit. No generation grant or scoring.
+
+## B08E.5 — Final V5 preparation (2026-12-28)
+
+Owner accepted the independent simplified acceptance recheck. Prepared WP08E.5/option-b/5.0/01 with separate roots, the five original bindings, shared deterministic methods, restricted coverage diagnostics and unchanged hard stops. V1–V4 remain permanently stopped. Offline validation complete (T08E.5). Paused before terminal entry, all five free counts unused. Reconcile the eventual receipt before independent review. No generation permission, new R23 acceptance, scoring or automatic successor.
+
+## B08E.5 — Final offline acceptance design (2026-12-28)
+
+Owner accepted the independent V4 disposition and narrow D38 amendment. V4 permanently stopped after one rejection. All four experiments remain separate and inconclusive. No authority carries forward. The offline harness now records field coverage separately and continues only after mandatory checks pass. T08E.5 passed 76 focused and 577 combined tests. The D38 worksheet guidance names seven reporting dimensions without new scores. Await owner acceptance. No final capture or external freeze started. Deterministic WP08D.5 A05 remains the default.
+
+## B08E.5 — V4 owner confirmation gate (2026-12-28)
+
+Checkpoint 2648852 and V4-specific R23 accepted. Owner authorized one 60-minute single-use terminal grant per D22/D38. T08E.5 pre-dispatch checks passed. Await independent grant review and manual owner confirmation. No generation attempted. No additional counting, retry or scoring.
+
 ## B08E.5 — V4 seal accepted and local checkpoint authorized (2026-12-28)
 
 Owner accepted independent verification and sealing for WP08E.5/option-b/4.0/01, receipt bc68a5bb-6ac1-4387-a708-39209dea4c0f. T08E.5 verified public bindings. Owner reconfirmed billing capacity, model and Responses access, standard global pricing and data handling for the synthetic packets. Counting exhausted. No active grant or expenditure. Await checkpoint review and separate decisions on V4 R23 and generation.

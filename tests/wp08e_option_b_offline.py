@@ -47,8 +47,10 @@ class SimulationBatch(p.Batch):
         super().__init__(root, plan)
         require(all(b.experiment not in p.inputs.VARIANTS for b in plan))
         require(not any(root.is_relative_to(r) for r in (
-            HOME, COUNT, FORMAL, e.HISTORY, e.ROOT, e.SUCCESSOR, p.methods._ROOT)))
-        self.batch = digest(canonical([c.BATCH, c.VERSION, c.PROMPT, self.batch, "simulation"]))
+            HOME, COUNT, FORMAL, e.HISTORY, e.ROOT, e.SUCCESSOR, p.methods._ROOT,
+            HOME.parent / "wp08_e5_formal_v4", HOME.parent / "wp08_e5_count_v4",
+            HOME.parent / "wp08_e5_prep_v4")))
+        self.batch = digest(canonical([c.VERSION, c.PROMPT, self.batch, "final-offline"]))
 
     def simulate(self, ticket=None, *, replies=(), bounds=()):
         p._check(self.plan, ticket, self.batch)
@@ -117,10 +119,16 @@ class SimulationBatch(p.Batch):
                     stage = "response"
                     answer = e.transport.final_text(obj)
                     e._keep(folder, files, "final.bin", answer)
-                    display, links = c.validate(binding, answer, self.batch, slot, expected)
+                    # Preserve earlier coverage even if a later field stops
+                    # collection. Never put technical flags in the masked view.
+                    end["coverage"] = {}
+                    display, links = c.validate(binding, answer, self.batch, slot, expected,
+                                                coverage=end["coverage"])
                     e._keep(folder, files, "citations.json", links)
                 stage = "release"
-                require(self._packet(binding) == raw)
+                p._check(self.plan, ticket, self.batch)
+                require(self._packet(binding) == raw and e._file(folder, "start.json") == start
+                        and all(digest(e._file(folder, k)) == h for k, h in files.items()))
                 e._keep(folder, files, "panel.json", display)
                 end["status"] = "complete"
             except c.Rejection as exc:

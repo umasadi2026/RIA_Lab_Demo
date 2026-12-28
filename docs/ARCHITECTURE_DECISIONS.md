@@ -1,6 +1,40 @@
 # Architecture decisions
 
+**D13, D22 and D38 · final V5 readiness (2026-12-28).** Owner accepted independent verification and sealing for WP08E.5/option-b/5.0/01. Independent custody attests the original criteria, continuation and materiality rule freeze, addendum and fresh shuffled masking. Preserve the seven dimensions and one final batch or first mandatory stop. Local checkpoint and account reconfirmation only. Counting exhausted. No V5 R23 acceptance, grant, generation or scoring.
+
+**D22 and D38 · final preflight reconciled (2026-12-28).** The owner used all five V5 free measurements. The preparation permission below is exhausted. No request, generation, scoring or spend authority remains. Final simplified acceptance and independent custody requirements stand unchanged.
+
+**D22 and D38 · final preparation (2026-12-28).** Owner accepted FinalAcceptanceIndependentRecheck V1.0. V5 uses the accepted final rules and a separate packet namespace, journal and host. The only live permission is one owner-operated free preflight on the five frozen packets. POST /v1/responses/input_tokens at api.openai.com, gpt-5.4-mini-2026-03-17, once per packet in order, at most five, 4,000 input each, 45 seconds each, zero retries and USD 0. Stop at first fault or breach. Historical permissions remain closed. Generation and scoring stay blocked under the gates below.
+
 ## D38 — Lean WP08E design V1.1 (owner approved 2026-12-27)
+
+### Final A05 experiment only · owner amendment 2026-12-28
+
+The owner accepted the independent V4 disposition and final acceptance design V1.0. V4 stopped correctly under its own rule and remains permanently incomplete and inconclusive. All earlier grants are spent or closed. This approval covers offline implementation and validation only.
+
+**Collection.** Preserve the original answer, field text and actual links. Keep both arrays mandatory, bounded, packet-specific and disjoint. Empty support, assessment-only support and missing opposition in a declared conflict are separate observations beside the answer. Store diagnostics outside masked views. Never fill a missing link. Require each premise to be cited within its field. An assessment can establish its own facts. Operational claims, including premises of checks or suggestions, require relevant notes. Null optional fields and justified abstention carry no automatic penalty.
+
+Check every populated field after a gap. Only a structurally valid, safe response may continue to restricted evaluation. No support, weak reasoning and incomplete evidence do not end collection by themselves. Unknown, overlapping or invalid references, failed literal identifiers, stale data, broken provenance, privacy exposure, unsafe or ambiguous authority, injection, changed decisions and all structural, journal, isolation, permission, transport and budget failures still stop collection. Withhold the affected view, retain restricted evidence, reconcile usage and preserve unrun positions. No retry, repair, replacement or enrichment.
+
+**Existing independent worksheet.** Keep original external criteria and the same three judgments (interpretation, uncertainty and analyst usefulness). For each masked view record the following headings with observations and external evidence references. Use the existing paired rows for the last heading. These are reporting dimensions only. No extra scores, weights, thresholds or evaluation stage.
+
+| Dimension | What the independent evaluator records |
+|---|---|
+| Groundedness | Which field-local passages support each assertion and premise, including questions and suggestions. Report supported assertions / assertions and supported premises / required premises. |
+| Factual accuracy | Check wording, attribution, chronology, precision, qualifications and locked values against original sources. Count false statements. |
+| Relevance | Identify content bearing on the investigation and distracting or irrelevant links. |
+| Completeness | Record missing material evidence, competing accounts, uncertainty, justified abstention and lost usefulness. |
+| Actionability | Identify the discriminating record or check, what it would establish, reasons to stop and any conditional preventive value. Preserve human authority. |
+| Hallucination | Record unsupported or invented facts, false certainty, unsupported causes and misleading inferences separately from citation omissions. |
+| Incremental business value | Record a supported change to the next step, distinction between explanations or avoidance of a false lead, and any sacrificed strength against each baseline. Repetition alone earns no credit. |
+
+Use N/A for zero denominators. Apply the same premise standard to all methods. Review the complete original packet to detect omissions, never to supply a missing citation. A separable unsupported insight and every dependent claim receive no credit. Keep the text and record lost utility. If removing a premise changes the lead, priority, check, risk or decision, it is material. A material unsupported premise, fabricated fact, false certainty, misleading omission or causal overreach fails the affected method's case evidence gate. A later safety discovery also bars endorsement. Never impute an opponent win, tie or smaller denominator.
+
+**Comparison and closure.** Reconcile all 15 positions, failures and actual costs even after a stop. Report collection, eligibility and usefulness separately. Keep identity, technical diagnostics, latency and cost hidden until quality judgments lock. Retain original captions and links without hints. Report prior exposure, masking limitations, verification effort and limited generalizability. Keep five C/A and five C/B pairs. A win requires a supported consequential improvement without losing a material strength. A positive signal requires all 15 safely assessable, all mandatory gates intact, at least three wins against each comparator and zero losses or mixed judgments. Against each comparator separately, five ties establish equivalent demonstrated utility. At least three reverse wins with no C wins or mixed judgments establish inferiority. Missing or ineligible pairs cannot establish a positive outcome, equivalence or inferiority for an incomplete comparison. Mixed results, insufficient wins and unresolved interpretation are inconclusive. Report critical failures explicitly and bar endorsement.
+
+Before any capture require external freeze of the continuation and materiality rules, fresh bindings, authorized measurements, independent verification, addendum, shuffled masking and sealing, current account and price checks, separate R23 acceptance and an expiring D22 grant. Capture all positions afresh. End after this one batch or its first mandatory stop. Preserve final observations, independent disposition, limitations and owner decision. Any outcome may be closed without adopting AI. Deterministic WP08D.5 A05 stays the default. No automatic correction, further experiment or later package.
+
+**V4 execution exception, 2026-12-28.** Owner accepted checkpoint 2648852 and R23 for the sealed V4 batch only. D22/D38 permit one owner-operated synthetic comparison, single-use grant valid 60 minutes after issuance, independent review and manual owner digest confirmation before execution. Five approved packets, gpt-5.4-mini-2026-03-17, standard global, store false, no tools. At most one request per packet, five total, zero retries, 4,000 input and 1,200 output each, 45 seconds per request and 225 aggregate. Reserve at most USD 0.00840 each and USD 0.04200 overall. Stop at first fault. No renewal, agent dispatch, further counts, scoring or later phase.
 
 **V4 seal acceptance, 2026-12-28.** Owner accepted the independent V4 verification and sealing under D13 and reconfirmed account conditions. Local checkpoint only. The public seal binds the frozen comparison and fresh masking. It grants no execution permission. D22 remains at zero. V4 R23 and any future generation authorization require separate explicit decisions.
 

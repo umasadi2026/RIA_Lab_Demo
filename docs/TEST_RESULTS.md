@@ -1,5 +1,29 @@
 # Test results
 
+## T08E.5 — Final V5 checkpoint checks (2026-12-28)
+
+Staged Git whitespace check flagged one extra blank line at the end of tests/unit/test_wp08e_v5.py (line 130). Retained the sealed bytes. Checking the remaining whitespace categories passed. This formatting finding remains visible under the default check.
+
+Public receipt SHA-256 e3ab28972f98aefe99e3cb18372deb52fc0af001d30ac6124ce802dbd006c812 matched the independent report and passed host verification. Reconstructed the sealed inventory exactly. Verified 24 bindings, five packets, 40 reference IDs, 16 frozen sources and V1–V4 journals. Five verified counts, 6,509 tokens, zero retries. Retained 96 focused and 597 combined results verified without rerun. Owner confirmed account conditions. Projected USD 0.03188175 against proposed USD 0.04200 reservation. Actual checkpoint cost USD 0. See WP08_E5_FinalV5LocalCheckpointAndAccountReconfirmation_V1.0.
+
+## T08E.5 — Final V5 token reconciliation (2026-12-28)
+
+Verified 5/5 owner counts in packet order (1,286, 1,287, 1,251, 1,377, 1,308). Total 6,509. Five distinct attempts and request IDs, zero failures or retries. Receipt SHA-256 213523d6bb5cea1b21fe8e9eb44d784b43d618f243ab0a5965231dfd44a74e74. Successor inventory SHA-256 d39b7a43255d12d2cbf466bd7869a7e94463c15c99f7f6eb64eaf4d3d7dc246d. Verified 24 implementation and evidence bindings, 16 frozen sources, five packets and four historical journals. Prior 96/96 focused and 597/597 combined evidence verified without rerun. Projected USD 0.03188175 at maximum output. Actual USD 0, allowance exhausted. See WP08_E5_FinalV5TokenPreflightReconciliation_V1.0.
+
+## T08E.5 — Final V5 preparation (2026-12-28)
+
+Focused 96/96 and combined 597/597 passed first run, including all prior 577 names and 20 V5 tests. No failures, errors, skips or retries. Disposable host collected 15/15 after missing initial support and recorded assessment-only and missing opposition separately. Later unsafe direction and foreign reference each stopped after one simulated request with four unrun. Original bytes retained, no affected view released. All 16 frozen references, five packet bindings and four historical observations verified unchanged. Five provider measurements pending owner terminal. USD 0. See WP08_E5_FinalExperimentPreparationAndPreflight_V1.0.
+
+## T08E.5 — V4 disposition and final offline validation (2026-12-28)
+
+V4 observation SHA-256 4b79204dee8c31a8c5b6fb97c26102349833b721712d3d14afdb31521c429223 supersedes the pre-dispatch pause. Ten completed A/B positions. First C stopped at citation/key_observation/role under the then-required supporting note rule, four unrun. One HTTP 200, 1,266 input and 415 output tokens, USD 0.002817 against USD 0.008400 reserved. No retry or remaining authority.
+
+Generic baseline probes reproduced three prior stops. Final-only coverage handling retains absent support, assessment-only support and missing opposition separately. One safe initial gap allowed 15/15 simulated positions, five isolated C attempts. Separate late direction and cross-packet faults each withheld the view, stopped after one simulated attempt and preserved four unrun. Reopen checks passed. First focused 76/76 and combined 577/577 passed without failures, errors, skips or retests. All prior 571 names retained. Only citation sufficiency expectations changed. V1–V4 journals, 16 frozen references, five packets and A/B verified unchanged. No calls, counting, scoring, new authority or expenditure. See WP08_E5_FinalAcceptanceOfflineImplementationValidation_V1.0.
+
+## T08E.5 — V4 pre-dispatch checks (2026-12-28)
+
+Verified checkpoint, sealed inventory, public receipt and V4 batch, five exact payload pairs, 6,333 retained input measurements, all 16 source references, three prior observation seals, five reservation calculations and three limit denials. Prior 571 regression passes retained. No new counts, model activity, reservations or spending. All 15 positions pending. See WP08_E5_OptionB_V4_AuthorizedExecutionAndObservationFreeze_V1.0 for grant review.
+
 ## T08E.5 — V4 public seal and checkpoint review (2026-12-28)
 
 Owner accepted independent sealing. Host verified public receipt b6f5811d7fa9213568f2d3d1f7561b388f8bdd3ba52dc04f930848cfb21d1793 and reconstructed the exact final inventory. Batch digest 36c944a33c3d66bbe0f7c873b7af28d4bc547de1e8d9a885cb099b757736c477. Five payloads, 6,333 measured inputs, all three historical seals and 16 frozen references verified. Five reservation calculations and three excess-limit denials passed offline. No actual reservations. Retained 571 combined passes including 70 focused. No additional suite, provider access, counting, grant or scoring. Owner confirmed account conditions. See WP08_E5_OptionB_V4_LocalCheckpointAndAccountReconfirmation_V1.0.

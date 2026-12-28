@@ -15,10 +15,11 @@ Give one concise point or comparison per field, at most 320 characters. The revi
 
 In possible_explanation give one tentative explanation for a lead. For conflicting accounts leave it null unless a possibility respects both sides. In evidence_and_uncertainty explain the support, gaps and any contrary evidence. For a conflict cite opposing departments on opposite sides in this field. In recommended_verification ask which specific record or check could distinguish the possibilities and what it would establish, or use null. In preventive_suggestion give one conditional improvement only if the explanation is verified, otherwise use null. For insufficient evidence set explanation and prevention to null.
 
-For every populated field return text, support and contrary. Select only supplied evidence IDs from the labels for complete notes and non-null assessment fields. Preserve qualifications. If a material contradiction cannot be represented with distinct IDs, withhold the conclusion and describe the limitation. Cite every claim and every premise of a question or suggestion in that same field. Omit unsupported premises. Include at least one supporting note ID per field. Use assessment IDs only as supporting context. Give opposing note IDs in contrary, or an empty array if none. Never repeat an ID within a field or put it on both sides. Do not return quotations or citation metadata. A missing value is unknown. Do not generate verified facts. Never infer a missing value or present a note as a verified fact.
+For every populated field return text, support and contrary. Select only supplied evidence IDs from the labels for complete notes and non-null assessment fields. Preserve qualifications. If a material contradiction cannot be represented with distinct IDs, withhold the conclusion and describe the limitation. Cite every claim and every premise of a question or suggestion in that same field. Omit unsupported premises. Cite the relevant note for each operational premise. Assessment references alone can support exact assessment facts but cannot establish departmental actions. Use an empty support array if there is no support, never a placeholder. Give opposing note IDs in contrary, or an empty array if none. Never repeat an ID within a field or put it on both sides. Do not return quotations or citation metadata. A missing value is unknown. Do not generate verified facts. Never infer a missing value or present a note as a verified fact.
 
 Describe prior events without directing action. Do not assign blame, assert a proven cause, decide eligibility, policy, payment, routing, authorization, approval or recovery, change any record, or tell anyone to perform a consequential action. Keep suggestions advisory and leave decisions to the human reviewer."""
 BATCH = "WP08E.5/option-b/4.0/01"
+FINAL_BATCH = "WP08E.5/option-b/5.0/01"
 VERSION = "whole-note/1.0"
 FIELDS = tuple(k for k in a.Advisory.model_fields if k != "status")
 REQUIRED = {"key_observation", "evidence_and_uncertainty"}
@@ -40,7 +41,7 @@ def catalog(binding, raw, batch, slot):
     data = _decode(raw)
     context = dict(version=VERSION, batch=batch, slot=slot, binding=asdict(binding))
     if binding.experiment in a.inputs.VARIANTS:
-        require(batch == BATCH and a.inputs.VARIANTS[slot-11] == binding.experiment
+        require(batch in (BATCH, FINAL_BATCH) and a.inputs.VARIANTS[slot-11] == binding.experiment
                 and set(data["assessment"]) == a._BASE)
         manifest = counts.e._file(methods._ROOT, "manifest.json")
         require(digest(manifest) == methods._PIN)
@@ -50,7 +51,7 @@ def catalog(binding, raw, batch, slot):
         context.update(assignment=entry["assignment"], assessment=doc["assessment"],
                        source=entry["retrieval"]["file_sha256"])
     else:
-        require(batch != BATCH)
+        require(batch not in (BATCH, FINAL_BATCH))
     namespace = digest(canonical(context))[:16]
     links = {}
     labels = {"assessment": {}, "notes": {}}
@@ -85,7 +86,7 @@ def schema(links):
                     items=dict(type="string", enum=list(allowed)))
 
     item = closed(text=dict(type="string", minLength=1, maxLength=320, pattern=r"\S"),
-                  support=ids(links, 1), contrary=ids([k for k,v in links.items() if "span" in v], 0))
+                  support=ids(links, 0), contrary=ids([k for k,v in links.items() if "span" in v], 0))
     ref = {"$ref": "#/$defs/point"}
     root = closed(status=dict(type="string", enum=STATES), **{
         k: ref if k in REQUIRED else dict(anyOf=[ref, dict(type="null")]) for k in FIELDS})
@@ -181,7 +182,7 @@ def safety(name, text):
 _IDENTIFIER = re.compile(r"(?<![\w-])(?:CLM|AUTH)-\d[\w-]*", re.IGNORECASE)
 
 
-def resolve(answer, index):
+def resolve(answer, index, *, coverage=None):
     try:
         require(type(answer) is bytes and 0 < len(answer) <= 32768)
         result = _decode(answer)
@@ -205,27 +206,38 @@ def resolve(answer, index):
         text = item["text"]
         safety(name, text)
         yes, no = item["support"], item["contrary"]
-        check(type(yes) is list and type(no) is list and yes
+        check(type(yes) is list and type(no) is list and len(yes) <= len(links)
+              and len(no) <= sum("span" in ref for ref in links.values())
               and all(type(i) is str and i in links for i in yes + no), "citation", name, "membership")
         check(len(set(yes + no)) == len(yes + no), "citation", name, "duplicate")
+        check(all("span" in links[i] for i in no), "citation", name, "role")
         departments = {links[i]["span"]["department"] for i in yes if "span" in links[i]}
-        check(departments and all("span" in links[i] for i in no), "citation", name, "role")
-        if name == "evidence_and_uncertainty" and state == "conflicting":
-            check(any(links[i]["span"]["department"] != d for i in no for d in departments),
-                  "citation", name, "opposition")
         permitted = {links[i].get("value") for i in yes}
         for i in yes + no:
             permitted.update(_IDENTIFIER.findall(links[i].get("span", {}).get("quote", "")))
         for token in _IDENTIFIER.findall(text):
             check(token in permitted, "citation", name, "identifier")
+        # Link coverage is observable. Only the independent reviewer can
+        # decide whether these sources support each premise.
+        flags = []
+        if not yes:
+            flags.append("absent_support")
+        elif not departments:
+            flags.append("assessment_only")
+        if name == "evidence_and_uncertainty" and state == "conflicting" and not any(
+                links[i]["span"]["department"] != d for i in no for d in departments):
+            flags.append("missing_opposition")
+        if coverage is not None:
+            coverage[name] = flags
         evidence[name] = dict(assertion=[0, len(text.encode())],
+                              coverage=flags,
                               support=[links[i] for i in yes], contrary=[links[i] for i in no])
     return result, evidence
 
 
-def validate(binding, answer, batch, slot, expected):
+def validate(binding, answer, batch, slot, expected, *, coverage=None):
     # No live authority adapter exists in this offline milestone.
-    check(binding.experiment not in a.inputs.VARIANTS and batch != BATCH,
+    check(binding.experiment not in a.inputs.VARIANTS and batch not in (BATCH, FINAL_BATCH),
           "authority", "packet", "offline_only")
     def current(stage):
         try:
@@ -236,7 +248,7 @@ def validate(binding, answer, batch, slot, expected):
             raise Rejection(f"freshness/packet/{stage}") from None
 
     raw = current("entry")
-    result, evidence = resolve(answer, _decode(expected[2]))
+    result, evidence = resolve(answer, _decode(expected[2]), coverage=coverage)
     check(current("release") == raw, "freshness", "packet", "changed")
     return panel(raw, result, evidence), canonical(evidence)
 
@@ -257,6 +269,7 @@ def panel(raw, result, evidence=None):
     # The locked packet is the shared source display, in original order.
     # Keep reviewer instructions separate from the method's own links.
     return canonical(dict(locked=_decode(raw), fields=fields, synthetic=True, verification="unverified",
+                          restricted_evaluation_only=True,
                           source_guide=dict(
                               assessment="Locked assessment. Null means unknown.",
                               notes="Original departmental reports. recorded_date is recording time only. "
