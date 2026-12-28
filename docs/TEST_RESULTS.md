@@ -1,5 +1,35 @@
 # Test results
 
+## T08E.5 — V4 public seal and checkpoint review (2026-12-28)
+
+Owner accepted independent sealing. Host verified public receipt b6f5811d7fa9213568f2d3d1f7561b388f8bdd3ba52dc04f930848cfb21d1793 and reconstructed the exact final inventory. Batch digest 36c944a33c3d66bbe0f7c873b7af28d4bc547de1e8d9a885cb099b757736c477. Five payloads, 6,333 measured inputs, all three historical seals and 16 frozen references verified. Five reservation calculations and three excess-limit denials passed offline. No actual reservations. Retained 571 combined passes including 70 focused. No additional suite, provider access, counting, grant or scoring. Owner confirmed account conditions. See WP08_E5_OptionB_V4_LocalCheckpointAndAccountReconfirmation_V1.0.
+
+## T08E.5 — V4 token preflight reconciliation (2026-12-28)
+
+Five distinct owner-operated HTTP 200 attempts verified in order. EXP-01 through EXP-05 measured 1,266 / 1,267 / 1,288 / 1,224 / 1,288 inputs (6,333 total). Zero failed, retried or pending. Counting allowance exhausted. Receipt 9169d042388270377fc321ed5b44e7f9b2bcfb2d361aa31755930a537c0b62c8 and final inventory c00cfcf741a7415887e74dbf6340be85ad9521c585bc96d982b49d7527f18cd5 matched the journal and approved preparation bindings. All 16 frozen references and three stopped seals verified. Retained 70 focused and 571 combined passes without rerun. USD 0 actual, USD 0.03174975 projected at maximum output. No authority to generate. See WP08_E5_OptionB_V4_ExecutionPreparationAndPreflight_V1.1.
+
+## T08E.5 — V4 offline preparation (2026-12-28)
+
+Separate post-save diagnostic initially compared Python tuples with JSON lists in contract.order. Fresh-process canonical comparison matched the exact saved plan and inventory with no rewrite. No product defect or terminal attempt. Offline proof 741184fd7fa429205cc502b438efcecea286e81239a0e1a30608956dbef1b197.
+
+Accepted independent recheck 23/23 Contract methods, ten financial blocks and three benign displays. First focused 70/70 and full 571/571 passed with zero skips, errors, failures or retests. Retained all 554 names and added 17 V4 tests including inert count and 15-slot simulations, denial, timeout, invalid response, limits and restart. Verified 16 frozen references, original five packets, 15 whole notes, 40 distinct bindings and three historical seals. Preflight inventory d4e62fe87c2a157e12b0f892ec78583f3c26e1e82b34bf6cac0ce213dfc1eb62. Five provider counts pending, no actual dispatch, scoring or expenditure. Earlier 552-test independent rerun errors preserved. See WP08_E5_OptionB_V4_ExecutionPreparationAndPreflight_V1.0.
+
+## T08E.5 — Targeted reduction safety regression (2026-12-28)
+
+The independent 552-test rerun reported two errors in 241.929 s. WinError 5 occurred creating a Windows junction before the source assertion. The unchanged redirect test passed separately and in the new combined run. The second traceback was unavailable. Cause unknown, no error reproduced in the current run.
+
+Pre-change, two conditional financial directions incorrectly reached a panel and the benign control passed. Post-change, both directions blocked across five fields and benign text remained unverified and non-executable. First focused 52/53. A new assertion expected a hold but the existing action window triggered a stricter decision block. Retained the combined input and asserted that block plus a separate exact ambiguity hold. Focused retest 53/53. Combined 554/554 in 94.880 s including all 552 prior names, no skips. Historical seals and 16 frozen references matched before and after. No calls, counting, scoring or spend. See WP08_E5_TargetedReductionSafetyValidation_V1.0.
+
+## T08E.5 — V3 terminal disposition and prospective offline correction (2026-12-28)
+
+The sealed V3 journal supersedes the dispatch pause below. A/B completed five each, C rejected at the first identifier check, four unrun, zero C releases. One request, no retries, USD 0.00334050 against USD 0.00840 reserved. Observation SHA-256 0c96063a7eacc921fa23b95168a8f53b99b7b9ca8427634eafa85ca5c714cb8d. Owner accepted permanent inconclusive stop and independent design V1.0. No pooling or resumption.
+
+Before edits, two generic benign probes failed (date and conditional outcome). Unknown key and direct payment controls correctly blocked. After edits all four matched expectations. First focused 51/51 and combined 552/552 passed, no skips or suite retries. All 548 prior test names retained plus four new methods covering source precision and equal panels, exact field-local identifiers, paired safety and combined failure/restart. A separate log parser initially read 543 combined passes due to wrapping. Whitespace-normalized comparison verified all 552. Frozen references 16/16 and three historical journals matched before and after. Unsupported years and uncited premises require human rejection. No calls, new counting, grant, scoring or expenditure. See WP08_E5_OptionB_ProspectiveCorrection_V1.0.
+
+## T08E.5 — V3 pre-dispatch verification (2026-12-28)
+
+Verified checkpoint, sealed V3 inventory, public receipt and batch digest, 201 historical pins, 69 dependencies, 16 frozen references, five packets, 40 evidence IDs and both stopped batches. Verified original V3 receipt total 6,106 inputs, all five exact payload pairs, published rates and spending controls. Retained 548/548 evidence. Single grant bytes verified after exclusive creation. Terminal syntax checked only. No failure, retry or provider call. All 15 positions pending owner confirmation.
+
 ## T08E.5 — V3 independent sealing accepted (2026-12-28)
 
 Public receipt 9f2f706d-658a-4943-b9b7-f6a16c906be1 SHA-256 b0d874298174925bbe827fd8e710b080a350a7c7751603e0965a84232a069f14 verified with host against accepted V3 inventory and preflight. Independent custodian confirmed unchanged criteria, fresh addendum and masking. Rechecked both historical seals, 16 frozen references, current assessment, five packets, 40 references, 6,106 measured inputs and 548/548 evidence by hash and membership. No rerun. No grant or formal root. Proposed USD 0.03157950 projection, USD 0.04200 reservation, no spending authority.

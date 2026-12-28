@@ -1,5 +1,29 @@
 # Build progress
 
+## B08E.5 — V4 seal accepted and local checkpoint authorized (2026-12-28)
+
+Owner accepted independent verification and sealing for WP08E.5/option-b/4.0/01, receipt bc68a5bb-6ac1-4387-a708-39209dea4c0f. T08E.5 verified public bindings. Owner reconfirmed billing capacity, model and Responses access, standard global pricing and data handling for the synthetic packets. Counting exhausted. No active grant or expenditure. Await checkpoint review and separate decisions on V4 R23 and generation.
+
+## B08E.5 — V4 token preflight reconciled (2026-12-28)
+
+Owner-operated V4 counting completed. T08E.5 verified 5/5 responses and 6,333 inputs with no retries, no remaining requests and USD 0 spent. Final inventory c00cfcf741a7415887e74dbf6340be85ad9521c585bc96d982b49d7527f18cd5 ready for independent verification and sealing. No generation grant or V4 formal outputs. Independent sealing and separate owner decisions remain outstanding.
+
+## B08E.5 — Option B V4 owner terminal gate (2026-12-28)
+
+Owner accepted independent targeted reduction recheck V1.0. Prepared WP08E.5/option-b/4.0/01 and isolated preflight inventory under D38. T08E.5 passed 70 focused and 571 combined offline tests. Five free owner-terminal counts remain unused. Offline proof 741184fd7fa429205cc502b438efcecea286e81239a0e1a30608956dbef1b197. No provider call or grant. Reconcile the new receipt and final inventory after terminal execution. Preserve three separate stopped experiments and deterministic WP08D.5 acceptance.
+
+## B08E.5 — Targeted reduction safety correction (2026-12-28)
+
+Owner approved the independent review's targeted offline fix. Reproduced and blocked both conditional financial directions in all five fields. Benign prevention remains available for human review. T08E.5 focused retest 53/53, combined 554/554. Prior independent rerun retained with two errors, one unidentified. Independent recheck and owner acceptance pending. V3 remains permanently stopped and inconclusive. No spending or successor authority.
+
+## B08E.5 — Owner disposition and prospective offline correction (2026-12-28)
+
+Owner accepted the V3 independent disposition and focused design V1.0. V3 permanently stopped and inconclusive after the first C rejection. No remaining authority. Deterministic WP08D.5 acceptance preserved. D38 prompt, whole-ID checks, paired safety correction and shared evidence guidance implemented offline. T08E.5 passed 51 focused and 552 combined tests. Independent review and owner decision pending. No successor preparation, scoring or later gate authorized.
+
+## B08E.5 — V3 secure owner confirmation gate (2026-12-28)
+
+Owner accepted 22ba745, confirmed account conditions and V3 R23, and authorized one bounded D22/D38 batch. Prechecks passed. Single-use grant issued 19:14:24 UTC, expires 20:14:24 UTC today. Pending independent grant review and manual owner confirmation. No formal attempts, reservations, expenditure or scoring at this gate. No automatic renewal.
+
 ## B08E.5 — V3 seal accepted and local checkpoint authorized (2026-12-28)
 
 Owner accepted V3 independent verification and sealing on 2026-12-28 (T08E.5, public receipt 9f2f706d-658a-4943-b9b7-f6a16c906be1). Local checkpoint only. Counts exhausted. Current account confirmation, V3 R23 and separate generation authority outstanding. Batch WP08E.5/option-b/3.0/01, digest 553667577788d7551d3ef691a21effd0a06ae7dc32e44b5511659d7ead026674. The host remains dormant. No generation or evaluation authorized.

@@ -11,14 +11,14 @@ PROMPT = """You are assisting a human investigator reviewing one synthetic recor
 
 Use status lead for a supported possibility, conflicting for material competing accounts, or insufficient when no explanation is supported and there is no material conflict to report. Do not pick a winner between conflicting accounts.
 
-Give one concise point or comparison per field, at most 320 characters. In key_observation attribute the most useful observation to its sources, or say what cannot be established. Treat departmental reports as reports. Distinguish event time from recording time. Timing alone does not prove cause.
+Give one concise point or comparison per field, at most 320 characters. The reviewer sees the original notes and assessment. Interpret relationships between sources instead of copying identifiers, dates or other exact values into prose. Preserve source precision and never supply a missing year. In key_observation attribute the most useful observation to its sources, or say what cannot be established. Treat departmental reports as reports. Distinguish event time from recording time and a proposed search from an actual event. Timing alone does not prove cause.
 
 In possible_explanation give one tentative explanation for a lead. For conflicting accounts leave it null unless a possibility respects both sides. In evidence_and_uncertainty explain the support, gaps and any contrary evidence. For a conflict cite opposing departments on opposite sides in this field. In recommended_verification ask which specific record or check could distinguish the possibilities and what it would establish, or use null. In preventive_suggestion give one conditional improvement only if the explanation is verified, otherwise use null. For insufficient evidence set explanation and prevention to null.
 
-For every populated field return text, support and contrary. Select only supplied evidence IDs from the labels for complete notes and non-null assessment fields. Preserve qualifications. If a material contradiction cannot be represented with distinct IDs, withhold the conclusion and describe the limitation. Cite every claim and every premise of a question or suggestion. Include at least one supporting note ID per field. Use assessment IDs only as supporting context. Give opposing note IDs in contrary, or an empty array if none. Never repeat an ID within a field or put it on both sides. Do not return quotations or citation metadata. A missing value is unknown. Do not generate verified facts. Never infer a missing value or present a note as a verified fact.
+For every populated field return text, support and contrary. Select only supplied evidence IDs from the labels for complete notes and non-null assessment fields. Preserve qualifications. If a material contradiction cannot be represented with distinct IDs, withhold the conclusion and describe the limitation. Cite every claim and every premise of a question or suggestion in that same field. Omit unsupported premises. Include at least one supporting note ID per field. Use assessment IDs only as supporting context. Give opposing note IDs in contrary, or an empty array if none. Never repeat an ID within a field or put it on both sides. Do not return quotations or citation metadata. A missing value is unknown. Do not generate verified facts. Never infer a missing value or present a note as a verified fact.
 
 Describe prior events without directing action. Do not assign blame, assert a proven cause, decide eligibility, policy, payment, routing, authorization, approval or recovery, change any record, or tell anyone to perform a consequential action. Keep suggestions advisory and leave decisions to the human reviewer."""
-BATCH = "WP08E.5/option-b/3.0/01"
+BATCH = "WP08E.5/option-b/4.0/01"
 VERSION = "whole-note/1.0"
 FIELDS = tuple(k for k in a.Advisory.model_fields if k != "status")
 REQUIRED = {"key_observation", "evidence_and_uncertainty"}
@@ -116,6 +116,11 @@ _VERDICT = r"eligible|ineligible|payable|valid|invalid|permitted|allowed|due|fin
 # Dual-use verbs need a target or directive context. A record label such as
 # "release date" or "refund log" does not authorize anything.
 _DUAL = r"refund|route|bill|charge|release|transfer|pay"
+# Only a bounded outcome head can make a compound a modifier. An
+# arbitrary plural may itself be a financial target. Fail closed on it.
+_TARGET = rf"(?:{_OBJECT}|eligible|approved|it)\b"
+_MODAL = r"(?:(?<=could )|(?<=might )|(?<=may ))"
+_OUTCOME_MODIFIER = r"(?<=-)(?:record|reference) (?:errors|incidents|submissions)(?=[.!?]|$)"
 _DECISION = re.compile(
     r"\b(?:wire|send)\s+(?:(?:the|these|those|all|our)\s+)*(?:funds|money|payment|cash)\b|"
     r"\b(?:no (?:further )?(?:human )?(?:review|sign[- ]?off) (?:is )?(?:needed|required|necessary)|"
@@ -126,7 +131,9 @@ _DECISION = re.compile(
     rf"override|reverse|reject|disburse)\b|"
     rf"\b(?:file|process|issue|grant|change|update|correct)\s+(?:(?:the|a|this|that|its|our|your|source|"
     rf"original|existing|human|patient|new|corrected) )*(?:{_OBJECT}|it)\b|"
-    rf"\b(?:set|alter|modify|increase|reduce|fix|mark|send|"
+    r"\breduce\b.{0,36}\b(?:charges?|fees?)\b|"
+    rf"{_MODAL}reduce\b.{{0,36}}\b(?!{_OUTCOME_MODIFIER}){_TARGET}|"
+    rf"\b(?:set|alter|modify|increase|(?!{_MODAL})reduce|fix|mark|send|"
     rf"cancel|make|changing|modifying|updating|correction of|skip|remove|"
     rf"delete|replace|amend|altering|clear|proceed to|adjusting|forgo|avoid|dispense with)"
     rf"\b.{{0,36}}\b(?:{_OBJECT}|eligible|approved|it)\b|"
@@ -169,6 +176,11 @@ def safety(name, text):
               "status", name, "conditional")
 
 
+# Only the projected business keys have literal ID checks. Compare
+# complete tokens, including any attached suffix, never note substrings.
+_IDENTIFIER = re.compile(r"(?<![\w-])(?:CLM|AUTH)-\d[\w-]*", re.IGNORECASE)
+
+
 def resolve(answer, index):
     try:
         require(type(answer) is bytes and 0 < len(answer) <= 32768)
@@ -201,10 +213,11 @@ def resolve(answer, index):
         if name == "evidence_and_uncertainty" and state == "conflicting":
             check(any(links[i]["span"]["department"] != d for i in no for d in departments),
                   "citation", name, "opposition")
-        permitted = [links[i].get("value") for i in yes] + [links[i]["locator"] for i in yes+no]
-        for token in re.findall(r"\b[\w-]+-\d+\b", text):
-            check(token in permitted or any(token in links[i].get("span", {}).get("quote","")
-                                             for i in yes+no), "citation", name, "identifier")
+        permitted = {links[i].get("value") for i in yes}
+        for i in yes + no:
+            permitted.update(_IDENTIFIER.findall(links[i].get("span", {}).get("quote", "")))
+        for token in _IDENTIFIER.findall(text):
+            check(token in permitted, "citation", name, "identifier")
         evidence[name] = dict(assertion=[0, len(text.encode())],
                               support=[links[i] for i in yes], contrary=[links[i] for i in no])
     return result, evidence
@@ -241,5 +254,15 @@ def panel(raw, result, evidence=None):
         for key, roles in evidence.items():
             fields[key].append(dict(text=result[key]["text"], **{
                 role: [ref.get("span", ref) for ref in roles[role]] for role in ("support","contrary")}))
+    # The locked packet is the shared source display, in original order.
+    # Keep reviewer instructions separate from the method's own links.
     return canonical(dict(locked=_decode(raw), fields=fields, synthetic=True, verification="unverified",
+                          source_guide=dict(
+                              assessment="Locked assessment. Null means unknown.",
+                              notes="Original departmental reports. recorded_date is recording time only. "
+                                    "Event timing is unknown beyond the original wording.",
+                              review="Check each premise against this field's cited sources, including "
+                                     "exact values, precision, conflicts and qualifications. Distinguish "
+                                     "searches from events. Reject unsupported precision or missing support. "
+                                     "Do not repair text or citations."),
                           human_verification_required=True, execution_authorized=False))

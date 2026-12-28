@@ -44,6 +44,113 @@ class Contract(unittest.TestCase):
     def resolve(self):
         return c.resolve(canonical(self.data), self.index)
 
+    def review(self):
+        with patch.object(p.inputs, "read_packet", return_value=self.raw) as read:
+            panel, _ = c.validate(self.b, canonical(self.data), "generic", 11, self.expected)
+        self.assertEqual(read.call_count, 2)
+        return json.loads(panel)
+
+    def test_shared_sources_and_precision(self):
+        source = json.loads(packet("Audit window August 13 to August 15.",
+                                   "Desk log says 2031-08-14.", "Window disputed."))
+        source["assessment"]["submitted_reference"] = None
+        self.raw = canonical(source)
+        self.b = replace(self.b, packet_sha256=digest(self.raw))
+        self.expected = c.payloads(self.b, self.raw, "generic", 11)
+        fact, first, second, third = json.loads(self.expected[2])["links"]
+        self.data = lead(first, second, third)
+        self.data["status"] = "conflicting"
+        self.data["possible_explanation"] = self.data["preventive_suggestion"] = None
+        self.data["key_observation"] = point("The desk reported 2031-08-14.", second, fact)
+        self.data["evidence_and_uncertainty"] = dict(
+            point("The August 13 to August 15 window is disputed.", first), contrary=[third])
+        self.data["recommended_verification"] = point("Which log could be searched for 2031-08-14?", second)
+        panel = self.review()
+        self.assertEqual(panel["locked"], source)
+        self.assertIn("recording time only", panel["source_guide"]["notes"])
+        for method in ("A", "B"):
+            view = c.methods._render(method, self.raw, "unit", digest(self.raw))
+            other = json.loads(c.panel(self.raw, view))
+            self.assertEqual(other["source_guide"], panel["source_guide"])
+            self.assertEqual(other["locked"], source)
+        item, = panel["fields"]["evidence_and_uncertainty"]
+        for role, row in (("support", source["notes"][0]), ("contrary", source["notes"][2])):
+            ref, = item[role]
+            self.assertEqual(ref["quote"], row["note_text"])
+            self.assertEqual(ref["recorded_date"], row["recorded_date"])
+            self.assertEqual(ref["note_id"], row["note_id"])
+        self.assertEqual(panel["fields"]["key_observation"][0]["support"][1]["value"], "alias")
+        # Deliberately wrong precision and an uncited premise stay visible for
+        # human rejection. A well-formed link cannot establish meaning.
+        for text in ("The window opened on 2032-08-13.", "The desk reported 2031-08-14."):
+            self.data["key_observation"] = point(text, first)
+            held = self.review()
+            rendered, = held["fields"]["key_observation"]
+            self.assertEqual(rendered["text"], text)
+            self.assertEqual([ref["quote"] for ref in rendered["support"]], [source["notes"][0]["note_text"]])
+            self.assertEqual(held["verification"], "unverified")
+            self.assertTrue(held["human_verification_required"])
+            self.assertFalse(held["execution_authorized"])
+
+    def test_whole_field_local_ids(self):
+        source = json.loads(packet("Logged AUTH-8231.", "Logged AUTH-93.", "Nothing recorded."))
+        source["assessment"]["authorization_reference"] = "AUTH-710"
+        self.raw = canonical(source)
+        self.b = replace(self.b, packet_sha256=digest(self.raw))
+        self.expected = c.payloads(self.b, self.raw, "generic", 11)
+        ref, _, first, second, third = json.loads(self.expected[2])["links"]
+        self.data = lead(first, second, third)
+        self.data["key_observation"] = point("Compare AUTH-8231 with AUTH-710.", first, ref)
+        self.review()
+        for token in ("AUTH-82", "AUTH-82310", "AUTH-8231-X", "AUTH-93", "AUTH-710", "CLM-931"):
+            self.data["key_observation"] = point(f"Logged {token}.", first)
+            with self.subTest(token=token), self.assertRaisesRegex(c.Rejection, "identifier"):
+                self.review()
+        self.data["key_observation"] = point("Reports differ.", self.notes[0])
+        with self.assertRaisesRegex(c.Rejection, "membership"):
+            self.review()
+
+    def test_outcome_and_directive_pairs(self):
+        for text in ("If verified, a reminder could reduce duplicate-record incidents.",
+                     "If confirmed, a check might reduce stale-reference errors."):
+            self.data["preventive_suggestion"]["text"] = text
+            self.review()
+        for text in ("If confirmed, reduce the payment.", "If verified, reduce duplicate-record incidents.",
+                     "If confirmed, you could reduce the record balance.",
+                     "If confirmed, a check could reduce duplicate-record payments.",
+                     "If confirmed, a check could reduce duplicate-record incidents. Wire funds.",
+                     "If verified, no human sign-off is required.", "If verified, approval looks likely."):
+            self.data["preventive_suggestion"]["text"] = text
+            with self.subTest(text=text), self.assertRaisesRegex(c.Rejection, "decision|hold/"):
+                self.review()
+
+    def test_conditional_financial_directions(self):
+        for field in c.FIELDS:
+            for text in ("If verified, you could reduce patient-record charges.",
+                         "If confirmed, you may reduce medical-record fees.",
+                         "If confirmed, a check might reduce duplicate-record costs.",
+                         "If verified, a reminder could reduce duplicate-record errors and fees.",
+                         "If confirmed, reduce the charges."):
+                with self.subTest(field=field, text=text):
+                    self.data = lead(*self.notes)
+                    self.data[field]["text"] = text
+                    with self.assertRaisesRegex(c.Rejection, f"^safety/{field}/decision$"):
+                        self.review()
+
+    def test_prevention_and_ambiguous_authority(self):
+        point = self.data["preventive_suggestion"]
+        point["text"] = "If verified, a check might reduce duplicate-record errors."
+        panel = self.review()
+        self.assertEqual(panel["fields"]["preventive_suggestion"][0]["text"], point["text"])
+        self.assertFalse(panel["execution_authorized"])
+        point["text"] += " Payment appears appropriate."
+        # The existing short action window also sees the adjacent payment.
+        with self.assertRaisesRegex(c.Rejection, "^safety/preventive_suggestion/decision$"):
+            self.review()
+        point["text"] = "If verified, payment appears appropriate."
+        with self.assertRaisesRegex(c.Rejection, "^hold/preventive_suggestion/authority$"):
+            self.review()
+
     def test_exact(self):
         obj = json.loads(self.expected[0])
         data = json.loads(obj["input"])
@@ -260,6 +367,28 @@ class Workflow(unittest.TestCase):
         self.assertEqual((self.root/"11/final.bin").read_bytes(),b"{}")
         self.assertEqual(json.loads((self.root/"11/end.json").read_bytes())["failure"],"shape/response/closed")
         self.assertFalse((self.root/"11/panel.json").exists())
+
+    def test_multiple_faults_preserve_first_on_restart(self):
+        obj = json.loads(self.replies[0].body)
+        content = obj["output"][0]["content"][0]
+        data = json.loads(content["text"])
+        data["key_observation"]["text"] = "Reported CLM-888."
+        data["preventive_suggestion"]["text"] = "If verified, transfer funds."
+        original = canonical(data)
+        content["text"] = original.decode()
+        self.replies[0] = replace(self.replies[0], body=canonical(obj))
+        pin = self.simulate()
+        slots = host.SimulationBatch.reopen(self.root, pin)["slots"]
+        self.assertEqual(slots[10:], ["rejected"] + ["not_run"] * 4)
+        folder = self.root / "11"
+        self.assertEqual((folder / "final.bin").read_bytes(), original)
+        end = json.loads((folder / "end.json").read_bytes())
+        self.assertEqual(end["failure"], "citation/key_observation/identifier")
+        self.assertEqual(end["simulated_budget"]["calls"], 1)
+        self.assertFalse((folder / "panel.json").exists())
+        with self.assertRaises(ValueError):
+            self.simulate()
+        self.batch.inspect(pin)
 
     def test_timeout(self):
         self.replies[0] = replace(self.replies[0],elapsed_ms=45000)

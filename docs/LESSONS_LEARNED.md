@@ -2,7 +2,7 @@
 
 **First review · 2026-12-28 · WP01–WP08E.5**
 
-Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. The two stopped AI comparisons left that question open.
+Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. Three stopped AI comparisons have left that question open.
 
 ## What to carry into the next design
 
@@ -70,6 +70,18 @@ These are design lessons. The [plan](MASTER_IMPLEMENTATION_PLAN.md) and [decisio
 **WP08E.5 · D38 · 2026-12-28.** The independent V3 seal binds the reviewed implementation, measurements and comparison protocol. The host still denies generation without a separate owner grant. See [the V3 acceptance record](TEST_RESULTS.md).
 
 **Reuse:** At a handoff, test both that the recipient can verify the receipt and that the next consequential action remains unavailable until separately authorized. Record the exact batch identity alongside the remaining permission.
+
+### L10 · Check source links and meaning separately
+
+**WP08E.5 · D38 · 2026-12-28.** A date triggered an identifier check even though the selected source labels existed. A matching label also cannot establish a missing year. See [the V3 disposition and offline checks](TEST_RESULTS.md).
+
+**Reuse:** Show original records with their own precision to every reviewer. Check exact keys mechanically and ask the reviewer whether each cited passage supports the premise. Pair each benign language test with a similar prohibited instruction.
+
+### L11 · Test what an exception could accidentally permit
+
+**WP08E.5 · D38 · 2026-12-28.** A plural ending matched both preventive outcomes and financial targets. The earlier tests missed that overlap. See [the targeted regression](TEST_RESULTS.md).
+
+**Reuse:** Keep the grammar of an allowed example and vary who acts and what changes. Check that a financial direction still fails in every field before accepting the exception.
 
 ## Keeping this useful
 
