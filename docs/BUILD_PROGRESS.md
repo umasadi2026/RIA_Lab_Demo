@@ -1,5 +1,47 @@
 # Build progress
 
+### WP08D.5 deterministic closure (2026-12-27)
+
+Owner accepted V2.0 independent evaluation (T08D.5), resolved R22 and accepted standalone deterministic A05. The original stop and both frozen batches remain. One local checkpoint authorized. WP08E design only after verification. No implementation or spend authorized. Earlier gate statements below describe their respective dates and stages.
+
+### WP08D.4A renewed capture (2026-12-27)
+
+V2.0 batch 723f7791-15dc-4cf5-b619-f193fadb2d8f frozen at 03:19:54 UTC on 2026-12-28. Manifest SHA-256 8FDA82B03673D6DD018521C1759CEDE933BA498EF2593B642A1569B94B76E983. All 128 files verified separately. D.4B handoff prepared only. R22 Open pending independent business review and owner disposition.
+
+Owner accepted D37 remediation and baseline. Renewed external READY c52eb5cc-2340-401a-b022-b15ea2992a7d sealed 2026-12-28 03:16:20 UTC reconfirms original 77010910-6ee2-4950-a61c-5fecf9d89726, unchanged V1.0 criteria, 10 bindings, 11 histories including both 002 variants and no unresolved prerequisites. Original stop preserved. Full recapture only.
+
+### WP08D.4B R22 (2026-12-27)
+
+Owner approved D37 implementation and independent technical validation only. Preserve the original D.4B stop, sealed criteria and frozen D.4A batch. No new observation batch or scoring authorized.
+
+Implemented complete policy retention in T05 and shared verification at A05 release without runtime edits. T08D.4B records reproduction, test fault correction and 356 + 4 final passes, 219 separate source checks and legacy withholding. R22 remains open. Await owner review of the baseline and technical results before any fresh D36 cycle.
+
+**2026-12-27 — WP08D.4B independent evaluation stopped (R22).** Owner reported a mandatory policy evidence coverage discrepancy on three recommendations. Business correctness remains unestablished. Public-source analysis located the common route-only excerpt selection in T05. Preserve the original D.4A batch and external criteria. Owner review of interpretation and proposed remediation only. No change authorized to implementation, tests, criteria or scoring.
+
+**2026-12-27 — WP08D.4A technical capture frozen, awaiting owner handoff.** After the earlier custody block and subsequent READY receipt, all 11 histories for ten claims were captured once in disposable stores. Batch 32cd7335-d16b-443a-8da4-f892da085bfc. Manifest SHA-256 268825939CA4C3A9ACD8B177249880C8070F4C81E19E6C9F8678CD9F96DB80A3. 127 artifacts plus manifest verified read-only. Independent receipt of this batch, comparison and owner acceptance pending. No D.4B or later phase started.
+
+**2026-12-27 — WP08D.4A resumed under D13/D36.** Owner relayed READY receipt 77010910-6ee2-4950-a61c-5fecf9d89726, sealed 2026-12-28 02:46:29 UTC. Independent evaluator and external custody confirmed. Ten unique roster bindings with zero missing, duplicate or extra, V1.0 source, registry, rubric and checklist matched. All eleven histories including both 002 variants and denominators covered. Evaluator attested the external worksheet, scoring rules and checklist were sealed and digest verified. No unresolved prerequisites reported. Earlier blocked attempt retained. Actual capture only, no scoring.
+
+**2026-12-27 — WP08D.4 design approved, D.4A blocked at V01.** D36 authorizes capture after independent readiness. A02/A03 custody procedures and rubric are reusable. No A05-specific confirmation of ten bindings and external pre-capture criteria freeze established. Owner to designate the separate evaluator and return the aggregate receipt only. No capture, scoring, acceptance or database application. D35/F24 unchanged.
+
+**2026-12-27 — Owner accepted WP08D.3C and consolidated D.3 within disposable limits.** After correcting reader payload access, 356 distinct methods passed and 219 additional source observations passed (T08D.3C). D35/F24 schedule the actual database change at WP10 entry, with verified recovery, compatibility and owner review before application, owner acceptance before integration and WP11 resilience checks. No database work now. WP08D.4 independent validation design only. No scoring, execution, D.5, WP08E or WP09. Earlier pending entries remain historical.
+
+**2026-12-27 — T08D.3C, D34.** D.3C guarded retrieval and inspection-only handoff passed disposable validation. Combined 356/356 after fixing reader row access. Separate interpreter recovered exact supported result and package with execution disabled. D.3A–B remain accepted. D.3C and consolidated D.3 await owner review. No real runtime application, review creation, action or later gate.
+
+**2026-12-27 — D34 owner acceptance of WP08D.3B.** Accepted disposable Option B validation including the premature trigger fault (25/26), preserved admission check, corrected fault timing (31/31) and combined 325/325. Earlier pending entries are historical. Only D.3C read-only historical inspection, current handoff and controlled validation authorized. No existing runtime application, approval, D.4, D.5 or WP08E.
+
+**2026-12-27 — WP08D.3B awaiting owner review.** D34 Option B implemented and validated only in disposable stores. One committed start precedes assessment. A verified result, permitted package, optional first successor and terminal commit together. No actual review or execution authority. Existing runtime database untouched and compatibility with that particular file unverified. All 325 methods passed after correcting fault timing. D.3C, D.4 and WP08E remain gated.
+
+**2026-12-27 — D34 owner amendment.** Owner accepted WP08D.3A including the paid-fixture test correction (16 passed, one error, then 17/17 and 277 unchanged regressions). Earlier pending gates are historical. Only D.3B Option B transactional persistence and disposable validation are authorized. No existing runtime migration, retrieval handoff, D.4 or WP08E.
+
+**2026-12-27 — WP08D.3A awaiting owner review.** D34 records Option B and the three separate implementation gates. A05 now keeps its result and exact validated package together in memory, with a final freshness check. The public interface and accepted D.1–2 tests remain unchanged. All 294 methods passed after a paid-fixture test correction. No business persistence, handoff, preparation or acceptance. D.3B requires separate authorization and disposable compatibility checks. D.3C and D.4 remain gated.
+
+**2026-12-27 — Owner accepted WP08D.1–2.** The owner accepted the typed contracts, standalone specialist, corrected CLM-010 fixture and controlled ten-claim results with their stated limits (D33, T08D.1–2). WP08D.3 technical design refinement only. Exact T05 package retention, runtime execution and human review handoff remain unimplemented. No D.4 acceptance, checkpoint or spend. Earlier pending dispositions are historical.
+
+**2026-12-27 — WP08D.1–2 implementation and controlled validation complete, owner review pending.** D33 uses one T05 assembly under the recorded A05 parent. All three structured candidates produced claim-specific proposals requiring human review. Eight other controlled case runs withheld proposals. T08D records the corrected paid-history fixture and retests. Final 277 distinct methods passed. No runtime persistence, human decision or D.4 acceptance. F20 remains in progress, R19 and R20 open. No later phase authorized.
+
+**2026-12-27 — WP08D.1–2 authorized after checkpoint 100ca0d.** Clean main, all six tools accepted and 16 integrity references matched. Owner authorized D33 contracts and gated standalone A05 assessment with controlled validation only. No D.3 or D.4. WP07 limited disposition and original A04 FAIL remain.
+
 **2026-12-27 — WP08A–C local checkpoint preparation.** Following bounded C.6 closure, the owner separately authorized one local commit on main from f72a1bf covering the reviewed 26 paths, including the six frozen WP08B JSON files and their Git attribute. Preflight verified all 16 integrity references. Carry forward the accepted 235 methods and 230 observations without a rerun. Record the resulting hash and final checks in the ignored checkpoint report. No publication or WP08D implementation authority. Earlier checkpoint restrictions below describe prior gates.
 
 **2026-12-27 — WP08C.5 accepted and WP08C.6 closed by owner authorization.** T01–T06 are ready within their demonstrated roles (D32, T08C.5–6). The owner authorized WP08D design review only. No A05 implementation, agent validation, checkpoint or later phase authorized. T06 stays outside deterministic recommendations. R19 and R20 remain open, F20 remains in progress and WP07 remains closed with original A04 FAIL. Earlier pending dispositions below are historical.

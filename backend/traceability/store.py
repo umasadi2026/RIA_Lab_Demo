@@ -189,23 +189,36 @@ def _correlate(db, event):
 
 def append(event: Record) -> int:
     """Return committed sequence. Store locators only, never original page text."""
+    event = _validated(event)
+    with _transaction(write=True) as db:
+        return _insert(db, event)
+
+
+def _validated(event):
     if type(event) is not Record:
         raise RejectedEvent("Expected a trace Record")
-    event = Record.model_validate(event.model_dump(warnings=False))
+    return Record.model_validate(event.model_dump(warnings=False))
+
+
+def _append(db, event):
+    """Use the caller's transaction without bypassing public trace controls."""
+    return _insert(db, _validated(event))
+
+
+def _insert(db, event):
     refs = tuple(e.model_copy(update={"excerpt": "[omitted]"}) if e.kind == "page" else e
                  for e in event.evidence)
-    with _transaction(write=True) as db:
-        event = _correlate(db, event.model_copy(update={"evidence": refs}))
-        cursor = db.execute(
-            """INSERT INTO trace_events
-               (event_id, investigation_id, run_id, invocation_id, parent_id,
-                task_id, attempt_id, terminal, payload) VALUES (?,?,?,?,?,?,?,?,?)""",
-            (str(event.event_id), str(event.investigation_id), str(event.run_id),
-             str(event.invocation_id), str(event.parent_invocation_id) if event.parent_invocation_id else None,
-             str(event.task_id), str(event.attempt_id), event.status != "running",
-             event.model_dump_json()),
-        )
-        return cursor.lastrowid
+    event = _correlate(db, event.model_copy(update={"evidence": refs}))
+    cursor = db.execute(
+        """INSERT INTO trace_events
+           (event_id, investigation_id, run_id, invocation_id, parent_id,
+            task_id, attempt_id, terminal, payload) VALUES (?,?,?,?,?,?,?,?,?)""",
+        (str(event.event_id), str(event.investigation_id), str(event.run_id),
+         str(event.invocation_id), str(event.parent_invocation_id) if event.parent_invocation_id else None,
+         str(event.task_id), str(event.attempt_id), event.status != "running",
+         event.model_dump_json()),
+    )
+    return cursor.lastrowid
 
 
 def timeline(investigation_id: UUID, run_id: UUID, *,

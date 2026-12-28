@@ -214,9 +214,9 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 ## WP08 A05 Revenue Recovery Agent
 
-**WP08C closed, WP08D design only (2026-12-27).** Owner accepted T01–03 revalidation and T03 remediation including canonical formula validation, resolved R21 and accepted the D32 limited T04 adapter. Owner accepted WP08C.3 and T05 and closed F04 for bounded deterministic assembly (H12). F20 remains outstanding. R19 limits reviewed correspondence to context. Owner accepted T06 and C.5 and authorized formal C.6 closure of all six tools within demonstrated limits. WP08D design only. Separate owner approval covers one WP08A–C local checkpoint only. No implementation, agent execution or publication authority. WP07 remains closed with limited POC acceptance, original FAIL and D26–29 restrictions.
+**WP08C closed, WP08D.5 accepted (2026-12-27).** Owner accepted T01–03 revalidation and T03 remediation including canonical formula validation, resolved R21 and accepted the D32 limited T04 adapter. Owner accepted WP08C.3 and T05 and closed F04 for bounded deterministic assembly (H12). F20 remains outstanding. R19 limits reviewed correspondence to context. Owner accepted T06 and C.5 and authorized formal C.6 closure of all six tools within demonstrated limits. Checkpoint 100ca0d complete. D33 authorizes strict A05 contracts followed by standalone T05-only assessment and controlled validation. Owner accepted D.1–2 including the paid fixture correction. D34 approves Option B. Owner accepted D.3A–C and consolidated D.3 within disposable limits. D35/F24 schedule actual storage for WP10. Owner approved D36 independent validation. External readiness confirmed. Eleven histories frozen after V01–V11 technical exercises. D.4B stopped on R22. Owner accepted D37 technical remediation and approved full D.4A recapture under renewed custody. V2.0 frozen separately. Owner accepted independent V2.0 PASS across 10 claims and 11 histories, resolved R22 and accepted controlled deterministic A05 only. WP08E design only after verified local checkpoint. No AI, integration, production or ROI finding. WP07 remains closed with limited POC acceptance, original FAIL and D26–29 restrictions.
 
-**Requires** WP07. The owner allowed A, B, C.1 through C.6 and D design only under the limited disposition above. Reconcile the failed prerequisite before further progression.
+**Requires** WP07. The owner allowed A, B, C.1 through C.6, D.1–2, D.3A–C and D.4–5 under the limited disposition above. Only WP08E design is authorized after checkpoint verification. Reconcile the failed prerequisite before broader progression.
 
 **Mock correction handoff (D30 and F22, owner approved 2026-12-27).** Design the proposed field changes, evidence and policy references, approval binding and expected output contract. A05 stops at a recommendation. No preparation tool belongs to its allowlist. This placement does not waive any package prerequisites.
 
@@ -284,6 +284,8 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 **Requires** all five WP05–WP09 independent passes.
 
+**WP10 entry deliverable (D35, F24, owner 2026-12-27).** At the beginning of WP10, before integrated execution and subject to all entry gates, inventory the actual runtime database and schema. Create a recoverable backup and prove restoration on an isolated copy. Validate compatibility with the existing schema and records. Review the additive change and rollback plan with the owner and obtain explicit authority before applying it. Create the approved `a05_results` table and D34 integrity controls. Verify all prior records and schemas remain intact. Validate transactional persistence, exact retrieval, duplicate prevention and rollback. Document recovery and rollback procedures and evidence. Require owner acceptance before integrated execution. Carry restart and resilience validation into WP11. Scheduling grants no current database authority.
+
 Under D30 and F22, build and independently test the deterministic tool `prepare_mock_corrected_claim()` before integrating it. Revalidate policy, evidence and approval. Block missing, rejected, stale or mismatched approval. Produce a separate simulated claim, approved field differences and an audit record. Preserve source records, payments and exposure. Never submit externally.
 
 After all five independently tested components pass their gates, connect them using LangGraph. A01 proposes tasks, the runtime validates and dispatches them, and typed results update shared state. Apply explicit routing, bounded loops and budget limits. Persist checkpoints.
@@ -296,6 +298,8 @@ After all five independently tested components pass their gates, connect them us
 **Exit gate** Integrated routes reflect actual evidence and permitted transitions. No UI or pre-scripted success results needed.
 
 ## WP11 Resilience persistence and governance
+
+Under D35/F24, verify restart and resilience of the WP10 A05 storage change, including recovery, partial execution and duplicate prevention. Preserve F10 and F20.
 
 **Requires** WP10.
 

@@ -2,6 +2,7 @@
 import json
 import re
 from datetime import date
+from hashlib import sha256
 from typing import Literal
 
 from pydantic import UUID4, ValidationError, model_validator
@@ -203,13 +204,25 @@ def _rules(audit, case):
     return registry, result.rules
 
 
+# DOC-005 V1.0 p.1, UTF-8 with LF including final whitespace, without form feed.
+_POLICY_PAGE_SHA256 = "cfd234802445c8ddf34bfd94f5041d660521e1cb490efae451d421ae9b228211"
+
+
+def _complete_policy_page(policy_id: str, ref: EvidenceReference) -> bool:
+    return (policy_id == "POL-001" and ref.kind == "page" and ref.origin == "source"
+            and ref.source_id == "DOC-005" and ref.source_version == "1.0"
+            and ref.page_number == 1 and isinstance(ref.excerpt, str)
+            and sha256(ref.excerpt.encode("utf-8")).hexdigest() == _POLICY_PAGE_SHA256)
+
+
 def _policy_page(audit, registry, citation):
     doc, policy = registry["policy_document_id"], registry["policy_id"]
     _require(citation == f"{doc}.pdf p.1 {policy}", "citation_mismatch")
     extracted = audit.step("extract_pdf_text", lambda: extract_pdf_text(doc))
     _require(extracted.status == "ok" and extracted.pages, "policy_unavailable", "technical_failure")
     page = extracted.pages[0]
-    _require(type(page) is Page and page.document_id == doc and type(page.page_number) is int
+    _require(len(extracted.pages) == 1 and type(page) is Page
+             and page.document_id == doc and type(page.page_number) is int
              and page.page_number == 1 and page.file_path == f"unstructured/{doc}.pdf", "policy_locator")
     lines = page.text.splitlines()
     headers = [line for line in lines if line.startswith("Policy ")]
@@ -218,8 +231,10 @@ def _policy_page(audit, registry, citation):
     header = re.fullmatch(rf"Policy {re.escape(policy)}, version (1\.0) \| Effective 2026-10-01", headers[0])
     _require(header and "A reviewer must approve any mock correction." in routes[0]
              and "No live claims may be submitted in this lab." in routes[0], "policy_text")
-    return EvidenceReference(kind="page", source_id=doc, source_version=header[1],
-                             page_number=page.page_number, excerpt=routes[0])
+    original = EvidenceReference(kind="page", source_id=doc, source_version=header[1],
+                                 page_number=page.page_number, excerpt=page.text)
+    _require(_complete_policy_page(policy, original), "policy_text")
+    return original
 
 
 def _financial(case, billed, amount):

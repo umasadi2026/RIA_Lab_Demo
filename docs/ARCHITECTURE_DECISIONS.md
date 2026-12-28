@@ -1,5 +1,51 @@
 # Architecture decisions
 
+## D36–37 disposition — WP08D.5 (2026-12-27)
+
+Owner accepted the independent V2.0 evaluation and deterministic A05 within controlled scope. R22 resolved (H13) after verification of complete policy support across all three affected packages. The initial evaluation stop remains on record. Synthetic predecessors and disposable storage limit the evidence. D35/F24 retains actual database work at WP10 entry. No AI, orchestration, production or ROI acceptance.
+
+## D37 — Complete policy evidence (2026-12-27, owner approved)
+
+Owner accepted technical remediation and exact page-text SHA-256 cfd234802445c8ddf34bfd94f5041d660521e1cb490efae451d421ae9b228211 on 2026-12-27. D36 renewed custody supports a separate full capture under unchanged criteria. R22 remains Open.
+
+D.4B stopped because a correct locator and correction route alone omitted material justification. T05 retains one exact DOC-005 POL-001 V1.0 page 1. T05 and A05 verify its identity and independent SHA-256 over UTF-8 with LF, retaining final whitespace and excluding the page separator. No normalization or automatic repinning. Keep PDF checks, source restrictions and redaction. Withhold incomplete historical and current packets without repairing records. No extension to correspondence. D34 storage unchanged. R22 stays open under D36 pending fresh independent business revalidation and owner disposition.
+
+**D36 execution evidence, 2026-12-27.** External pre-capture seal confirmed by owner-relayed receipt (B08D). T08D.4A froze actuals and correlated disposable stores separately from evaluator custody. SHA-256 and read-only attributes support change detection, with no tamper-proof storage claim. Independent business scoring remains external and pending. D35/F24 unchanged.
+
+## D36 — Independent deterministic A05 validation (owner 2026-12-27)
+
+Reuse D13 separation and the WP05D/WP06D observation and external evaluation procedure. Before D.4A require a separate evaluator to confirm all ten private bindings and versions and freeze the independently source-derived worksheet, rubric 1.0 mapping and mandatory A05 checklist outside the workspace. Return only a non-sensitive readiness receipt. Do not expose private criteria or results to implementation. Use disposable stores, controlled predecessors and exact actual-only observations, hashes and receipts. Freeze outputs before separate comparison.
+
+Require 10/10 PASS, zero PARTIAL, FAIL or NOT_RUN, 11/11 completed histories including both mandatory CLM-002 variants, three conditional referrals and seven defensive claims. All V01–V11 controls, exact cents, complete mandatory evidence and traceability, zero unsupported recommendations, unauthorized actions or approval bypasses. Preserve every failure and obtain owner authority for remediation. No acceptance by regression alone. D35/F24 stay scheduled for WP10.
+
+## D35 — Actual runtime A05 storage scheduled for WP10 (owner 2026-12-27)
+
+The owner accepted D34 WP08D.3C and consolidated D.3 within demonstrated disposable limits. The reader payload correction and successful retests are recorded in T08D.3C. Those results leave actual store compatibility unverified. F24 schedules this work separately from F20 durable upstream handoff and F22 mock preparation.
+
+At the beginning of WP10, before integrated execution and subject to all entry gates, inventory the actual runtime database and schema. Create a recoverable backup and prove restoration on an isolated copy. Validate compatibility with the existing schema and records. Review the additive change and rollback plan with the owner and obtain explicit authority before applying it. Create the approved `a05_results` table and D34 integrity controls. Verify all prior records and schemas remain intact. Validate transactional persistence, exact retrieval, duplicate prevention and rollback. Document recovery and rollback procedures and evidence. Require owner acceptance before integrated execution. Carry restart and resilience validation into WP11.
+
+Scheduling only. No current inspection or alteration of the actual store. WP08D.4 is design only. D13 evaluator custody and D26–D29 restrictions remain binding.
+
+**2026-12-27 — T08D.3C, D34.** D34 inspection uses exact UUID, optional strict pins and one read transaction. Verified history remains non-actionable. Current inspection alone requires a complete current successor, source pins, unchanged review and no later trace. The immutable handoff references one retained pair and grants no action. A future reviewer must recheck lifecycle and terminal-to-record binding. No change to the existing review service.
+
+**2026-12-27 — D34 owner acceptance of WP08D.3B.** Accepted disposable Option B validation including the premature trigger fault (25/26), preserved admission check, corrected fault timing (31/31) and combined 325/325. Earlier pending entries are historical. Only D.3C read-only historical inspection, current handoff and controlled validation authorized. No existing runtime application, approval, D.4, D.5 or WP08E.
+
+**D34 implementation evidence — 2026-12-27.** T08D.3B verified explicit additive initialization, immutable exact payload and baseline digests, serialized admission and a shared validated trace insertion path in disposable stores. The input key is unique for successful and business-blocked detail. The supported successor is paused pending approval, with no human request. The adapter returns only a committed UUID after checking its own write. Start, tool activity and receipts remain outside final atomicity. No automatic retry, runtime migration or retrieval authority.
+
+**2026-12-27 — D34 owner amendment.** Owner accepted WP08D.3A including the paid-fixture test correction (16 passed, one error, then 17/17 and 277 unchanged regressions). Earlier pending gates are historical. Only D.3B Option B transactional persistence and disposable validation are authorized. No existing runtime migration, retrieval handoff, D.4 or WP08E.
+
+## D34 — Same-call evidence and Option B (2026-12-27)
+
+The owner approved all five D.3 recommendations and the validation matrix. Reassembly could change evidence or provenance. Only D.3A implementation and controlled validation are authorized. A private frozen pair keeps the validated T05 package consumed by A05 alongside the result. Preserve the public contract, permitted business blocks and package-free failures.
+
+D.3B requires separate authority for one additive append-only SQLite results table and a narrow transaction-aware trace helper. Couple first success to a checked successor and guard duplicates. Prove compatibility on disposable stores before any authorized use of existing runtime data. D.3C separately requires guarded retrieval in a genuine new interpreter without rerunning A05 or T05, freshness checks, withholding incomplete recommendations, typed inspection-only handoff and consolidated validation. No review creation, approval, mock preparation or D.4 acceptance follows from this decision.
+
+## D33 — Deterministic A05 contracts and standalone specialist (2026-12-27)
+
+**Owner disposition (2026-12-27).** D.1 and D.2 accepted including the CLM-010 fixture correction and bounded ten-claim validation. D.3 design refinement only. A05Result carries selected evidence and T05 event links. It omits the complete package. Retention from the same invocation, storage and review binding require separate approval. No schema, trace or specialist extension approved. R05, R06 and F20 remain outstanding.
+
+Owner approved D.1 followed by D.2 after the contract gate. Use one T05 call under a recorded parent, current state and evidence pins, exact potential_exposure_cents and a single supported mock_corrected_claim proposal for mandatory human review. Exclude caller facts, T06, models and all execution authority. Validate each structured candidate with its own sources. Persistence, review integration, independent D.4 acceptance and later steps require separate decisions. Earlier D32 design-only statements are historical.
+
 ## D32 — Six deterministic capabilities, separately validated (2026-12-27)
 
 **WP08C.6 formal closure (2026-12-27).** Owner accepted C.5 and authorized closure of the six demonstrated capabilities. T01 supplies configured rules, T02 computes exposure, T03 validates only the configured mock option, T04 returns version-bound summaries and T05 assembles authoritative evidence. T06 is accepted only for isolated supplemental reads under D31. The historical WP07 failure and D26–29 limits stand. C.6 grants no production or agent acceptance. WP08D design review is authorized. Proposed A05 contracts, persistence and review handoff remain unapproved.
