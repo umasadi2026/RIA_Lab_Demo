@@ -8,6 +8,10 @@ The business question is whether selective AI improves evidence completeness, ac
 
 The frozen V1.0 synthetic set covers ten patients, encounters, claims and remittances each, eight structured authorization records, five PDFs and two registries for mappings and fictional rules. Cases cover structured approvals (3), PDF-only evidence (3), conflicts (2) and paid claims (2). No live integrations, transactions or autonomous submissions are in scope.
 
+## Lessons learned
+
+Consult [Lessons learned](docs/LESSONS_LEARNED.md) when planning the next milestone. During routine documentation updates, append any new reusable lesson from a decision, failure or retest. No separate review or entry is needed when nothing new was learned.
+
 ## Local setup through WP03
 
 Open PowerShell in the existing RIA_Lab_Demo root. Verify the local tools without activating the environment.

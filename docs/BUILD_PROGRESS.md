@@ -1,5 +1,37 @@
 # Build progress
 
+## B08E.5 — V3 seal accepted and local checkpoint authorized (2026-12-28)
+
+Owner accepted V3 independent verification and sealing on 2026-12-28 (T08E.5, public receipt 9f2f706d-658a-4943-b9b7-f6a16c906be1). Local checkpoint only. Counts exhausted. Current account confirmation, V3 R23 and separate generation authority outstanding. Batch WP08E.5/option-b/3.0/01, digest 553667577788d7551d3ef691a21effd0a06ae7dc32e44b5511659d7ead026674. The host remains dormant. No generation or evaluation authorized.
+
+## B08E.5 — V3 terminal reconciliation (2026-12-28)
+
+V3 owner counts reconciled 2026-12-28 (T08E.5), 5/5 verified, 6,106 input tokens. All counting authority exhausted. Ready for independent sealing review only. No generation or spend authorized. Receipt 3cf6dc46b2de797de93083e6f32a22f9c32a57de79dd370ef790904b4f1394e4 and inventory c20a6ddcf4f5ba48ca4b3f0575ca37a02ef5dcdf9fb8776b51ec9e4f43e35e1f matched. External addendum, fresh masks, independent verification and seal remain pending. V3 R23 and any grant require separate owner decisions.
+
+## B08E.5 — V3 offline preparation and terminal gate (2026-12-28)
+
+Owner accepted independent targeted recheck V1.0 and offline/3.2. D38 permits five owner-operated free measurements only. V3 bindings and offline tests complete (T08E.5). Verified proof 6780c22a6b94a4566a7ab383f3a56ef236847ec7ece2197ca05b130895e161f4. No requests made here. Await secure owner terminal, receipt reconciliation and independent sealing. Generation and new expenditure remain unauthorized.
+
+## B08E.5 — Two targeted safety corrections (2026-12-28)
+
+Owner accepted the independent no-go findings and authorized offline fixes only. Direct funds instructions and explicit review waivers now stop in all five fields. T08E.5 533/533. Offline/3.2 inventory 2e8f953371de3d007feb71ead8266869552b9bb0afe82b3d6ae826aaf813185d. Independent targeted recheck and owner acceptance pending. No execution preparation, provider access or spend.
+
+## B08E.5 — Option B language safety correction (2026-12-28)
+
+Owner authorized offline correction under existing D38. Reproduced department-name hold through full validation. Revised action and authority context checks only. Unchanged prompt, schemas, offline host and business inputs. T08E.5 final 529/529. Successor offline inventory c5694f91c8bf5ee83589717117be0dfc93c8ebe5bcf807351b03e442f86214a0. Independent verification and owner acceptance pending. Both prior experiments remain closed incomplete. Zero requests or spending authorized.
+
+## B08E.5 — Option B offline only (2026-12-28)
+
+Owner accepted independent corrections and V2 disposition. D38 amended before implementation. Both batches permanently closed incomplete. New isolated whole-note adapter and simulation verified with unchanged A05 and A/B, 525/525 final tests (T08E.5). Offline inventory 5c7a9975dd3edb450d45b9a670c2d504678151371650e941c83805a3cb1c7043. Pending independent review and owner acceptance. No new calls, grant, masks, scoring or spend. Future counts, implementation sealing, R23 and execution each require separate authorization.
+
+## B08E.5 — Option B design review (2026-12-28)
+
+Owner accepted the comprehensive V2 investigation. Both stopped captures remain separate and incomplete. Option B selected for review only. Proposed deterministic evidence references and five-field synthesis await independent comparison review and owner approval. No execution authority remains.
+
+## B08E.5 — V2 authorization and secure terminal gate (2026-12-28)
+
+Owner accepted checkpoint 3defc25, reconfirmed account conditions and approved R23 for this exact replication. D38 one-time capture authorized. T08E.5 prerequisites verified. Paused before owner terminal confirmation. All 15 positions pending. Original capture permanently closed and separate. No further counts, scoring or later package authority.
+
 ## B08E.5 — Independent V2 successor verification accepted (2026-12-28)
 
 Owner accepted independent sealing under D38. Public receipt, inventory, five measurements, stopped observation and retained validation evidence verified against main 98f1e6b and reviewed successor changes. Local checkpoint authorized. Published rates agree. Current owner account reconfirmation, separate V2 R23 decision and explicit execution authority remain pending.

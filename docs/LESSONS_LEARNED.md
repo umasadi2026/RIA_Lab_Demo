@@ -1,0 +1,78 @@
+# SemantiQ Weave Revenue Intelligence Agent Lab | Lessons learned
+
+**First review · 2026-12-28 · WP01–WP08E.5**
+
+Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. The two stopped AI comparisons left that question open.
+
+## What to carry into the next design
+
+| Question to ask | What we learned | Where to use it |
+|---|---|---|
+| What judgment actually needs AI? | Give the model a bounded choice or interpretation. Let code handle exact calculations, evidence retrieval and permissions. | A01 supervisor design |
+| What happens if the model gives poor advice? | Keep the recommendation separate from the controls that authorize an action. Show the analyst the evidence and uncertainty. | Orchestration and workbench |
+| What survives an interruption? | Save the attempt before dispatch. On restart, inspect the existing record before considering any new work. | WP10–WP11 |
+| What would convince us that AI helped? | A better question, a useful distinction or a justified decision to stop investigating. More polished prose alone earns no credit. | WP14 comparison |
+
+These are design lessons. The [plan](MASTER_IMPLEMENTATION_PLAN.md) and [decision register](DECISION_AND_DEFERRAL_REGISTER.md) govern scope, approvals and unresolved work.
+
+## Field notes
+
+### L01 · A matching reference can still leave evidence incomplete
+
+**WP08D · R22 · 2026-12-27.** A recovery package pointed to the right policy page but retained only a 372-character excerpt. It omitted context needed to justify the recommendation. Keeping the full verified 1,662-character page and independently reassessing fresh packages resolved the issue.
+
+**Reuse:** Ask whether a reviewer can reconstruct the decision from the retained evidence, including exceptions. A correct page number alone cannot answer that question.
+
+### L02 · Keep acceptance boundaries visible
+
+**WP07–WP08 · F03, R19 · recorded 2026-12-28.** Document extraction received limited POC acceptance after a failed independent evaluation. A human can confirm correspondence as context while recovery remains restricted.
+
+**Reuse:** Show what has been verified, what remains unresolved and which actions remain blocked. Reconcile the original prerequisite before broader integration. Never turn limited acceptance into a general pass.
+
+### L03 · Inspect the whole failure before paying for another attempt
+
+**WP08E.5 · D38 · 2026-12-28.** In the first comparison the model supplied a field value as a citation key. V2 fixed that particular mistake. The revised response still hit a broad language filter, cited two sources for a single-source fact and relied on an empty field. Both batches stopped on the first AI response.
+
+**Reuse:** Check every independently assessable rule against preserved evidence. Separate the first reproducible failure from other defects and checks that never ran. Record the stage, field and rule without exposing case details. Test the complete response offline before requesting another run.
+
+### L04 · Let Python handle the paperwork
+
+**WP08E.5 · Option B · 2026-12-28.** Each packet has three short notes. Whole-note IDs keep qualifications visible and avoid asking the model to reproduce exact quotations. Python can attach the original text and verified values. Empty fields receive no fact ID.
+
+**Reuse:** Let AI select sources and explain what they suggest. Let a reviewer decide whether the sources support the explanation. A valid ID proves where to look. Live usefulness of this revised design remains unproven.
+
+### L05 · Test both sides of a safety rule
+
+**WP08E.5 · Offline 3.2 · 2026-12-28.** A filter withheld ordinary references to the Billing department. Later, independent checks found that a direct transfer instruction and a waiver of human sign-off could pass. The targeted correction passed independent recheck.
+
+**Reuse:** Pair a legitimate historical description with a prohibited instruction and a genuine investigative question. Treat ambiguous authority as a reason to withhold. Keep execution permissions and human approval outside generated language. Passing the examples cannot guarantee coverage of every paraphrase.
+
+### L06 · Separate a successful request from a useful answer
+
+**WP08E.5 · D13, D38 · 2026-12-28.** Both early requests returned HTTP 200. Neither produced a validated advisory. In each batch ten deterministic positions completed, one AI response was rejected and four never ran. Neither batch supports a ranking.
+
+**Reuse:** Report transport, validation and business usefulness separately. Preserve stopped runs and prior exposure. Compare against strong rules using equivalent evidence. Potential exposure is not collected revenue. One claim with five variations cannot establish enterprise ROI.
+
+### L07 · Make interrupted work recoverable
+
+**WP08D–E · F20, R23 · recorded 2026-12-28.** A receipt can document a stopped run. A token count can inform a reservation but cannot enforce the final provider bill. Git preserves tracked code while ignored runtime evidence needs separate custody.
+
+**Reuse:** Check every slot and recorded charge before declaring success. Verify restart without replay. Bind fresh measurements to changed requests. Preserve earlier receipts separately from the next grant.
+
+### L08 · Protect momentum in a two-person POC
+
+**Project retrospective · 2026-12-28.** Repeated narrow fixes and separate handoffs delayed the business comparison. The independent checks were most useful when they exposed a concrete failure the existing tests missed.
+
+**Reuse:** Define the business outcome, representative tests and stopping point before building. Consolidate related work within the approved scope. Separate material blockers from optional refinements. Keep distinct owner and evaluator decisions where required.
+
+### L09 · Verify the actual decision at each handoff
+
+**WP08E.5 · D38 · 2026-12-28.** The independent V3 seal binds the reviewed implementation, measurements and comparison protocol. The host still denies generation without a separate owner grant. See [the V3 acceptance record](TEST_RESULTS.md).
+
+**Reuse:** At a handoff, test both that the recipient can verify the receipt and that the next consequential action remains unavailable until separately authorized. Record the exact batch identity alongside the remaining permission.
+
+## Keeping this useful
+
+Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.
+
+Use [test results](TEST_RESULTS.md), [architecture decisions](ARCHITECTURE_DECISIONS.md) and [progress](BUILD_PROGRESS.md) for the detailed record. Keep private answers, credentials and case-level evidence out of this file.

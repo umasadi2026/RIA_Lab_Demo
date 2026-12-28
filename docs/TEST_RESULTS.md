@@ -1,5 +1,37 @@
 # Test results
 
+## T08E.5 — V3 independent sealing accepted (2026-12-28)
+
+Public receipt 9f2f706d-658a-4943-b9b7-f6a16c906be1 SHA-256 b0d874298174925bbe827fd8e710b080a350a7c7751603e0965a84232a069f14 verified with host against accepted V3 inventory and preflight. Independent custodian confirmed unchanged criteria, fresh addendum and masking. Rechecked both historical seals, 16 frozen references, current assessment, five packets, 40 references, 6,106 measured inputs and 548/548 evidence by hash and membership. No rerun. No grant or formal root. Proposed USD 0.03157950 projection, USD 0.04200 reservation, no spending authority.
+
+## T08E.5 — V3 receipt and inventory verification (2026-12-28)
+
+Owner terminal 5/5 verified HTTP 200 counts in order 1232, 1195, 1216, 1190, 1273. Zero retries, generations or spend. Local audit initially retained an obsolete pre-count directory absence check. Corrected in memory and verified all 28 preparation/count files unchanged, five exact request pairs, 40 IDs, historical pins, 16 frozen references and both stopped seals. Accepted 548/548 remains applicable by hash and test membership, no rerun. Maximum-output projection USD 0.03157950 against proposed USD 0.04200. R23 pending. No remaining API authority.
+
+## T08E.5 — Option B V3 preparation (2026-12-28)
+
+Accepted independent recheck 5/5 examples, 10/10 field checks, 62/62 matrix and four targeted methods. New V3 offline first 13/13, focused 47/47, combined 548/548 including all 533 prior and 15 new, no errors, skips or corrective retests. Verified prior seals, 16 frozen references, unchanged accepted catalog, validator and five paired requests. Inert full capture and restart, attribution, rejection, count receipt, limits and denial tested. Historical failures retained. Five real free counts pending owner terminal. No API use or spending in preparation.
+
+## T08E.5 — Option B targeted recheck evidence (2026-12-28)
+
+Independent review 31 passes and two failures. Locally reproduced 3/5 expected before correction. Both unsafe statements reached an unverified panel. Corrected 5/5, but initial exact matrix comparison 61/62 changed one prior approval hold to rejection. Narrowed waiver match, retained 5/5 and restored 62/62 byte-identical. All 20 field checks and both simulated rejection journals passed. Focused 32/32, final 533/533 including prior 529 unchanged. Verified 16 frozen references, prior offline inventories and both stopped batches. No live or semantic finding.
+
+## T08E.5 — Focused Option B safety correction (2026-12-28)
+
+Pre-change 34/54 generic language controls met expectations. Thirteen benign phrases withheld including Billing, seven restricted phrases passed. First focused run 27 clean methods of 28 with four subtest errors in one method. Corrected noun and historical context. Retests 28/28 twice with additional controls. Final 24 descriptive passed, 36 restricted blocked, two ambiguous held, all three advisory states verified. Complete 529/529 in 89.825 s including unchanged prior 525. Read-only comparison initially used inconsistent directory variables, corrected and verified 132 historical files plus successor bindings. All 16 frozen references and both stopped batches intact. No live or semantic conclusion.
+
+## T08E.5 — Option B offline validation (2026-12-28)
+
+New synthetic controls 20/20 initially. Expanded 21/23 with one error (neutral record question withheld) and one failure (technical label in prose passed). Narrowed authority checks and rejected rendered IDs. Focused retest 164/164 including 141 prior. Final complete 525/525 including 501 prior and 24 new, zero skipped. Inert 15-slot freeze and fresh-process inspection, drift, timeout, interruption and withheld response exercised. Local request sizes 1362–1445 tokens, no provider measurement. Pre/post 16 frozen references, 29 input files and both sets of 49 artifacts plus seals verified. Original and V2 remain separately incomplete, each 10 complete, one rejected, four unrun. Historical usage USD 0.00303225 and 0.00339750 respectively. No new spend or value finding. Independent review pending.
+
+## T08E.5 — Accepted V2 investigation and Option B review (2026-12-28)
+
+V2 frozen with ten completions, one C rejection and four unrun positions. First reproducible failure was a broad language rule. Separate issues were a mixed citation list for a single fact and a null source value. Original key correction worked on the observed citation. V2 usage 1,170 input and 560 output, USD 0.00339750, separate from original USD 0.00303225. No retry or comparative verdict. Design review only, no new tests, counting, execution or spend.
+
+## T08E.5 — V2 pre-execution gate (2026-12-28)
+
+Verified checkpoint, independent receipt, exact inventory and batch digest, 201 predecessor pins, 69 dependencies, six successor pins, 16 frozen references, 29 input files, five measured requests (5,815 tokens) and stopped observation. Published rates agree. Retained 501 passing tests without rerun. No prior V2 batch. No formal attempts, calls, reservations or charges at owner-entry pause. Historical USD 0.00303225 remains separate.
+
 ## T08E.5 — V2 successor verification acceptance and checkpoint review (2026-12-28)
 
 Owner accepted independent verification. Host validated the public receipt and reproduced the inventory byte-for-byte. Verified all 501 retained passes and 5,815 measured input tokens. Independent 13/13 offline retests overlap. Evaluator corrected a command syntax error and a lookup of the specification digest, which is stored per request. Preserved original failed batch and earlier Windows launcher retest. No new test suite run, provider calls, grant or spend.
