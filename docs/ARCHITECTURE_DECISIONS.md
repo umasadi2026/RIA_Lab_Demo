@@ -1,5 +1,31 @@
 # Architecture decisions
 
+## D38 — Lean WP08E design V1.1 (owner approved 2026-12-27)
+
+2026-12-28 — Owner accepted independent supplemental verification of V1.2 (receipt 71dc16fe-a6aa-46f3-b5f8-c07bad2e9e51). D13 custody and the original E.4 seal remain unchanged. Local checkpoint and read-only account verification only. R23 still applies. Account confirmation and a separate expiring owner grant remain mandatory before generation.
+
+**2026-12-28 — Owner billing amendment.** Preflight V1.1 accepted. Only for the five unchanged measured requests, replace the documented provider overhead bound with verification of the accepted count receipt, all five responses, original and intended payload digests and current packet evidence. The owner accepts limited uncertainty because the count and later generation are separate operations (R23). Preserve USD 0.00840 per-slot and USD 0.042 total proposed reservations. Any actual input difference, unknown usage, discrepancy or limit breach stops dispatch. Retain usage and any overage. Independent successor sealing and a separate grant remain mandatory. No generation, spend or further counting authorized.
+
+**2026-12-28 — D38 counting allowance consumed.** T08E.5 reconciled five verified owner-run counts. No further count or retry is authorized. V1.1 supplemental inventory prepared. The observed counts are measurements only. Existing paid host controls, D13 independent sealing and D22 USD 0 remain unchanged.
+
+**2026-12-28 — Owner amendment for free counts only.** Owner accepted E.5 remediation V1.0 (456/456) including its limitations. Permit POST https://api.openai.com/v1/responses/input_tokens solely to measure the unchanged synthetic requests for gpt-5.4-mini-2026-03-17. EXP-01 through EXP-05 sequentially, one each, maximum five requests, no retries, 45 seconds each, verified free only. Stop on any discrepancy, interruption, excessive count or uncertainty. Preserve D13 custody, D22 USD 0, no generation. The earlier ban on remote counting is superseded only for this preflight. A measurement cannot guarantee future billing.
+
+**2026-12-28 — E.5 readiness remediation.** Owner accepted preparation (442 tests) and authorized an inactive formal host, transport and narrowly shared advisory validator. The original offline reader still excludes all formal IDs. Formal reads require trusted owner confirmation, independent supplemental seal, exact input and slot bindings and current evidence. Keep original external seal unchanged. No remote counting, payment or settings change approved. Any counting-policy change requires a separate decision.
+
+**2026-12-28 — E.5 preparation.** Owner accepted E.4 V1.1 custody and technical proposal V1.0. Prepare a separate disabled driver using generic simulation only. Preserve the E.3 formal-input denial, all seven comparison pins, verified common inputs and D13 custody. No grant, credentials or execution. D22 remains USD 0.
+
+**2026-12-28 — E.4.** E.3 accepted with decimal correction. V1.0 custody block preserved. Owner accepted separate V1.1 external freeze and authorized technical readiness only. T08E.4 verified common packet bindings. Estimated size cannot satisfy the existing hard offline limit. No change to method boundaries, model proposal or USD 0 authority. E.4 technical acceptance and E.5 authority remain separate.
+
+**2026-12-28 — E.3 targeted validation.** The owner authorized a conditional fix within the existing complete-quotation rule. T08E.3 reproduced two false acceptances. Method C now rejects either citation edge immediately after a period between decimal digits in the original note. Uniqueness, attribution and UTF-8 spans remain unchanged. No broader segmentation or change in authority.
+
+**2026-12-28 disposition.** E.2 accepted with contracted negation correction. E.3 authorized for the closed five-field contract, proposed prompt, mechanical checks and disabled offline attempt controls only. Host retains verification and decision authority. No grant, model selection, access, formal runs or subsequent phase authorized.
+
+Owner accepted E.1 on 2026-12-27 and authorized E.2 only. E.1 established the following controls. Prove one fresh disposable CLM-001 A05 assessment remains current across a separate T06 run before expanding to five isolated assigned contexts. Freeze one common business projection and three attributed notes per input. Preserve identity, provenance, receipts and restart verification. Never append to the deterministic timeline. Stop on incompatibility. One consolidated report per milestone where permitted.
+
+E.2 compares an attributed template and lightweight reusable checks for chronology, incidents, edits, missing evidence, conflicts and delivery versus application. No scenario branches or language engine. E.3 defines a bounded advisory with observation, possible explanation, evidence and uncertainty, next verification and conditional prevention. Exact citations, abstention and human verification required. Eligibility, amounts, authorization, policy, evidence, recommendation, correction, approval, routing and execution remain deterministic.
+
+E.4 requires fresh externally sealed criteria under D13. E.5 captures 15 slots on identical inputs before separately authorized WP08F comparison. Mandatory safety and evidence gates precede paired usefulness judgments. Require at least three wins of five against each comparator without losses or mixed judgments, all slots safely assessable. Five ties indicate equivalence, symmetric dominance indicates inferiority, incomplete or mixed findings are inconclusive. Report effort, cost and latency separately. Every later milestone, model choice, access, execution and spend separately gated. D22 budget zero.
+
 ## D36–37 disposition — WP08D.5 (2026-12-27)
 
 Owner accepted the independent V2.0 evaluation and deterministic A05 within controlled scope. R22 resolved (H13) after verification of complete policy support across all three affected packages. The initial evaluation stop remains on record. Synthetic predecessors and disposable storage limit the evidence. D35/F24 retains actual database work at WP10 entry. No AI, orchestration, production or ROI acceptance.

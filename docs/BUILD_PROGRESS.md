@@ -1,5 +1,61 @@
 # Build progress
 
+## B08E.5 — Supplemental verification accepted 2026-12-28
+
+Owner accepted the V1.2 independent receipt under D38 and authorized one local checkpoint and read-only account review. Host reconciliation passed (T08E.5). Dashboard access unavailable. Owner confirmation of project, capacity, pricing, access and data controls remains pending. Zero counting, generation or spending authority. R20 remains open.
+
+### WP08E.5 billing reconciliation (2026-12-28)
+
+Owner accepted free preflight V1.1 and limited residual billing uncertainty (D38, R23). Execution host now verifies all five persisted counts against current inputs and unchanged payloads, preserves full reservations and stops on any usage drift. T08E.5 passed 482/482. V1.2 inventory prepared for independent supplemental sealing. No grant, requests, token counting, generation or expenditure. R20 open.
+
+### WP08E.5 preflight completion (2026-12-28)
+
+Owner completed all five authorized free counts in the local terminal. Reconciled 5/5 against original packets, planned requests and persisted receipts. D38 counting allowance exhausted. No generation or expenditure. Supplemental inventory V1.1 prepared for independent review, no evaluator seal issued here. Measured counts do not guarantee future billing. R20 remains open.
+
+### WP08E.5 free token preflight (2026-12-28)
+
+Owner accepted execution readiness remediation (456/456) and authorized the D38 free-count amendment only. Isolated preflight passed 467 combined tests. No usable credential in the execution session. Closed the waiting prompt before any slot was consumed. Owner terminal entry required. Five counts and external supplemental sealing pending. No generation or spend. R20 open.
+
+### WP08E.5 execution readiness remediation (2026-12-28)
+
+Owner accepted offline preparation including 442/442 and simulated restart. Authorized an inactive formal host and linked validator successor under D38. T08E.5 remediation passed 456/456 and all 15 generic parity cases. Supplemental inventory prepared, independent sealing outstanding. No formal outputs. Keep blocked until separate owner acceptance, proven billable token controls, account verification, independent supplemental receipt and explicit grant. No budget change.
+
+### WP08E.5 preparation (2026-12-28)
+
+Owner accepted E.4 including independent receipt V1.1 and proposal V1.0. D38 preparation only. Generic 15-slot simulation and restart passed T08E.5, 442/442 combined. Local counts 1,175–1,201 tokens. Formal execution remains blocked by unproven server overhead, accepted E.3 formal-ID denial, pending account checks and absent live authorization and transport. R20 open. No formal outputs or spend. Await independent review.
+
+### WP08E.4 technical readiness (2026-12-28)
+
+Owner accepted independent V1.1 custody after the V1.0 implementation-session block. D38 technical review verified the current assessment, five packets and 15 notes. All 15 slots remain planned. Technical acceptance pending. No E.5, account access or spending authority. Require offline token bound, account and data confirmation and separately authorized capture controls before dispatch.
+
+### WP08E.4 evaluator readiness (2026-12-28)
+
+Owner accepted E.3 including the citation correction and 417/417. Only independent external criteria freeze authorized. Public integrity matched. Custody unverified in the implementation session. Await a fresh sanitized external receipt. No comparative execution authorized.
+
+### WP08E.3 (2026-12-28)
+
+**Targeted follow-up.** Reproduced and corrected both decimal truncations. The unchanged probe passed 6/6 on retest, focused tests 30/30 and combined tests 417/417. Frozen sources and E.1/E.2 unchanged. Await independent review and owner acceptance.
+
+Implemented the five-field Method C contract, proposed prompt, citation and release checks and offline attempt controls in test helpers. T08E.3 passed 29 focused and 416 combined tests. No live execution path or grant. R20 remains open for independent evaluation. Await independent review and explicit E.3 acceptance.
+
+Owner accepted E.2 including the negation correction, 387 passing methods and preserved failure history. D38 permits E.3 implementation and technical validation on generic components only. No provider or scoring.
+
+### WP08E.2 follow-up (2026-12-28)
+
+Owner authorized generic contracted-negation validation and conditional correction only. Reproduced both false positives and extended only Method B’s existing negated-gap suppression. T08E.2 records the test correction and 387 final passes. No formal comparison. Await explicit E.2 acceptance.
+
+### WP08E.2 (2026-12-27)
+
+Owner accepted E.1, its single verified assessment, five packets, 15 notes, manifest pin and 370 passing methods. D38 authorization covers deterministic A and B and generic unscored technical validation only. Retain prepared inputs in place. No comparative capture, model or E.3 authority.
+
+Implemented the chronological template and lightweight rules with a shared cited, human-verification-only view. T08E.2 records one initial false positive, correction and 386 final passes. All prepared inputs unchanged. Await owner acceptance.
+
+### WP08E.1 (2026-12-27)
+
+Owner approved lean V1.1 and both refinements under D38 following verified 1ff3770. Only shared assessment compatibility, isolated packet preparation and independent technical checks authorized.
+
+One new CLM-001 assessment remained current before and after the first separate T06 run and all four subsequent runs. Five isolated verified inputs with 15 original notes prepared. Retain the trusted E.1 manifest SHA-256 6c84ffbebd6202534c52b05512d6bef497bcec6e177fbffc02697c6648eb4cf2 independently of the disposable stores. T08E.1 complete for owner review. No method outputs, provider access or E.2 approval.
+
 ### WP08D.5 deterministic closure (2026-12-27)
 
 Owner accepted V2.0 independent evaluation (T08D.5), resolved R22 and accepted standalone deterministic A05. The original stop and both frozen batches remain. One local checkpoint authorized. WP08E design only after verification. No implementation or spend authorized. Earlier gate statements below describe their respective dates and stages.
