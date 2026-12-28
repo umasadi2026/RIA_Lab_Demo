@@ -2,7 +2,7 @@
 
 **First review · 2026-12-28 · WP01–WP08E.5**
 
-Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. Four stopped AI comparisons have left that question open.
+Our business question is simple. Given the same evidence, does AI help an analyst choose a better next step than conventional automation? We have verified useful deterministic capabilities. Five stopped AI comparisons have left that question open.
 
 ## What to carry into the next design
 
@@ -88,6 +88,12 @@ These are design lessons. The [plan](MASTER_IMPLEMENTATION_PLAN.md) and [decisio
 **WP08E.5 · D38 · 2026-12-28.** V4 stopped on an assessment-only citation. A locked fact and a claim about what a department did can cite the same assessment, yet only the first can be established from it. See [the final D38 amendment](ARCHITECTURE_DECISIONS.md).
 
 **Reuse:** Preserve missing links exactly and keep checking the remaining fields. Test a safe omission followed by a dangerous instruction. Track what was collected, what was eligible and what helped the analyst separately. Decide the stopping rule before collecting anything.
+
+### L13 · Check how evidence is used
+
+**WP08G · 2026-12-28.** The last response used a real note on both sides of one explanation. Confirming that each reference exists could not establish which part supported or qualified the claim. Removing a link would have changed the answer. The stop preserved what happened and left business usefulness unknown. See [T08G](TEST_RESULTS.md).
+
+For a future Supervisor review, ask which evidence permits the next step and which evidence requires a stop. Preserve ambiguity if the record cannot express the distinction. A human clarification cannot stand in for authorization.
 
 ## Keeping this useful
 

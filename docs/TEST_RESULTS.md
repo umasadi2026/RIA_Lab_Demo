@@ -1,5 +1,27 @@
 # Test results
 
+## T08G — WP08 terminal evidence reconciliation (2026-12-28)
+
+Owner accepted WP08G on 2026-12-28. Closure checkpoint preflight reconfirmed five separate journals, 16 frozen references, five packet bindings and retained regression logs. No application rerun or new evaluation. D39 changes standalone entry only. A04 FAIL and all integration gates stand.
+
+Verified five observation indexes, exact file membership and costs against their own seals. Each retained five A and five B completions, one C rejection, four C slots not run and zero retries. Each failure remains terminal under its original rules. No pooling, retesting or rescoring.
+
+| Version | Input / output tokens | Recorded USD | Retained finding |
+|---|---:|---:|---|
+| V1 | 995 / 508 | 0.00303225 | Assessment value supplied instead of a field key |
+| V2 | 1,170 / 560 | 0.00339750 | Broad language check stopped validation. Separate null and single-source findings retained |
+| V3 | 1,232 / 537 | 0.00334050 | Date caught by identifier check. Added precision also noted |
+| V4 | 1,266 / 415 | 0.00281700 | Assessment-only support failed the then-required note rule |
+| V5 | 1,286 / 391 | 0.00272400 | One note cited in opposing roles within the explanation |
+
+Total USD 0.01531125 in journaled WP08 generation across five attempts. V5 seal d325f8167f93bb35f40575df4cfb3a5b2e30a60a8346d371c1c6c3affd77bbde. HTTP 200 in 3,760 ms, mandatory citation/possible_explanation/duplicate stop, no C view. Safe omissions were permitted, overlapping roles were not. No eligible pairs against either baseline (0/5 each). Groundedness, factual accuracy, relevance, completeness, actionability, hallucination and incremental business value all unassessed. Owner accepted inconclusive closure.
+
+Verified 16 frozen references and five packets. Retained 597/597 offline results, including 96 focused. No new application tests. D.5 independent 10/10, 11/11 histories, 154/154 comparisons and V01–V11 stand. Original policy stop and R22 resolution preserved. Contract inspection of backend/contracts/a05.py, backend/agents/a05_runtime.py and backend/reviews.py confirmed a supported current recommendation is blocked for separate review. No request, decision or runtime permission follows. Future exact approval enforcement and F22 execution remain unproven. See WP08_G_ClosureAndWP09Readiness_V1.0.
+
+## T08E.5 — Final V5 pre-dispatch verification (2026-12-28)
+
+Verified accepted checkpoint, seal, inventory, five preflight records, all packet bindings, 16 frozen references and four historical journals. Host validated fresh grant. Reservation boundary checks passed. Prior 597 passes verified from retained evidence. No new provider request, observation or cost. Independent grant review pending. See WP08_E5_FinalV5AuthorizedExecution_V1.0.
+
 ## T08E.5 — Final V5 checkpoint checks (2026-12-28)
 
 Staged Git whitespace check flagged one extra blank line at the end of tests/unit/test_wp08e_v5.py (line 130). Retained the sealed bytes. Checking the remaining whitespace categories passed. This formatting finding remains visible under the default check.

@@ -1,5 +1,23 @@
 # Build progress
 
+## B08G — Final WP08 disposition and submission inventory (2026-12-28)
+
+Owner accepted the independent terminal review. WP08E/F closed inconclusive under D38. The V5 journal supersedes the pause below. No AI adoption, grading, V6 or active grant. Owner formally accepted WP08G and authorized the local closure checkpoint on 2026-12-28. D39 admits standalone synthetic WP09 only. Design review authorized, implementation and integration blocked.
+
+| Demonstrable today | Boundary |
+|---|---|
+| Frozen ten-claim sources, rule checks, exact-cent exposure, versioned investigations, traces and separate review records | Synthetic only. Exposure is not realized cash. |
+| A02 claims investigation and A03 structured authorization checks | Independent 10/10 and 8/8 respectively. Two paid exclusions for A03. No general replay guarantee. |
+| Preserved document evidence, human verification and safe stops | A04 Golden Set FAIL. Only one actual verified A03 successor. No unattended use or fresh A04 run. |
+| T01–T05 and deterministic A05 recommendation, refusal and cited inspection | 10/10 decisions across 11 histories. Synthetic predecessors and disposable stores. No mock claim creation or submission. |
+| Isolated T06 notes, basic and enhanced deterministic views, retained experiment journals | Five variants of one assessment. No scored AI comparison or business-value claim. |
+
+D30/F22 inspection boundary checked in T08G. No end-to-end orchestration, production readiness, live processing or workbench delivery claimed.
+
+## B08E.5 — Final V5 owner grant (2026-12-28)
+
+Checkpoint 1fd81d3 and batch-specific R23 accepted. Single-use D22/D38 owner grant issued 20:46:23 UTC, expiring 21:46:23 UTC on December 28. Await independent review and manual owner confirmation. No dispatch, reservation, retry, scoring or successor.
+
 ## B08E.5 — Final V5 local checkpoint and account reconfirmation (2026-12-28)
 
 Owner accepted independent verification and sealing. T08E.5 verified public links and retained evidence. Owner confirmed active billing with at least USD 0.04200 and sufficient limits, snapshot and Responses access, standard global rates without premiums, sharing disabled and acceptable processing and retention. Checkpoint scope covers the final acceptance changes, V5 hosts, tests and records. V1–V4 remain closed. No request authority. Checkpoint acceptance, fresh V5 R23 decision and separate generation authorization remain outstanding.

@@ -1,5 +1,24 @@
 # Architecture decisions
 
+## WP08G · D30, D31 and D38 terminal disposition (2026-12-28)
+
+Owner accepted the independent V5 disposition. The terminal rule supersedes earlier plans for scoring. All five comparisons stopped separately. No assessable AI pairs, no adoption, no scoring or successor. D22 authority is exhausted. R23 is historical only. Deterministic A05 retains its standalone pass. Earlier authorizations below are historical.
+
+### Recommendation and human approval handoff under D11, D20, D30 and F22
+
+1. Only a supported current A05 assessment may propose mock_corrected_claim. Bind the exact result, claim, run, investigation, recommendation and evidence versions, retained T05 package and digest, source rows, original DOC-005 page 1 and applicable BR01–09 references. The only proposed change is claims.authorization_reference from null to the cited original structured authorization reference. Preserve cents and exposure separately from any simulated correction.
+2. The successor is blocked with approval_pending. CitedReviewHandoff is inspection-only with no request or decision ID and no execution authority. Historical inspection cannot substitute. Rejection, missing evidence, unresolved conflict or stale versions stop progression. Document verification, clarification and recovery approval are separate events.
+3. A future runtime must bind a separate explicit human recovery approval to those exact contents, recheck its currency and the deterministic rules at dispatch and deny mismatches. A current review flag or generic action name alone cannot prove approval of the exact field change. WP08 did not create a request, record such an approval or demonstrate this integrated path.
+4. Under F22 only a later separate tool may return an auditable simulated snapshot, field differences and references. No source or exposure mutation, submission or financial action. Routing belongs to WP09, independent tool testing before integration to WP10, safe resume and duplicate prevention to WP11, preview and download to WP13.
+
+### D39 — Limited WP09 standalone entry (owner approved 2026-12-28)
+
+WP08G formally accepted. Permit standalone synthetic A01 design and, only with separate authority, testing against controlled snapshots despite the missing WP07 pass. Preserve WP04 and independent WP05, WP06 and deterministic WP08 gates. WP07G.1 remains a limited demonstration after an independent A04 FAIL. Only preserved observations may be considered. Require human verification of original pages, exact version linkage and all D26–D29 restrictions. Otherwise clarify or stop. No unattended reliance, correspondence-only recovery clearance, rerun or dispatch.
+
+D07 applies. A01 may propose only. Require independent A01 acceptance and fresh evaluation of any authorized model behavior. D01 and WP10 still require all five passes before integration. No waiver of later prerequisites. Owner authorized design review only.
+
+**D22 and D38 · final V5 owner authorization (2026-12-28).** Owner accepted 1fd81d3 and R23 for the sealed V5 batch only. One single-use 60-minute grant for the owner terminal after independent review and manual hash confirmation. Five original synthetic packets, gpt-5.4-mini-2026-03-17, standard global, store false, no tools. One call each at most, five total, 4,000 input and 1,200 output each, 45 seconds each and 225 aggregate, zero retries. Reserve USD 0.00840 per request and USD 0.04200 total. Preserve simplified acceptance, seven dimensions and terminal rules. No renewal, replacement, further counts, scoring or successor.
+
 **D13, D22 and D38 · final V5 readiness (2026-12-28).** Owner accepted independent verification and sealing for WP08E.5/option-b/5.0/01. Independent custody attests the original criteria, continuation and materiality rule freeze, addendum and fresh shuffled masking. Preserve the seven dimensions and one final batch or first mandatory stop. Local checkpoint and account reconfirmation only. Counting exhausted. No V5 R23 acceptance, grant, generation or scoring.
 
 **D22 and D38 · final preflight reconciled (2026-12-28).** The owner used all five V5 free measurements. The preparation permission below is exhausted. No request, generation, scoring or spend authority remains. Final simplified acceptance and independent custody requirements stand unchanged.
