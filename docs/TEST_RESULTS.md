@@ -1,5 +1,27 @@
 # Test results
 
+## T08E.5 — V2 successor verification acceptance and checkpoint review (2026-12-28)
+
+Owner accepted independent verification. Host validated the public receipt and reproduced the inventory byte-for-byte. Verified all 501 retained passes and 5,815 measured input tokens. Independent 13/13 offline retests overlap. Evaluator corrected a command syntax error and a lookup of the specification digest, which is stored per request. Preserved original failed batch and earlier Windows launcher retest. No new test suite run, provider calls, grant or spend.
+
+## T08E.5 — V2 recorded count evidence (2026-12-28)
+
+Five verified HTTP 200 counts in order, 1,170 / 1,152 / 1,173 / 1,147 / 1,173. Total 5,815. Five distinct attempts and request IDs, no retries or failures. Restricted shell denied direct receipt access. Protected read-only check succeeded. All 22 count files, ten request hashes, accepted inputs, stopped seal, precursor bindings and V2 inventory reconciled. Prior 501/501 remain applicable without rerun. Five free owner calls cost USD 0. Projected USD 0.03136125 at full output against proposed USD 0.042. R23 successor decision outstanding. No spending authority.
+
+## T08E.5 — V2.0 preparation (2026-12-28)
+
+Offline probe 17/17, focused 141/141, combined 501/501 including 490 accepted and 11 new. No failures, skips or retests. Covered revised request bindings, historical rejection, mock receipt and inventory, authority denial, exact usage, timeout, interruption, duplicate prevention, freeze and restart. Verified original 49 files plus seal, 201 predecessor pins via archived host and counter where changed, 69 dependencies, 16 frozen references, 29 input files and all five V2.0 payload pairs. Zero API activity and spend. Five owner-operated counts and final inventory reconciliation pending.
+
+## T08E.5 — Original failure and V2.0 offline correction (2026-12-28)
+
+Frozen original 10 complete, 1 rejected, 4 not run. First C returned HTTP 200 then failed exact assessment key resolution. One request, 995 input, 508 output, USD 0.00303225 calculated against USD 0.00840 reserved. No retry. Owner accepted investigation and independent closure. No scoring.
+
+Eight generic checks added. First focused run reported 130 passes but Windows spawn could not reopen stdin. Clean launcher retest 130/130. Complete original 482 plus eight passed 490/490 without skips. Local vocabulary archive check initially compared different hexadecimal case. Verified identical digest after case normalization. Revised bodies 1,368–1,394 local tokens, no remote measurements. Verified all 16 references, 29 input files, historical 201 file and 69 dependency pins and stopped seal before and after. No further spend.
+
+## T08E.5 — Pre-dispatch verification 2026-12-28
+
+Host and inventory verification passed with network disabled after protected interpreter access was granted. All 201 file pins, 69 dependencies, 16 frozen references, 29 input files, five request and measurement bindings and external receipt links verified. Prior 482 passes retained without rerun. No existing formal batch. Owner terminal step pending. Zero calls, reservations or charges. All 15 positions pending. No execution failure or retry.
+
 ## T08E.5 — Supplemental seal and local checkpoint review 2026-12-28
 
 Owner accepted independent verification. Host verified V1.2 (201 files, 69 dependencies), public receipt, 16 frozen references, 29 input files and five historical count bindings. Prior 482 distinct passes remain applicable. No suite rerun. Independent 34/34 offline checks overlap. Billing log shows 15 passes in 0.341 s versus 1.130 s reported. Outcomes agree. Evaluator retained shell denial and root-path failures before successful isolated and absolute-path checks. Dashboard inspection unavailable. No new requests or charges.

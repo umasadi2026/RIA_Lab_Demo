@@ -1,5 +1,25 @@
 # Build progress
 
+## B08E.5 — Independent V2 successor verification accepted (2026-12-28)
+
+Owner accepted independent sealing under D38. Public receipt, inventory, five measurements, stopped observation and retained validation evidence verified against main 98f1e6b and reviewed successor changes. Local checkpoint authorized. Published rates agree. Current owner account reconfirmation, separate V2 R23 decision and explicit execution authority remain pending.
+
+## B08E.5 — V2 free preflight reconciled (2026-12-28)
+
+Owner completed all five free counts. T08E.5 verified the receipt and existing successor inventory. Both counting allowances exhausted. Ready for independent verification of the post-incident replication, external addendum and fresh masking. Earlier command is spent. No new implementation, formal batch, evaluation, grant or generation authority.
+
+## B08E.5 — V2.0 post-incident replication preparation (2026-12-28)
+
+Owner accepted the V2.0 citation contract and 490/490 baseline. Connected the successor count and execution paths under D38. Preserved original host and counter, verified historical evidence, original inputs and revised request pairs. T08E.5 passed 501/501. Offline proof prepared. Paused for owner terminal entry for five free counts. No slots consumed. Final reconciliation, independent implementation seal, addendum, masking and any generation grant remain outstanding.
+
+## B08E.5 — Original capture closed and offline successor pending review (2026-12-28)
+
+Owner accepted independent disposition. Original batch frozen incomplete, A 5 and B 5 complete, first C rejected for using an assessment value as a key, four C unrun. No comparative conclusion or carryover. T08E.5 verified 49 artifacts plus seal. Added isolated V2.0 offline request builder and generic tests. All 490 passed. No host integration or preflight authority. Independent review and owner acceptance pending.
+
+## B08E.5 — Owner execution authorization 2026-12-28
+
+Checkpoint 98f1e6b verified. Owner confirmed API credit, snapshot listing, Responses permissions, global residency, disabled sharing, 2M TPM / 5,000 RPM and permitted synthetic transmission. D38 single batch authorized under D22. Pre-dispatch checks passed. Paused for owner-operated terminal entry. No formal positions attempted or frozen. R20 open and R23 retained.
+
 ## B08E.5 — Supplemental verification accepted 2026-12-28
 
 Owner accepted the V1.2 independent receipt under D38 and authorized one local checkpoint and read-only account review. Host reconciliation passed (T08E.5). Dashboard access unavailable. Owner confirmation of project, capacity, pricing, access and data controls remains pending. Zero counting, generation or spending authority. R20 remains open.

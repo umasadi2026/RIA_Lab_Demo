@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 import getpass
 import sys
 
-from tests import wp08e_preparation as p, wp08e_transport as transport
+from tests import wp08e_preparation as p, wp08e_transport as transport, wp08e_citations_v2 as v2
 from tests.wp08e_preparation import (advisory, methods, inputs, digest, canonical, _read, _decode,
                                     require, save)
 
@@ -17,7 +17,11 @@ COUNTS = PROJECT / "runtime/wp08_e5_count_v1"
 PREFLIGHT = "d1e1b51810807e68f9e0cd6c364dac7d5b47e6571942153e47c4886052b59312"
 PRIOR = "756e7e51995d68487d4ed8c7807a5b744c5f64a3e7a830515c5e4a27e2f1af1c"
 BASIS = dict(basis="verified_preflight", receipt=PREFLIGHT)
-ROOT = PROJECT / "runtime/wp08_e5_formal"
+HISTORY = PROJECT / "runtime/wp08_e5_formal"
+SUCCESSOR = PROJECT / "runtime/wp08_e5_prep_v2"
+ROOT = PROJECT / "runtime/wp08_e5_formal_v2"
+ARCHIVES = {"tests/wp08e_execution.py": "execution.original",
+            "tests/wp08e_preflight.py": "preflight.original"}
 ORIGINAL = "41341c1064e3d368389bcdeeef18c38ab753919f1c92ffa9bf033b79c9d2ec9f"
 POLICY = dict(model=p.MODEL, calls=5, retries=0, timeout_ms=45000, total_ms=225000,
               input_tokens=4000, output_tokens=1200, per_call_nanos=8400000, total_nanos=42000000,
@@ -32,6 +36,7 @@ def _file(root, name):
 
 
 def _revision():
+    """Historical V1.2 pins only. Active files are pinned separately in the V2 plan."""
     raw = _file(BILLING, "supplement_V1.2.json")
     doc = _decode(raw)
     require(doc["version"] == "1.2" and doc["previous"] == PRIOR and doc["billing"] == BASIS
@@ -49,9 +54,9 @@ def _revision():
             require(doc["original_host"] == pin == digest(_file(BILLING, "execution.original")))
         else:
             require(doc["pins"][name] == pin)
-    require(doc["pins"]["tests/wp08e_execution.py"] == digest(Path(__file__).read_bytes()))
     for name, pin in doc["pins"].items():
-        require(digest(_file(PROJECT, name)) == pin)
+        data = _file(SUCCESSOR, ARCHIVES[name]) if name in ARCHIVES else _file(PROJECT, name)
+        require(digest(data) == pin)
     for name, pin in doc["dependencies"].items():
         require(digest(Path(name).read_bytes()) == pin)
     plan = p.formal_plan()
@@ -109,14 +114,8 @@ def _check_seal(sealed, supplement):
 
 def _approval(pin):
     require(_OWNER is not None and pin == _OWNER)
-    supplement, plan, wire = _revision()
-    raw = _file(BILLING, "owner.json")
-    receipt = _file(BILLING, "supplement_receipt.json")
-    _check_seal(_decode(receipt), supplement)
-    batch = digest(canonical(dict(supplement=supplement, receipt=digest(receipt), policy=POLICY)))
-    grant = _grant(raw, pin, supplement, digest(receipt), batch, time())
-    require(grant["input_proof"] == BASIS and grant["pricing_verified"] is True)
-    return grant, plan, wire, _measurements(plan, wire)
+    from tests.wp08e_successor import approval
+    return approval(pin)
 
 
 @dataclass(frozen=True)
@@ -151,7 +150,7 @@ def _fresh(slot, binding, validating=False):
         require(method == "C" and (folder/"final.bin").is_file() and (folder/"sent.json").is_file())
     require(methods._ROOT == PROJECT / "runtime/wp08_e1_v1/inputs")
     packet = inputs.read_packet(methods._ROOT, methods._PIN, binding.experiment)
-    require(digest(p.request(packet)) == wire[n]["sha256"])
+    require(digest(v2.request(packet)) == wire[n]["generation"])
     result = advisory._check_packet(binding, packet)
     require(time() < grant["expires"])
     return result
@@ -237,6 +236,13 @@ def freeze():
     return pin
 
 
+def _envelope(body, packet, attempt):
+    require(body == v2.request(packet) and attempt)
+    return dict(origin="https://api.openai.com", method="POST", path="/v1/responses",
+                headers={"Content-Type": "application/json", "X-Client-Request-Id": attempt},
+                body_sha256=digest(body), timeout_ms=p.TIMEOUT_MS, retries=0)
+
+
 def consume(slot, body, attempt):
     """Last gate for the real transport. A durable marker can only be created once."""
     require(type(slot) is _Slot and slot is _ACTIVE and 11 <= slot.number <= 15)
@@ -246,9 +252,9 @@ def consume(slot, body, attempt):
     packet = _fresh(slot, plan[n])
     reservation = _file(folder, "reservation.json")
     require(_decode(_file(folder,"start.json"))["attempt"] == attempt
-            and body == p.request(packet) == _file(folder, "request.json")
-            and reservation == canonical(dict(call=n+1, start=slot.start, measured=measured[n], receipt=PREFLIGHT,
-                nanos=p.CEILING, exchange=p._envelope(body,packet,attempt))))
+            and body == v2.request(packet) == _file(folder, "request.json")
+            and reservation == canonical(dict(call=n+1, start=slot.start, measured=measured[n],
+                receipt=grant["input_proof"]["receipt"], nanos=p.CEILING, exchange=_envelope(body,packet,attempt))))
     marker = canonical(dict(reservation=digest(reservation), utc=p._now()))
     save(folder / "sent.json", marker)
     require(_file(folder,"sent.json") == marker and time() < grant["expires"])
@@ -256,17 +262,18 @@ def consume(slot, body, attempt):
 
 
 def _dispatch(slot, binding, packet, folder, files, end, budget, key):
-    _, _, _, measured = _approval(slot.pin)
+    grant, _, _, measured = _approval(slot.pin)
+    receipt = grant["input_proof"]["receipt"]
     n = slot.number - 11
     require(n == budget["calls"] and 0 <= n < 5)
     expected = measured[n]
     require(0 <= budget["spent"] <= budget["reserved"])
     amount = p.reserve(n, budget["reserved"], budget["elapsed"], POLICY["input_tokens"])
-    body = p.request(packet)
+    body = v2.request(packet)
     attempt = _decode(_file(folder, "start.json"))["attempt"]
     _keep(folder, files, "request.json", body)
-    reservation = canonical(dict(call=n+1, start=slot.start, measured=expected, receipt=PREFLIGHT, nanos=amount,
-                                 exchange=p._envelope(body, packet, attempt)))
+    reservation = canonical(dict(call=n+1, start=slot.start, measured=expected, receipt=receipt, nanos=amount,
+                                 exchange=_envelope(body, packet, attempt)))
     _keep(folder, files, "reservation.json", reservation)
     budget["reserved"] += amount
     budget["calls"] += 1
@@ -281,7 +288,7 @@ def _dispatch(slot, binding, packet, folder, files, end, budget, key):
     budget["elapsed"] += reply.elapsed_ms
     end.update(http_status=reply.http_status, elapsed_ms=reply.elapsed_ms,
                request_id=reply.request_id, response_sha256=digest(reply.body))
-    obj = _account(reply, expected, folder, files, end, budget)
+    obj = _account(reply, expected, folder, files, end, budget, receipt)
     end["status"] = "rejected"
     answer = transport.final_text(obj)
     _keep(folder, files, "final.bin", answer)
@@ -290,7 +297,7 @@ def _dispatch(slot, binding, packet, folder, files, end, budget, key):
         dict(asdict(link), source=link.source.model_dump(mode="json")) for link in review.evidence]))
 
 
-def _account(reply, expected, folder, files, end, budget):
+def _account(reply, expected, folder, files, end, budget, receipt=None):
     """Record uncapped observed usage and cost before checking eligibility to continue."""
     try:
         obj, usage = transport.reconcile(reply)
@@ -308,7 +315,7 @@ def _account(reply, expected, folder, files, end, budget):
     end.update(status="limit_failure", cost=calculated)
     _keep(folder, files, "usage.json", canonical(dict(id=obj.get("id"), model=obj["model"],
           tier=obj["service_tier"], usage=obj["usage"], cost=calculated, reported_nanos=reported,
-          measured=expected, receipt=PREFLIGHT)))
+          measured=expected, receipt=receipt)))
     uncached_rate, cached_rate, output_rate = POLICY["standard_nanos"]
     require(obj.get("id") and a == expected and 0 < a <= POLICY["input_tokens"]
             and 0 < b <= POLICY["output_tokens"]
@@ -372,7 +379,7 @@ def _capture(pin, grant, plan, key):
 def execute():
     """Owner-operated terminal only. No execution on import or without a pinned grant."""
     global _OWNER
-    require(not ROOT.exists() and (BILLING/"owner.json").is_file() and sys.stdin.isatty())
+    require(not ROOT.exists() and (SUCCESSOR/"owner.json").is_file() and sys.stdin.isatty())
     pin = input("Enter the independently approved owner grant SHA-256: ").strip()
     require(len(pin) == 64 and _OWNER is None)
     _OWNER = pin
