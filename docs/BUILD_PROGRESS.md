@@ -1,5 +1,43 @@
 # Build progress
 
+## B09C.4 — Local checkpoint and account reconfirmation (2026-12-28)
+
+Owner accepted B09C.3 and authorized the local WP09 checkpoint only. The 14-path scope covers standalone A01, the D40 brief and count/execution safeguards, tests and governance. Owner reconfirmed the project, funding, permissions, rates, data terms and Uma’s operator, screening and analyst roles. Retain the existing D40 READY receipt. Independent quality review stays separate. Seek custodian confirmation of continuity before the next transition under R10. No remaining free counts, grant, spending or integration authority.
+
+## B09C.3 — Reconciliation and offline execution readiness (2026-12-28)
+
+Owner accepted the free preflight. Verified 165 + 202 = 367 input tokens, two distinct attempts, no retries or remaining counts. Receipt SHA-256 51b97738d8a9d52163b9dee58a9e1726761f0fc6a746b37d113111a52dc0b20c. Inactive two-case host and readiness inventory SHA-256 4876883fcc2652db5411ee438afc03d523a88b7bbe41f2b1a7fe36b12008b200. Projected USD 0.00567525 at maximum output, proposed USD 0.01140 reservation. Checkpoint review only. No grant or spend. Separate owner decisions on checkpoint, billing uncertainty and D22 execution after verification. See T09C.3.
+
+## B09C.2 — D40 execution preparation and owner count handoff (2026-12-28)
+
+Owner accepted independent READY f091f8bd-c6e1-4b9e-af6e-5b2f4b71ad60 and authorized only two fresh free counts. Both bindings verified. Proof SHA-256 ccf58255469ac1cace61216526eeeda27bb1bb76ea1fe9930c478ee514cd94e0. Owner reconfirmed account conditions, processing terms, screening and recipient roles. Independent masking remains separate. At handoff 0/2 requests consumed, USD 0, no generation authority. Reconcile persisted evidence after the single owner run. See T09C.2.
+
+## B09C — Standalone deterministic acceptance and offline brief preparation (2026-12-28)
+
+Owner accepted independent A01 evaluation a6226e3a-250b-40fa-8419-0fd767f602fe, 9/9 mandatory and 77/77 controls under D39. F06 closed only for this standalone scope (H14). D40 two-case preparation authorized. Frozen conventional baselines, minimized shared inputs, original instruction, local provenance, public protocol and inactive proposal at runtime/wp09_brief_v1/handoff/manifest.json, SHA-256 4c85b9b5bfde2f595589b95044198e3dce63075309807c8dc47490082617f964. Both AI positions unrun. Independent pre-capture freeze, fresh D22 authority and execution safeguards outstanding. No WP10 clearance.
+
+## B09B.2 — Formal standalone routing capture (2026-12-28)
+
+Owner accepted D13 READY bf960ce8-cd39-4398-8993-c2df801d198f and authorized deterministic capture only. All nine mandatory and 77 companion observations retained under runtime/wp09_capture_v1/manifest.json, SHA-256 7dcfe4bc874a72e001e04702724b2158490b29ac67ab09cc790cfd76b78465df. See T09B.2. No formal scores or acceptance. Await separate independent evaluation. Original A04 FAIL, mandatory human verification and WP10 hold remain.
+
+## B09B — Independent evaluation input preparation (2026-12-28)
+
+Owner accepted the D13 BLOCKED finding and authorized preparation only. Frozen local handoff at runtime/wp09_inputs_v1/handoff/manifest.json, SHA-256 f91496f10a1c58d3e2d683c640627b7678494e18d18e82d0268d2b48f254c084. Nine fixed inputs and 77 companion rows in five groups include predecessor selectors, parent hashes, explicit control differences, pinned request and state bindings, and disposable WP04 histories. Historical document verification and approval-pending assessment links checked. See T09B. Independent reconciliation and a fresh D13 READY receipt remain prerequisites. Separate owner authorization required before capture. No routing, scoring, specialist calls, integration or spend.
+
+## B09 — Standalone Supervisor offline implementation (2026-12-28)
+
+Owner accepted WP09A V1.1 under D39/D40. Three narrow reads, typed proposals, transition guards and a disposable WP04 audit path cover the nine routing scenarios. The A04 dependency is a verification hold. The prepared verified-return case permits A03 reassessment only. No dispatch. Evidence conflicts and recovery approval stay separate.
+
+PAT-007 and PAT-008 use minimized, source-bound facts and a conventional checklist. Offline text fixtures demonstrate preservation, safety screening and separate accept, modify or reject records without route changes. No live briefs or measured benefit. Pending owner review and independent D13 readiness before formal observation capture. A04 FAIL and WP10 hold remain.
+
+### Earlier design authorization history
+
+## WP09 design · 2026-12-28
+
+Owner accepted D40 for future optional briefs. Recorded L14. No change to the WP09 implementation gate, A04 restrictions or WP08 closure.
+
+**WP09A design revision V1.1 · 2026-12-28.** Proposed retaining all nine standalone routing scenarios and comparing an optional, unverified brief with conventional automation for PAT-007 and PAT-008 only. D39 and D40 stand. Owner review pending. No build, model use, scoring or WP10 authority.
+
 ## B08G — Final WP08 disposition and submission inventory (2026-12-28)
 
 Owner accepted the independent terminal review. WP08E/F closed inconclusive under D38. The V5 journal supersedes the pause below. No AI adoption, grading, V6 or active grant. Owner formally accepted WP08G and authorized the local closure checkpoint on 2026-12-28. D39 admits standalone synthetic WP09 only. Design review authorized, implementation and integration blocked.

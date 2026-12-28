@@ -1,5 +1,33 @@
 # Architecture decisions
 
+## WP09C.3 · D40 execution boundary (2026-12-28)
+
+Owner-approved offline host reuses the audited count bindings, fixed Responses transport, usage reconciliation and separate restricted review. Retain exact safe text and hashes. No analytical wording or citation gate. A human must clear each original before continuation. An unresolved call retains its reservation. Exclusive directories prevent automatic replay. The optional experiment has no routing or approval writer. Both D22 count allowances exhausted. No generation authority.
+
+## WP09C.2 · Narrow D22 counting exception (2026-12-28)
+
+Owner accepted D40 READY. Two count-only POSTs, one per frozen packet, owner-operated with zero retries and zero spend. Bind the exact common instruction and minimized input to inactive future payloads. Reuse the existing timeout, response and audit controls. Stop on failure. Trusted human safety screening remains separate from masked quality review. No live generation authority.
+
+## WP09C · Standalone routing accepted, optional comparison offline (2026-12-28)
+
+Owner accepted the D13 independent 9/9 mandatory and 77/77 companion PASS under D39 (H14). The D40 comparison reuses immutable decisions and the same minimized facts for a conventional checklist and optional unverified plain text. Source presentation, recipient screening and human feedback stay outside routing and approval. A missing brief cannot revoke a valid route. No model authority. The original A04 FAIL still blocks D01 integration. No architectural change.
+
+## WP09 · Hybrid Supervisor V1.1 accepted for offline implementation (2026-12-28)
+
+The owner approved the V1.1 design under D39 and D40. One controlled state yields one validated proposal or hold. The fixed capability map cannot dispatch. The three approved reads use a separately pinned input, local allowlist and hash-checked rules. Preserve the approved nine-case gate and independent evaluation under D13. Model assistance is optional and has no role in routing.
+
+For PAT-007 and PAT-008 only, use the same minimized facts for a conventional checklist and a future plain-text brief. Keep original records and reviewer edits separate. Require trusted privacy, access and safety screening for display. Accepting advice cannot satisfy D26–D29 document verification or BR09 recovery approval. Keep weak but safe content unaltered. Evaluate original outputs independently on the seven established dimensions. At most one future pair per case under separate authority. No model, counting, live dispatch, integration or spend permitted here.
+
+Standalone controls rely on a trusted prepared-state digest, versioned document verification projection and a disposable audit store. These do not authenticate a real reviewer or implement WP10 context assembly. Preserve F20, F22 and D35/F24. Earlier design-only notices below record the original decision boundaries.
+
+## D40 · Human review of AI investigation briefs · 2026-12-28
+
+Owner approved this prospective principle for A01, orchestration and the Workbench. Keep any brief optional and read-only. Present safe, correctly bound text unchanged as **AI-generated, unverified** alongside source evidence supplied by software. No required phrasing, regex grading of analytical language or model-generated citation map. Human reviewers assess support, accuracy and usefulness. Preserve the original and record acceptance, edits or rejection separately.
+
+Check case and evidence version, privacy, safety, integrity and access before display. Restrict unsafe or misbound output. If a brief is missing or poor, retain the independently valid deterministic route and all mandatory holds. Never treat text as instructions. Reviewing a brief cannot authorize a transition. Validate each proposed action, authority, budget and required human approval separately.
+
+This does not reopen D38, relax D39 or authorize implementation, integration or model use.
+
 ## WP08G · D30, D31 and D38 terminal disposition (2026-12-28)
 
 Owner accepted the independent V5 disposition. The terminal rule supersedes earlier plans for scoring. All five comparisons stopped separately. No assessable AI pairs, no adoption, no scoring or successor. D22 authority is exhausted. R23 is historical only. Deterministic A05 retains its standalone pass. Earlier authorizations below are historical.

@@ -95,6 +95,14 @@ These are design lessons. The [plan](MASTER_IMPLEMENTATION_PLAN.md) and [decisio
 
 For a future Supervisor review, ask which evidence permits the next step and which evidence requires a stop. Preserve ambiguity if the record cannot express the distinction. A human clarification cannot stand in for authorization.
 
+### L14 · Keep an insight separate from permission to act
+
+**WP09 design · 2026-12-28.** The A05 stop described in L13 prevented a usefulness judgment. Before adding a text check, ask what unsafe action or disclosure it prevents. If it only measures reasoning quality, preserve the safe original for the reviewer. Test that a poor brief cannot disable a valid route and an accepted brief cannot bypass a hold. See [D40](ARCHITECTURE_DECISIONS.md) and [T08G](TEST_RESULTS.md).
+
+### L15 · Test the guard against a faulty proposal
+
+**WP09 offline · 2026-12-28.** Recomputing a decision with the same function can repeat the same mistake. In T09 we forced the producer to agree with an A05 task while a document hold was active. The independent transition checks still rejected it. Test a forbidden action with the producer deliberately agreeing, then verify the audit records the stop and no task was dispatched.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

@@ -1,8 +1,24 @@
 # Master implementation plan
 
-## WP08 formally closed · WP09 standalone design only · 2026-12-28
+## WP09 · Standalone deterministic A01 accepted · 2026-12-28
 
-**Owner accepted WP08G and authorized the local closure checkpoint.** Deterministic A05 retains its controlled pass. WP08E/F closed inconclusive without scoring, adoption, V6 or further spend. Preserve all five terminal records, T08G and D30/F22. D39 permits limited WP09 entry. Only the design review is authorized. WP10 remains blocked.
+WP09C.4 (2026-12-28). Owner accepted offline execution readiness and authorized the local checkpoint. Account conditions reconfirmed. The existing D40 freeze remains the reference. Custodian verification at transition, R23 and D22 remain separate from this checkpoint. No integration authority.
+
+WP09C.3 (2026-12-28). Owner accepted both free measurements. No further counting. Offline execution safeguards tested. Checkpoint and issuance of any D22 authority remain separate owner decisions. Independent D40 criteria and original WP10 prerequisites unchanged.
+
+### Prior preparation
+
+WP09C.2 update (2026-12-28). D40 independent readiness accepted. Two free owner counts authorized under D22. See B09C.2 and T09C.2. No paid execution authority.
+
+Owner accepted the independent 86/86 PASS (H14) and authorized D40 offline preparation only. Two paired synthetic cases, no live testing, scoring or adoption. Independent criteria freeze and separate D22 authorization required before live work. D01 still blocks WP10 because A04 failed.
+
+### Earlier milestones
+
+Owner accepted D13 READY and authorized capture only. Nine formal cases and 77 companions frozen (B09B.2, T09B.2). Independent evaluation remains separate. D39 and D40 unchanged. No acceptance or WP10 clearance.
+
+WP09B input preparation authorized following the accepted D13 blocker. B09B and T09B record the local handoff for independent verification. No capture authority. Preserve nine mandatory rows, all companion controls and the original D01 integration gate.
+
+**Owner accepted WP08G and authorized the local closure checkpoint.** Deterministic A05 retains its controlled pass. WP08E/F closed inconclusive without scoring, adoption, V6 or further spend. Preserve all five terminal records, T08G and D30/F22. D39 permits limited WP09 entry. WP09 V1.1 offline implementation and tests authorized. WP10 remains blocked.
 
 ### Historical WP08 authorizations (superseded by closure)
 
@@ -288,11 +304,13 @@ Patrick, partial payments and COB remain outside WP08 under F23. Keep the five v
 
 ## WP09 A01 Supervisor Agent
 
+**D40 · 2026-12-28.** Apply the [human review decision](ARCHITECTURE_DECISIONS.md) to any future optional A01 brief and its handling in WP10 and WP13. Keep the routing proposal independent of prose quality. Brief review grants no action authority. Owner accepted Hybrid Supervisor V1.1 and authorized offline implementation and testing only. The optional two-pair comparison remains unrun.
+
 **Requires** WP04 and independent passes for WP05–WP08.
 
 **Entry assessment, 2026-12-28.** WP04 accepted. WP05 and WP06 passed independently. Only deterministic WP08D.5 qualifies within its controlled scope. WP07G.1 accepted a limited demonstration after A04 failed. The original pass requirement remains unmet. D39 applies only to standalone entry below.
 
-**D39 · Entry amendment approved 2026-12-28.** For standalone WP09 synthetic Supervisor testing only, permit preserved WP07 observations as restricted inputs in place of requiring a WP07 pass for entry. Keep WP04, independent WP05, WP06 and deterministic WP08 acceptance, and require WP08G sign-off. Use controlled snapshots and approved capabilities only. No live specialist dispatch or A04 rerun. Require version-bound human verification of original pages and D26–D29 checks before relying on document facts. Otherwise propose clarification or stop. No recovery clearance from correspondence alone. A01 proposes only. Deterministic rules retain all gates. Preserve full independent A01 acceptance and fresh evaluation of any authorized model behavior. No change to D01, AGENTS.md integration rules, WP10’s five passes or any later gate. Design review only authorized. Implementation and evaluation require further owner authority.
+**D39 · Entry amendment approved 2026-12-28.** For standalone WP09 synthetic Supervisor testing only, permit preserved WP07 observations as restricted inputs in place of requiring a WP07 pass for entry. Keep WP04, independent WP05, WP06 and deterministic WP08 acceptance, and require WP08G sign-off. Use controlled snapshots and approved capabilities only. No live specialist dispatch or A04 rerun. Require version-bound human verification of original pages and D26–D29 checks before relying on document facts. Otherwise propose clarification or stop. No recovery clearance from correspondence alone. A01 proposes only. Deterministic rules retain all gates. Preserve full independent A01 acceptance and fresh evaluation of any authorized model behavior. No change to D01, AGENTS.md integration rules, WP10’s five passes or any later gate. Consolidated offline build authorized. D13 readiness required before formal capture. Independent acceptance remains pending.
 
 Under D30 and F22, define how A01 proposes the post-approval step. The runtime must verify current approval for the exact recommendation and evidence before dispatch. Clarification cannot authorize preparation.
 
@@ -315,6 +333,8 @@ Objective. Coordinate already-tested specialists. Propose the next permissible a
 Run the full independent acceptance matrix in the approved plan with evaluator-held expectations. Record fresh results for any model capability.
 
 **Exit gate** Every decision is appropriate and permitted according to the current state. Invalid transitions are rejected.
+
+**Approved V1.1 validation.** Nine prepared states as in the Word plan. M4 identifies A04 only as a restricted dependency with no executable task. M5 allows only A03 reassessment after original-page human verification and exact D28 binding. Require 9/9 independent PASS, zero PARTIAL, FAIL or NOT_RUN, all companion controls, full mandatory evidence and trace, no bypass or unauthorized action. Optional advice cannot affect this verdict. Review D13 readiness before any formal capture. Separate D22 authority is required for any future calls.
 
 ## WP10 Multi agent orchestration
 

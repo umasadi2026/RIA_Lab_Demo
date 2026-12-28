@@ -1,5 +1,43 @@
 # Test results
 
+## T09C.4 — Checkpoint integrity (2026-12-28)
+
+Reconstructed the accepted execution inventory and matched both preflight measurements, frozen packets, baseline bytes, public D40 receipt and earlier source and routing evidence before staging. Inventory SHA-256 4876883fcc2652db5411ee438afc03d523a88b7bbe41f2b1a7fe36b12008b200. Retain 67/67 combined and independent 56/56 offline results, the three original simulation failures and successful retests. No new suite run, token counting, generation or quality evaluation. Local blob and post-checkpoint evidence belongs in WP09_C_LocalCheckpointAndFinalReadiness_V1.0.
+
+## T09C.3 — Owner preflight and inactive execution host (2026-12-28)
+
+Reconciled 2/2 HTTP 200 free counts to both frozen inputs, payloads, D40 receipt and baselines. Initial simulation 10 passed and 3 failed. Missing freshness callback stopped processing before usage accounting, also making some negative checks nonspecific. Corrected the host and asserted exact stop stages. Retest 13/13, expanded 18/18, combined 67/67 in 5.233 s with no errors or skips. Overlapping selections. Tested controlled responses only. Original text, human screening, no authority, duplicate denial, timeout, unresolved usage, tamper and failure stops covered. Original 16 pinned references and prior routing records reverified. No further counts or live generation. Two AI positions and paired judgments pending. See WP09_C_PreflightReconciliationAndExecutionReadiness_V1.0.
+
+## T09C.2 — Count-only readiness (2026-12-28)
+
+Initial 48/48. Added Windows worker and watchdog simulation, 49/49 then retained repeat 49/49 in 3.829 s. Overlapping runs, no failures, errors or skips. Nine new simulations, 29 A01 and 11 prior preflight tests. Verified original ten handoff files, 14 references, 16 frozen references and deterministic routing artifacts before and after. No live counts, paid calls, AI outputs or scoring. Two owner measurements pending. See WP09_C_ExecutionPreparationAndPreflight_V1.0.
+
+## T09C — Independent deterministic PASS and D40 offline checks (2026-12-28)
+
+Independent verdict accepted by owner. M1–M9 9/9, G1–G5 77/77, zero partial, failed or unrun. Original defensive errors and audit faults retained. Independent review reconciled 20 page-bearing trace differences to WP04 excerpt redaction. No route changes or rescoring.
+
+Offline preparation verified two approved case and decision bindings, source rows, shared fact round trips, two deterministic checklists and seven public dimensions. First focused run 22 passed and seven errors when the diagnostic wrapper blocked local PDF extraction. First retest 22 passed and seven errors when the wrapper treated a null Windows executable argument as a path. Final network-only guard with unchanged tests and application passed 29/29 in 0.572 s, no skips. All logs retained. Verified 16 frozen references, historical inputs and captured observations. Nine handoff artifacts and 14 reference hashes matched. Prior 626-test evidence retained without full rerun. Two AI originals and two human comparisons pending. No provider use, token counting, scoring or spend. See B09C and WP09_C_InvestigationBriefPreparation_V1.0.
+
+## T09B.2 — Formal routing observations (2026-12-28)
+
+Initial offline precheck blocked its own local PDF subprocess before routing. Verification-only reconstruction then used the existing reader with network disabled and matched all 182 input files. The actual capture blocked networking and subprocesses. One batch, 86/86 observed, zero unrun or corrective retries. Recorded 49 decisions, 32 ValueErrors, three strict request contract rejections and two injected trace failures. Terminal fault retained an unreleased artifact. Duplicate control separately recorded FileExistsError without a second trace. Reopen preserved the timeline. 163 A01 trace events and 194 read receipts. All 86 histories unchanged, zero dispatch, approval creation or cost. Verified 181 indexed inputs and 53 references before and after, 1,162 frozen actuals and support files plus manifest. No scoring. All 86 independent judgments pending. See B09B.2 and WP09_B_FormalRoutingCapture_V1.0.
+
+## T09B — Input preparation only (2026-12-28)
+
+Original D13 BLOCKED with 0/9 independently fixed inputs and no enumerated controls. Owner accepted the finding. Initial preparation stopped on an incorrect traceability module path. After correcting the preparation reference, 9 bases loaded. A separate variant check rejected carried-over billing and limitation fields on a synthetic technical failure. Removed residual facts from synthetic adverse inputs, retained historical parent. Interim 81/81 prepared. Final 86/86 input checks including 9 bases and 77 controls (8/19/25/16/9), zero final failures. Three intentionally malformed transition requests checked as raw inputs. Separate process reproduced all 182 files. PowerShell verified 181 indexed files and 53 reference hashes including 16 frozen sources. WP04 histories replayed in temporary stores with empty timelines. Prior 626-test record unchanged, no suite rerun. All formal rows pending D13 verification and authorization. See B09B and WP09_B_EvaluationInputPreparation_V1.0.
+
+## T09 — Hybrid Supervisor offline validation (2026-12-28)
+
+Routing development run 16/16, expanded focused 26/26, final focused 29/29, combined 626/626 in 110.730 seconds. Confirmed all prior 597 distinct names plus the 29 additions. No failures, errors, skips or corrective retests. The focused runs overlap. Nine additional disposable audit checks reopened start/terminal traces and verified unchanged business histories. M9 recorded the expected invalid transition as a failed attempt without output.
+
+M1–M9 technical checks passed. M4 held for original-page verification without A04 execution. M5 used a controlled projection only and proposed A03 reassessment. M7 paused for separate approval. Negative controls covered foreign/stale evidence, threshold and paid exclusions, failed specialists, repeated work, unsupported transitions and audit failure. For both approved brief cases, safe imperfect originals and separate reviewer entries preserved the same routing and holds. No AI was tested or scored. Trusted preparation, screening and recipient identity remain external responsibilities.
+
+Verified 16/16 frozen references, five original packets and V1–V5 receipt integrity before and after. No new model calls, provider use, token counting, integration or cost. D13 readiness and independent 9/9 acceptance outstanding. Two optional brief pairs unrun. Logs under runtime/wp09_offline_v1. See WP09_B_HybridSupervisorOfflineImplementationValidation_V1.0.
+
+## T09A — Hybrid design review only (2026-12-28)
+
+Read-only checks matched 16 frozen references and two approved synthetic case bindings. Reviewed document restrictions, conflict handling, the existing nine routing scenarios and the D40 human review boundary. No application tests, model calls, captures, scoring, failures or retests in this design step. Nine routing scenarios and companion controls remain pending. Proposed two-pair experiment remains unauthorized. See WP09_A_A01SupervisorDesignReview_V1.1.
+
 ## T08G — WP08 terminal evidence reconciliation (2026-12-28)
 
 Owner accepted WP08G on 2026-12-28. Closure checkpoint preflight reconfirmed five separate journals, 16 frozen references, five packet bindings and retained regression logs. No application rerun or new evaluation. D39 changes standalone entry only. A04 FAIL and all integration gates stand.
