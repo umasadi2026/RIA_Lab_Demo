@@ -1,6 +1,14 @@
 # Master implementation plan
 
-## Current gate · 2026-12-29 ET · WP11 accepted
+## Current gate · 2026-12-29 ET · WP12 accepted
+
+Uma accepted the local synthetic single-worker API after T12C and Project Lead review (B12D). F12 closed within H21. F11 API accepted. F11 UI, F13 and F22 workbench obligations remain separately gated. No WP13 authority.
+
+## Earlier gate · 2026-12-29 ET · WP12B offline validation
+
+Uma approved WP12A and authorized local implementation and offline testing only. B12B/T12B cover the seven operations and dedicated demo store. Independent API review and owner acceptance remain pending. No UI authority.
+
+## Earlier gate · 2026-12-29 ET · WP11 accepted
 
 Uma accepted the isolated synthetic backend after T11C and Project Lead review (B11D). F09/F10/F20 closed within demonstrated limits. F11 and F22 backend accepted. WP12 API controls and WP13 workbench obligations remain separately gated.
 
@@ -437,6 +445,8 @@ Implement controlled retries, malformed output rejection, model and tool timeout
 **Exit gate** Complete governed backend operates independently of any frontend. Pause, restart and resume behavior verified.
 
 ## WP12 FastAPI application layer
+
+**Exit gate met for seven isolated local operations on 2026-12-29 ET (B12D).**
 
 **Requires** WP11.
 

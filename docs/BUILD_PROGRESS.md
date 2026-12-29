@@ -1,5 +1,13 @@
 # Build progress
 
+## B12D — WP12 formally accepted · 2026-12-29 ET
+
+Uma accepted T12C and the Project Lead recommendation for the local single-worker synthetic API. Local Git checkpoint authorized. F12 closed within H21 and F11 API accepted. F11 UI, F13 and F22 simulated preview/download remain open. No deployment, publication or WP13 authority.
+
+## B12B — Local FastAPI implementation · 2026-12-29 ET
+
+Uma approved WP12A following the WP11D checkpoint 16fce71. Implemented the seven planned operations with typed contracts, synthetic storage isolation, explicit human review and resume, persisted activity and source evidence. Retained 38 existing Windows pins and added seven including offline documentation assets. T12B records validation. Independent D13 review and owner acceptance remain required before a checkpoint or any UI work.
+
 ## B11D — WP11 formally accepted · 2026-12-29 ET
 
 Uma accepted the isolated synthetic backend after the independent T11C PASS and Project Lead review. Local checkpoint authorized. Same-store duplicate controls, partial execution handling and recovery of retained details accepted (H18–20). Backend review and simulated preparation accepted. F11 API/UI and F22 simulated preview/download remain open. No operational release or WP12 authority.

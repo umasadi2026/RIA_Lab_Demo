@@ -115,6 +115,10 @@ For a future Supervisor review, ask which evidence permits the next step and whi
 
 2026-12-29 · WP11B · T11B. The caller saw no answer in both interruptions. Before commit the copy was absent and the start remained unresolved. After commit the copy was already present. Check durable evidence before deciding what happened. Return the saved outcome for inspection and block replay in either case.
 
+### L19 · Test the API with its database missing
+
+2026-12-29 · WP12B · T12B. A missing demo store must never send a request to the default database. Withhold the disposable database, try all seven operations and verify that neither a replacement nor a fallback store appears. Test listing as well as writes. Reopen a valid store in a separate server process to prove persistence independently. For concurrent mutations retain both HTTP responses and durable effect counts. A losing request should explain the conflict, even when the database prevents duplicate work.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

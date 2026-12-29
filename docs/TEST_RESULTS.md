@@ -1,5 +1,17 @@
 # Test results
 
+## T12C / T12D — Independent PASS and formal acceptance · 2026-12-29 ET
+
+Receipt 8ce8be5e-b40b-4b72-bad2-c534f5ab23a6. Independent 14/14 groups and seven operations passed. Retained 509/509 includes 493 prior and 16 focused methods. Uma accepted after Project Lead review. T12D verified eight public hashes, four build files, all 1,385 evidence entries and 45 installed pins without rerunning tests.
+
+The initial 508/509 run included a competing HTTP 503 instead of 409. Phase, cause and stored effects remain unknown. Following single-worker serialization, 12 repetitions passed. The evaluator corrected a loopback harness issue before dispatch. Four independent rounds across fresh stores (24 requests) returned 200/200 for starts and 200/409 for both review and resume. Each store retained one investigation, one decision and one simulation. Preserve expected outage and unavailable-storage 503 responses separately.
+
+## T12B — FastAPI offline validation · 2026-12-29 ET
+
+Preliminary 14/14 then 16/16. Combined first run 508/509. A competing decision request returned 503 instead of 409. Exact underlying exception and request phase unconfirmed. Ten diagnostic runs each retained one decision and one copy. Serialized local review and resume through response retrieval without changing backend gates. Final focused 16/16 and combined 509/509 in 147.119 s including all 493 accepted method names. Twelve further concurrent probes gave one 200 and one 409 at each decision stage, one decision and one simulated copy per store.
+
+Verified seven routes, fresh-process Uvicorn resume, local Swagger assets, hold and rejection paths, separation, safe failures and missing database refusal. All 16 final stores passed integrity checks. Frozen sources, earlier evidence and operational file fingerprint unchanged. WP12B manifest SHA-256 8bebc2a58a60a43eb2d9815e5867f5967c7a2d00e8b9049f44512808775dc133. D13 review pending, including concurrency. No model calls.
+
 ## T11C / T11D — Independent PASS and owner acceptance · 2026-12-29 ET
 
 Receipt c24d1379-cd62-4f0f-bd97-c26b515cfb0b. Independent technical evaluation passed 13/13 groups with zero failed or pending. All 14 recovery observations matched, all 14 repeat resumes refused and three adverse probes prevented action. One simulated copy persisted. Seven interruptions and two failed operations remain visible. The injected tool exception propagated after recording. Retain safe error handling under F12. The evaluator corrected a governance lookup path and verified original pins.

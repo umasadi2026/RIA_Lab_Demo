@@ -8,7 +8,7 @@ Start with [section E](#e-work-package-review-checklist). This tracked register 
 
 **Lifecycle** — Decisions use Proposed, Accepted or Superseded. Deferrals use Deferred, Due for review, In progress, Implemented — awaiting acceptance, Closed or Explicitly excluded. Risks use Open, Mitigated, Accepted limitation or Resolved. Mitigated retains residual exposure. Keep IDs stable and preserve closure and replacement evidence in D. Update totals and the review queue together.
 
-**Inventory** — 41 accepted decisions, 14 active deferrals, 11 open risks, 7 mitigated risks and 3 accepted limitations. History contains 14 closed, 2 explicitly excluded and 2 superseded items. H08, H10, H12, H14, H15, H16, H17, H18, H19 and H20 count F01, F05, F04, F06, F24, F07, F08, F09, F10 and F20 once each. Two risks are resolved (R21 and R22, indexed once each by H11 and H13).
+**Inventory** — 41 accepted decisions, 13 active deferrals, 11 open risks, 7 mitigated risks and 3 accepted limitations. History contains 15 closed, 2 explicitly excluded and 2 superseded items. H08, H10, H12, H14, H15, H16, H17, H18, H19, H20 and H21 count F01, F05, F04, F06, F24, F07, F08, F09, F10, F20 and F12 once each. Two risks are resolved (R21 and R22, indexed once each by H11 and H13).
 
 ## A. Architectural decisions
 
@@ -74,8 +74,8 @@ F02–F21 are active. F01 remains visible for history. Planned delivery, design 
 | F08 | Reassess LangGraph fit | Avoid complexity without demonstrated need | D24, GOV, P10 | WP10 design | Document fit against routing, checkpoint and recovery needs. Alternatives require explicit approval. B10A recommends one sequential graph over WP04 persistence, approved 2026-12-28. T10B local absence followed by T10B.1 disposable compatibility PASS on 2026-12-28 ET. T10B.2 installed the identical set in the primary environment. T10C demonstrated sequential fit and explicit resume. WP11 resilience remains separate. Owner accepted B10D/T10D. | Closed | Runtime design |
 | F09 | Full BR03 duplicate suppression | Local active index covers one store | A15, T04B, P10–11 | WP10 design, WP11 validation | Concurrent starts, restarts, retries and resumes suppress duplicates while allowing legitimate new work. T10B.2 records independent duplicate inspection ID failures and local correction. Owner accepted targeted independent PASS (T10B.3). T11B (2026-12-29) One-store concurrency, restart, repeated resume and legitimate new intake after cancellation exercised. B11D (2026-12-29) Uma accepted H18. Same-store active investigation and duplicate action prevention only. Cross-store races remain outside scope. | Closed | Runtime and state |
 | F10 | Safe retry and partial execution recovery | Separate commits can diverge | D25, A19, P11 | WP10 design, WP11 gate | Inject interrupted writes, timeouts and repeated delivery. Reconcile traces, reviews and state without duplicate actions or lost failures. T11B (2026-12-29) Injected process exits around specialist, review and mock writes. Preserve uncertain steps without replay. B11D (2026-12-29) Uma accepted H19. Interrupted and uncertain work held without automatic replay. Manual intervention may be necessary. | Closed | Runtime and persistence |
-| F11 | Operational review pause and resume | Persistence alone cannot gate execution | A11, A17, P11–13 | WP11 backend, WP12 API, WP13 UI | Prove current approval, stale rejection, clarification, rejection stop and safe resume at each layer. T11B (2026-12-29) Backend rechecks role, review and checkpoint on explicit resume. API and UI remain later. B11D (2026-12-29) Uma accepted the backend only. Retain WP12 API and WP13 UI controls. | In progress | Reviews and runtime |
-| F12 | FastAPI service | Governed backend first | P12, F11 backend | WP12 | Test API contracts, errors, transitions and authorization of resume before UI connection. | Deferred | Service |
+| F11 | Operational review pause and resume | Persistence alone cannot gate execution | A11, A17, P11–13 | WP11 backend, WP12 API, WP13 UI | Prove current approval, stale rejection, clarification, rejection stop and safe resume at each layer. T11B (2026-12-29) Backend rechecks role, review and checkpoint on explicit resume. API and UI remain later. B11D (2026-12-29) Uma accepted the backend only. Retain WP12 API and WP13 UI controls. T12B (2026-12-29) API review, hold and explicit resume controls exercised. Uma accepted the API after T12C (B12D, 2026-12-29). WP13 UI controls remain. | In progress | Reviews and runtime |
+| F12 | FastAPI service | Governed backend first | P12, F11 backend | WP12 | Test API contracts, errors, transitions and authorization of resume before UI connection. T12B (2026-12-29) Seven typed operations in the dedicated offline store. Uma accepted the local single-worker scope after T12C (B12D, H21, 2026-12-29). Preserve the unexplained concurrency 503 and retests. Reassess if it recurs or worker scope changes. | Closed | Service |
 | F13 | React workbench | Tested API first | P13, F12 | WP13 | Browser tests show actual evidence, history versus live activity, errors and review flow. | Deferred | Workbench |
 | F14 | Held-out and comparative evaluation | Baseline cannot establish generalization | P14, D13–14, D22, WP13, R09 | WP14 | Fresh approved trials across ten cases and unseen variants, failures retained, four approaches compared. Review the separate document robustness protocol below without making expanded coverage a V1.0 deliverable. See G.1 criteria below. | Deferred | Independent evaluation |
 | F15 | Governed Golden Set expansion | Feedback needs independent curation | A18, D14 | Each authorized proposal after baseline acceptance | Independent source review, owner approval, new immutable version, verified isolation, provenance and regression. | Deferred | Custodian |
@@ -162,12 +162,17 @@ History IDs identify completed or excluded scope only. They do not close related
 | H18 | F09 · Same-store active investigation and duplicate action prevention only. Cross-store races remain outside scope. | Closed | Uma accepted WP11 on 2026-12-29 ET following T11C and Project Lead review (B11D). |
 | H19 | F10 · Interrupted and uncertain work held without automatic replay. Manual intervention may be necessary. | Closed | Uma accepted WP11 on 2026-12-29 ET following T11C and Project Lead review (B11D). |
 | H20 | F20 · Exact available retained details only. No reconstruction of missing legacy evidence. | Closed | Uma accepted WP11 on 2026-12-29 ET following T11C and Project Lead review (B11D). |
+| H21 | F12 · Seven local synthetic API operations, one worker and one shared demo store. | Closed | Uma accepted WP12 on 2026-12-29 ET after T12C and Project Lead review (B12D). F11 UI, F13 and F22 remain. |
 
 Historical carryovers remain visible in B. The owner moved package assembly from WP03 until after WP04 contracts, with WP08 acceptance the deadline (F04, fulfilled within approved scope at H12). Optional A02 AI was displaced by D03 (F19). D23 kept foundations minimal without preempting D24. F16 is a review of an exclusion, not a vector implementation commitment.
 
 ## E. Work package review checklist
 
-**Current gate** — 2026-12-29 ET · Uma accepted WP11 isolated backend after T11C and Project Lead review. B11D local checkpoint authorized. WP12 requires separate authority.
+**Current gate** — 2026-12-29 ET · Uma accepted WP12 (B12D) and authorized its local checkpoint only. No WP13 authority.
+
+**Earlier WP12B gate** — 2026-12-29 ET · Uma approved WP12A. B12B/T12B offline implementation and validation only. Require independent verification and owner disposition before closure. No WP13 authority.
+
+**Earlier WP11D gate** — 2026-12-29 ET · Uma accepted WP11 isolated backend after T11C and Project Lead review. B11D local checkpoint authorized. WP12 requires separate authority.
 
 **Earlier WP11B gate** — 2026-12-29 ET · WP11B isolated implementation and offline validation authorized. B11B/T11B require D13 review and owner disposition. No WP12 authority.
 
@@ -258,7 +263,8 @@ Historical carryovers remain visible in B. The owner moved package assembly from
 - [x] **WP07 assisted qualification** Owner accepted D13-sealed D41 limited workflow PASS once (T07I). No reversal of extraction FAIL or broader reliability claim.
 - [x] **WP10** D01/D41, storage and isolated connected evaluation accepted (B10D/T10D, H15–17).
 - [x] **WP11** T11C 13/13 groups passed. B11D closes bounded F09, F10 and F20. F11/F22 backend accepted. Carry R03–06 and R16. Preserve D41 and the extraction FAIL.
-- [ ] **WP12–13** Check F22 preview and download. Verify F11–13 across backend, API and UI. Check stale or rejected approvals and historical versus live events. Cover safe handling of propagated tool failures under F12.
+- [x] **WP12** T12C independent PASS and owner acceptance. F12 closed within H21. F11 API accepted. Carry R03–06, R16 and R19.
+- [ ] **WP13** Separate authority required. Verify F11 UI review and explicit resume, F13 workbench, historical activity, stale and rejected approvals and F22 simulated preview and download.
 - [ ] **WP14–15** Review F21 with the independent evaluator at WP14. At WP15 limit readiness claims to independently validated scope. Validate F14, R09, R11–12 and R18. Review exclusions, release evidence and publication permission separately.
 - [ ] **On trigger** Review F23 after WP15 only if separately authorized. Review F15 for each curated proposal, F17–19 only under separate future scope. Review R08 whenever moving the project. At every gate update evidence, outstanding and overdue items, counts and owner actions.
 

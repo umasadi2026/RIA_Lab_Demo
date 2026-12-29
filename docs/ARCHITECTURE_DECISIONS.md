@@ -1,5 +1,17 @@
 # Architecture decisions
 
+## WP12D · Local API accepted · 2026-12-29 ET
+
+Uma accepted seven operations for one local worker and one isolated synthetic demo store after T12C and Project Lead review. F12 closes within H21. F11 API accepted. Keep review separate from explicit resume. The in-process lock limits overlap across decision requests. The original unexpected 503 remains unexplained. Reassess on recurrence or any change to the worker model. No authenticated identity, multi-worker guarantee or production acceptance. D41 and the original A04 extraction FAIL stand.
+
+## WP12A approved · WP12B local application boundary · 2026-12-29 ET
+
+Uma authorized the seven FastAPI operations under the existing plan. The claim ID selects the synthetic case. Investigation-specific activity, evidence and writes require its matching investigation ID. Recover the latest verified checkpoint before review or resume. The server supplies the fixed local analyst identity. Human confirmation records a decision only. Explicit resume remains subject to WP11 runtime revalidation. No browser-supplied role or storage location.
+
+Use a dedicated, explicitly initialized local demo store with the existing WP10 schema. Require the offline marker and matching schema fingerprint on requests. Missing or redirected storage fails closed. The operational store remains outside the application. Serve Swagger assets locally. D13, D25, D35/F24 and D41 stand. No fresh extraction, claim submission, credential handling or production identity claim.
+
+T12B saw a competing request return 503 during concurrent decision testing. Serialize HTTP review and resume in one local process through response-state retrieval. Keep SQLite and workflow admission authoritative across restarts. This narrowly limits overlap without retrying an uncertain action. The original exception was not retained. Do not infer multi-worker coverage.
+
 ## WP11D · Scoped acceptance under D25 · 2026-12-29 ET
 
 Uma accepted the existing isolated backend after T11C and Project Lead review. F09/F10 close within one shared store and F20 for available retained evidence only. F11/F22 backend accepted. Preserve D35/F24, D41 and the permanent original A04 extraction FAIL. Uncertain work can require intervention. Local labels do not authenticate reviewers. No expansion to operational use, live models or later layers.
