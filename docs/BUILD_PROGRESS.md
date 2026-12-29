@@ -1,5 +1,55 @@
 # Build progress
 
+## B10D — WP10 accepted · 2026-12-28 ET
+
+Owner accepted independent evaluation T10D for isolated synthetic orchestration. F07 and F08 closed within this scope. Preserve D41 and the extraction FAIL. Resume with owner authorization for WP11 before implementation. No operational dispatch.
+
+## B10C — Connected offline workflow · 2026-12-28 ET
+
+Owner accepted B10B.3 storage under D35/F24 and authorized isolated WP10C. Implemented sequential LangGraph routing, validated specialist dispatch, document and conflict holds, explicit review and resume, and separately audited simulated correction. T10C captured ten claims with scripted decisions. Four fresh document holds remain. D41 inspection reproduced the original linked result on a copy only. Actual store untouched. D13 review and owner acceptance outstanding. No WP11 authority.
+
+## B10B.3 — Actual storage migration · 2026-12-28 ET
+
+Owner accepted the independent targeted recheck and authorized D35/F24 application. Verified quiescence, fresh protected backup and isolated restoration. Applied only the two approved tables and their protections. Historical records and D41 retrieval unchanged. See T10B.3 and WP10_B_DatabaseMigrationAndValidation_V1.0. Recommend owner acceptance of storage. No integration, runtime dispatch or WP10C authorization.
+
+## B10B.2 — Inspection handoff and dependency adoption · 2026-12-28 ET
+
+Owner accepted isolated compatibility, storage rehearsal and successful independent controls. Duplicate intake now returns the trusted active ID for inspection only. Exact tested 38-wheel resolution installed in .venv. See T10B.2 and WP10_B_IntakeCorrectionAndLangGraphAdoption_V1.0. Independent recheck required before requesting migration approval. No actual storage changes or WP10C.
+
+## B10B.1 — Dependency compatibility · 2026-12-28 ET
+
+Owner authorized isolated LangGraph acquisition after the no-index block. Base 1.3.6 installed with all five pins preserved in a disposable environment, verified and removed. Recommend the tested resolution in WP10_B_LangGraphCompatibility_V1.0. No primary installation, dependency edits, migration or WP10C.
+
+## B10B — Isolated prerequisites · 2026-12-28 ET
+
+Owner accepted WP07 closure, scoped D01 qualifications and WP10A. Protected backup and disposable restoration, additive D34 and workflow journal rehearsal, rollback and D41 binding retrieval verified. Isolated intake, A01 proposal, exact A02 retention, A03 inspection, operation limits and approval-bound simulated correction tested (T10B). No connected execution or actual migration. Local LangGraph unavailable. Independent review and separate D35/F24 change approval required. See WP10_B_IsolatedImplementationAndValidation_V1.0.
+
+## B07I — Restricted WP07 closure · 2026-12-28 ET
+
+Owner accepted D41 workflow qualification (T07I). D01 now 5/5 within scope. WP05 A02, WP06 A03, WP07 assisted A04, WP08 deterministic A05 and WP09 deterministic A01. Keep permanent extraction FAIL, original-page human review, no new A04 call and no general adoption of optional AI guidance.
+
+## B10A — WP10 design and preparation only
+
+Mapped ten original claims and reviewed runtime interfaces. Proposed two delivery packages in WP10_A_OrchestrationDesignAndPreparation_V1.0. Storage rehearsal and isolated prerequisites first, connected testing only after storage acceptance and independent F22 checks. Preserve D41 history without transferring reviews to new cases. Approval pending. No migration, implementation, integration, API calls or spend.
+
+## B07H — A04 assisted workflow charter approved · 2026-12-28 ET
+
+Owner accepted feasibility and amended D01 under D41. Four of five qualifications accepted. Preserved synthetic evidence only, mandatory original-page human verification, exact D28 handoff or hold. Historical positive chain eligible once subject to independent reconstruction. No fresh A04 invocation. Original WP07F.2 FAIL and D29 retained. See T07H. D13 pre-seal and independent workflow verification require separate authorization. WP10 blocked.
+
+## B09D — Standalone WP09 closed by owner · 2026-12-28 ET
+
+A01 routing accepted 86/86. Owner accepted the two completed independent comparisons (T09D). One win each, inconclusive overall. Retain checklists, originals and holds. No brief adoption or repeat. First grant expired unused, second consumed, no further authority. WP10 blocked by A04 under D01. Only a retrospective standalone walkthrough fits D39. See L16 and WP09_Closure_OrchestrationReadiness_V1.0.
+
+### Prior authorization history
+
+## B09C.5a — Fresh owner authority (2026-12-28 ET)
+
+The first grant expired unused. Owner explicitly authorized a distinct single-use 60-minute grant for the same two positions and unchanged limits. Independent review before Uma operates the terminal. See T09C.5a and WP09_C_AuthorizedExecution_V1.1.
+
+## B09C.5 — Owner execution authorization (2026-12-28 ET)
+
+Owner accepted checkpoint c9530aa, independent D40 custody continuity and WP09C-specific R23. Authorized one 60-minute owner-terminal batch only, PAT-007 then PAT-008, under D22. Two calls maximum, no retries, USD 0.01140 aggregate reservation. Stop before terminal operation for independent review. No further counting, integration or scoring. See T09C.5 and WP09_C_AuthorizedExecution_V1.0.
+
 ## B09C.4 — Local checkpoint and account reconfirmation (2026-12-28)
 
 Owner accepted B09C.3 and authorized the local WP09 checkpoint only. The 14-path scope covers standalone A01, the D40 brief and count/execution safeguards, tests and governance. Owner reconfirmed the project, funding, permissions, rates, data terms and Uma’s operator, screening and analyst roles. Retain the existing D40 READY receipt. Independent quality review stays separate. Seek custodian confirmation of continuity before the next transition under R10. No remaining free counts, grant, spending or integration authority.

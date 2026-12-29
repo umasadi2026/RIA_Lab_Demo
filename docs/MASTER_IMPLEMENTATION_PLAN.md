@@ -1,6 +1,40 @@
 # Master implementation plan
 
+## Current gate · 2026-12-28 ET · WP10 accepted
+
+B10D and T10D close isolated orchestration. WP11 requires separate owner authorization. Preserve F09–11, F20, F22 and D41.
+
+## Earlier gate · 2026-12-28 ET · WP10C offline review
+
+Owner accepted D35/F24 storage and authorized isolated connected validation. B10C and T10C record ten captured paths. Require independent D13 review and owner disposition before closure. No operational execution, fresh extraction or WP11 authority.
+
+## Earlier gate · 2026-12-28 ET · WP10B storage acceptance pending
+
+Owner accepted the independent targeted recheck and authorized only the reviewed additive D35/F24 change. B10B.3 and T10B.3 record successful actual migration and preservation checks. Storage acceptance and explicit WP10C authorization remain separate. Retain D41, all original evidence and WP11 resilience obligations.
+
+## Earlier gate · 2026-12-28 ET · WP10B isolated only
+
+Owner accepted WP10A including two packages and fixed limits. B10B and T10B record isolated evidence. B10B.1 verified LangGraph 1.3.6 only in a disposable environment. Owner accepted compatibility, storage rehearsal and successful independent controls. B10B.2 adopted the exact set and corrected duplicate intake. Targeted independent recheck, actual storage change approval, preservation checks and acceptance precede separate WP10C authority. No new A04 work.
+
+## Earlier gate · 2026-12-28 ET · WP10 design only
+
+D01 satisfied for five roles after owner acceptance of the D41 restricted PASS (B07I, T07I). No authority to implement, modify storage, integrate or invoke A04. See B10A for proposed staging.
+
+## Earlier charter · D01 amended by D41 · 2026-12-28 ET
+
+Four of five qualifications accepted. A04 may qualify only for the preserved synthetic human-assisted route below. Independent verification and owner acceptance remain pending. WP10 remains blocked. The original extraction FAIL and prior dispositions stand.
+
+## WP09 closed · 2026-12-28 ET · WP10 blocked
+
+Owner accepted standalone deterministic A01 (86/86) and completed D40 evaluation (B09D, T09D). One win each, inconclusive. Preserve conventional checklists and holds. No brief adoption, repeat or active grant. D01 requires five passes. D39 permits only standalone evidence review. Original A04 FAIL blocks even synthetic integrated dispatch.
+
+### Historical authorizations
+
+B09C.5a · 2026-12-28 ET · First grant expired unused. Separate owner authority for one fresh window only. Independent review precedes terminal use. Original scope and gates unchanged.
+
 ## WP09 · Standalone deterministic A01 accepted · 2026-12-28
+
+WP09C.5 (2026-12-28 ET). Owner authorized only the fixed two-case D40 comparison under D22 after accepting custody continuity and R23. Independent review before terminal use. No retries, extension, scoring or WP10 authority.
 
 WP09C.4 (2026-12-28). Owner accepted offline execution readiness and authorized the local checkpoint. Account conditions reconfirmed. The existing D40 freeze remains the reference. Custodian verification at transition, R23 and D22 remain separate from this checkpoint. No integration authority.
 
@@ -217,7 +251,20 @@ Inspect check reasons alongside status. An authorization lookup returning no row
 
 ## WP07 A04 Document Investigator
 
-**Current disposition · WP07G.1.** Implementation and evaluation complete. Original independent business gate **FAIL** (historical 1/1, fresh 0/3). Owner Option A accepts only the limited synthetic demonstration under D29. The exit criterion below remains unmet. Historical phase permissions are spent or expired. Preserve failures and mandatory human verification. No further A04 live calls, retries or spending. Checkpoint pending. WP14 robustness design and WP15 readiness reviews require separate approval.
+**Closure · B07I, 2026-12-28 ET.** Owner accepted D41 under the charter below. Human verification through one authentic A03 successor counted once. Three holds supplied containment evidence only. No fresh A04 invocation. Original WP07F.2 FAIL permanent.
+
+### D41 · Restricted assisted workflow qualification approved 2026-12-28 ET
+
+At charter approval the owner accepted feasibility and the gate definition only. For this scope, success means a human verified documentary evidence against originals and the authorized A03 reassessment produced a persisted sufficient direct successor. It does not require or establish successful correction of an AI error. Never rescore WP07F.2. The original extraction exit criterion remains unmet.
+
+1. Obtain separate evaluation authority. Under D13 verify independent external custody and pre-seal the source-based checklist, reuse declarations, population and controls before collecting any missing observations. Retain all four patient histories, six exclusions and separate policy and control evidence. Freeze actuals before independent comparison. Keep private criteria external.
+2. Require correct disposition of every history and exclusion. Permit the independently corroborated historical positive chain to count once only after independent reconstruction against original pages and surrounding terms, reviewer decision, source and case versions, invocation, result, predecessor and persisted sufficient A03 direct successor. Disclose non-blind reuse. No duplicate credit, fabricated record, stub or proposal. Require at least one genuine positive chain. If authentic lineage is unavailable, stop. Any controlled snapshot or database inspection needs separate authority.
+3. Reuse verified observations only as predeclared. Independently test remaining boundaries offline in isolation, including failed, empty, omitted, unsupported, rejected, unresolved, conflicting, stale, foreign, altered and bypass cases, supported correction retention, restricted correction refusal and retrieval after reopening. Verify every trusted finding end to end. Require every mandatory control to pass, zero missing mandatory observations, lost terms, unverified transfers, false clearances or unauthorized actions. Holds count only for containment. Any unmet requirement blocks qualification.
+4. Record independent workflow verdict separately from extraction quality and human decisions. Require owner acceptance, reconciliation of all five qualifications and separate WP10 authority. No new model test, orchestration or evaluation authorized here.
+
+### Original extraction scope and history
+
+**Historical disposition · WP07G.1.** Implementation and evaluation complete. Original independent business gate **FAIL** (historical 1/1, fresh 0/3). Owner Option A accepts only the limited synthetic demonstration under D29. The exit criterion below remains unmet. Historical phase permissions are spent or expired. Preserve failures and mandatory human verification. No further A04 live calls, retries or spending. Checkpoint pending. WP14 robustness design and WP15 readiness reviews require separate approval.
 
 **Requires** WP06.
 
@@ -304,13 +351,13 @@ Patrick, partial payments and COB remain outside WP08 under F23. Keep the five v
 
 ## WP09 A01 Supervisor Agent
 
-**D40 · 2026-12-28.** Apply the [human review decision](ARCHITECTURE_DECISIONS.md) to any future optional A01 brief and its handling in WP10 and WP13. Keep the routing proposal independent of prose quality. Brief review grants no action authority. Owner accepted Hybrid Supervisor V1.1 and authorized offline implementation and testing only. The optional two-pair comparison remains unrun.
+**D40 · 2026-12-28.** Apply the [human review decision](ARCHITECTURE_DECISIONS.md) to any future optional A01 brief and its handling in WP10 and WP13. Keep the routing proposal independent of prose quality. Brief review grants no action authority. Owner accepted Hybrid Supervisor V1.1 and authorized offline implementation and testing only. Subsequent B09D closed the comparison inconclusive.
 
 **Requires** WP04 and independent passes for WP05–WP08.
 
 **Entry assessment, 2026-12-28.** WP04 accepted. WP05 and WP06 passed independently. Only deterministic WP08D.5 qualifies within its controlled scope. WP07G.1 accepted a limited demonstration after A04 failed. The original pass requirement remains unmet. D39 applies only to standalone entry below.
 
-**D39 · Entry amendment approved 2026-12-28.** For standalone WP09 synthetic Supervisor testing only, permit preserved WP07 observations as restricted inputs in place of requiring a WP07 pass for entry. Keep WP04, independent WP05, WP06 and deterministic WP08 acceptance, and require WP08G sign-off. Use controlled snapshots and approved capabilities only. No live specialist dispatch or A04 rerun. Require version-bound human verification of original pages and D26–D29 checks before relying on document facts. Otherwise propose clarification or stop. No recovery clearance from correspondence alone. A01 proposes only. Deterministic rules retain all gates. Preserve full independent A01 acceptance and fresh evaluation of any authorized model behavior. No change to D01, AGENTS.md integration rules, WP10’s five passes or any later gate. Consolidated offline build authorized. D13 readiness required before formal capture. Independent acceptance remains pending.
+**D39 · Entry amendment approved 2026-12-28.** For standalone WP09 synthetic Supervisor testing only, permit preserved WP07 observations as restricted inputs in place of requiring a WP07 pass for entry. Keep WP04, independent WP05, WP06 and deterministic WP08 acceptance, and require WP08G sign-off. Use controlled snapshots and approved capabilities only. No live specialist dispatch or A04 rerun. Require version-bound human verification of original pages and D26–D29 checks before relying on document facts. Otherwise propose clarification or stop. No recovery clearance from correspondence alone. A01 proposes only. Deterministic rules retain all gates. Preserve full independent A01 acceptance and fresh evaluation of any authorized model behavior. No change to D01, AGENTS.md integration rules, WP10’s five passes or any later gate. Consolidated offline build authorized. D13 readiness required before formal capture. Standalone acceptance completed under H14 and B09D.
 
 Under D30 and F22, define how A01 proposes the post-approval step. The runtime must verify current approval for the exact recommendation and evidence before dispatch. Clarification cannot authorize preparation.
 
@@ -338,16 +385,20 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 ## WP10 Multi agent orchestration
 
-**Requires** all five WP05–WP09 independent passes.
+**WP10C · offline implementation complete, acceptance pending.** Entry prerequisites met for this bounded demonstration. Preserve D41 holds and carry restart and resilience checks to WP11.
+
+**WP10A · design and preparation only.** All five scoped qualifications reconciled. B10A sequence accepted. Isolated implementation was followed by separate authority for the B10B.3 migration only. First qualify storage, durable handoffs, bounded runtime controls and independently tested F22 in isolation. Review the change plan before actual application. Only after storage acceptance and separate authority connect the roles and validate ten claim paths offline. Preserve D41 history in place. Never assign its review to another run or replay a completed reassessment. No new experiment.
+
+**Requires** five independent WP05–WP09 qualifications and owner acceptance under D01. For this restricted synthetic scope only, A04 requires a separate D41 assisted-workflow PASS. Neither feasibility nor historical extraction qualifies. Obtain separate WP10 authorization. Preserve D35/F24, D30/F22, F20, BR05 and BR09.
 
 **WP10 entry deliverable (D35, F24, owner 2026-12-27).** At the beginning of WP10, before integrated execution and subject to all entry gates, inventory the actual runtime database and schema. Create a recoverable backup and prove restoration on an isolated copy. Validate compatibility with the existing schema and records. Review the additive change and rollback plan with the owner and obtain explicit authority before applying it. Create the approved `a05_results` table and D34 integrity controls. Verify all prior records and schemas remain intact. Validate transactional persistence, exact retrieval, duplicate prevention and rollback. Document recovery and rollback procedures and evidence. Require owner acceptance before integrated execution. Carry restart and resilience validation into WP11. Scheduling grants no current database authority.
 
 Under D30 and F22, build and independently test the deterministic tool `prepare_mock_corrected_claim()` before integrating it. Revalidate policy, evidence and approval. Block missing, rejected, stale or mismatched approval. Produce a separate simulated claim, approved field differences and an audit record. Preserve source records, payments and exposure. Never submit externally.
 
-After all five independently tested components pass their gates, connect them using LangGraph. A01 proposes tasks, the runtime validates and dispatches them, and typed results update shared state. Apply explicit routing, bounded loops and budget limits. Persist checkpoints.
+After all five independently tested components pass their gates, connect them using LangGraph. A01 proposes tasks, the runtime validates and dispatches only permitted tasks, with A04 invocation excluded, and typed results update shared state. Apply explicit routing, bounded loops and budget limits. Persist checkpoints.
 
 - A: Valid structured authorization — bypass A04.
-- B: PDF-only authorization — invoke A04, then return to A03.
+- B: PDF-only authorization — inspect the actual preserved synthetic candidate and persisted human verification against original documents under D26–28 and D41. Never invoke A04. Recheck current identity, versions, source, review and complete supported context. Permit only governed A03 reassessment or hold for clarification. No caller substitute, correspondence-only clearance or recovery approval.
 - C: Conflicting evidence — stop for human clarification.
 - D: Already-paid claim — avoid unnecessary investigation.
 

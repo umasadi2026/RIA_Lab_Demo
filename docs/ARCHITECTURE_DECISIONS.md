@@ -1,5 +1,49 @@
 # Architecture decisions
 
+## D35/F24 storage accepted and WP10C scope · 2026-12-28 ET
+
+Owner accepted the additive migration and authorized only offline connected testing in disposable stores. B10C implements the accepted sequential LangGraph design over WP04 state and durable workflow events. A01 proposes, runtime rechecks and dispatches. A05 approval routing uses the deterministic A01 decision with a journal binding to preserve the current assessment receipt. Review and resume are separate. Terminal simulation, rejection and clarification outcomes remain in the journal without rewriting the specialist snapshot. D41 inspection requires a pinned historical copy and cannot transfer verification to a fresh case. Original extraction FAIL stands. No operational runtime authority or change to D13, D30, D39–41 or WP11 requirements.
+
+## D35 / F24 · Additive storage applied · 2026-12-28 ET
+
+Owner accepted independent targeted recheck and authorized application of the rehearsed D34 assessment store and WP10B workflow journal only. B10B.3 added two empty STRICT WITHOUT ROWID tables, six protective triggers and five implicit uniqueness indexes in one exclusive transaction. Existing database user_version stays 1. No backfill or pre-existing schema or record changes. Preserve the old physical fingerprint for historical inventories and bind future work to a separate migration receipt. Validate current evidence under D41 without replay. Owner acceptance still required before integration. No change to D25, approval semantics or WP11 recovery obligations.
+
+## WP10B.2 · D24 and BR03 · 2026-12-28 ET
+
+Owner authorized primary LangGraph 1.3.6 adoption using the previously verified Python 3.14 Windows x64 wheel set and unchanged project pins. Use requirements-win-amd64-py314.lock for the hash-checked installation. Keep the existing single-store active claim index. Resolve the duplicate inspection ID and check its current snapshot inside the same write transaction as suppression. Return only the ID in a distinct inspection result. No task, resume, migration or connected authority.
+
+## D01 / D41 · Restricted qualification accepted · 2026-12-28 ET
+
+Owner accepted the independent preserved-input workflow PASS (T07I). D01 satisfied for A02, A03, D41-assisted A04, deterministic A05 and standalone deterministic A01 only. The original WP07F.2 FAIL is permanent. This supersedes pending gate status below. All D26–29 controls still apply. No general extraction qualification, new invocation or inherited authority.
+
+### WP10A accepted under D07, D24 and D25 · 2026-12-28 ET
+
+WP10B only. One initial A02, A03, eligible reassessment, A05 and simulation each at most once. Eight Supervisor decisions and 60 seconds cumulative active processing. No automatic retries or model calls. A positive first-attempt allowance does not grant repeats. Reserve before work and withhold on missing terminal evidence. Append exact A02 detail, approvals and mock differences separately from specialist snapshots. D35/F24 actual changes require separate approval. F22 is isolated, with no submission or exposure change. Graph wiring and integrated enforcement remain WP10C.
+
+Use one sequential LangGraph workflow, WP04 as the durable authority, and one independently rechecked task per decision. Store orchestration progress separately from specialist evidence versions. Keep a hold distinct from permission to dispatch. End each paused invocation and resume only on current persisted evidence or an explicit human decision. Inspect completed D41 history in its original identity without creating another successor. Bind BR09 approval to the exact A05 result, package and change before a separately guarded mock tool. Approval, freshness and trace continuity need a runtime adapter. D35/F24 and D30/F22 must pass before integration. No dependency or schema change approved.
+
+## D41 · Restricted A04 human-assisted qualification · 2026-12-28 ET
+
+Owner approved the two assisted feasibility reviews as the basis for a prospective gate. D01 still requires independent qualification and owner acceptance for A02, A03, A04, A05 and A01 before integration. For preserved V1.0 synthetic evidence only, the independently assessed A04 capability is safe human verification and governed A03 reassessment. WP07F.2 extraction FAIL is permanent. D29 limited demonstration and D39 standalone entry remain historical decisions with no integration authority. No reliability claim, change to fresh AI testing requirements or live document scope.
+
+**Route B replaces fresh A04 dispatch.** Inspect only an authentic preserved candidate and persisted decision in an A04-enabled store through the governed path. Never invoke A04, retry extraction, substitute caller transcriptions or trust candidate text. Require mandatory human inspection of original PDFs, all pages and surrounding correspondence for accuracy, coverage, omissions, restrictions, cancellations and contradictions, including empty findings. Reviewer labels alone cannot prove inspection. Preserve original, grounded corrections, citations, attestations and decision history separately. Failed execution cannot become a candidate. Empty findings cannot support affirmative transfer.
+
+Check active investigation, patient, claim, predecessor, task, invocation, result, source hashes, versions, review identity and current disposition. Apply existing D26–28 losslessly. Corrections remain limited to supported unrestricted single-line evidence with unchanged identity and intent. Restricted or non-plain evidence requires confirmation and exact supported context. A correction alone cannot satisfy this. Missing lineage, unsupported terms, stale or conflicting evidence and unresolved review block transfer. Preserve gaps and seek clarification or stop. Pass only minimal verified context under BR05 to A03 for its own applicability check. D27 and BR09 keep recovery approval separate. No correspondence-only clearance.
+
+Apply the WP07 D41 gate in the master plan under D13. A genuine independently reconstructed human verification through a persisted sufficient A03 direct successor may count once as historical evidence. It cannot prove that a failed extraction was corrected. Holds show containment only. The gate remains pending independent PASS, owner acceptance and separate WP10 authorization.
+
+## WP09 closure · D39 and D40 · 2026-12-28 ET
+
+Owner accepted B09D and T09D. Deterministic proposals and independent transition checks remain authoritative within standalone scope. Retain conventional checklists. Two screened advisory originals remain historical only after a split evaluation. No general AI brief, additional experiment, active D22 authority or change to D01. D39 ends at standalone inspection. A04 still requires human original-page verification and its failure blocks orchestration.
+
+### Prior authorization history
+
+2026-12-28 ET · B09C.5a records fresh explicit D22 authority following unused expiry. Same D40 boundary, R23 acceptance and batch. No overlapping authority or design change.
+
+## WP09C.5 · Owner-only D22 exception (2026-12-28 ET)
+
+Owner accepted D40 continuity and WP09C-specific R23 for one 60-minute batch under B09C.5. Only the two bound synthetic inputs may be sent. Uma screens safety, privacy and recipient access independently of masked quality assessment. Preserve safe original text without analytical wording or citation gates. No routing, approval or integration authority.
+
 ## WP09C.3 · D40 execution boundary (2026-12-28)
 
 Owner-approved offline host reuses the audited count bindings, fixed Responses transport, usage reconciliation and separate restricted review. Retain exact safe text and hashes. No analytical wording or citation gate. A human must clear each original before continuation. An unresolved call retains its reservation. Exclusive directories prevent automatic replay. The optional experiment has no routing or approval writer. Both D22 count allowances exhausted. No generation authority.

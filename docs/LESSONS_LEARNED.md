@@ -103,6 +103,14 @@ For a future Supervisor review, ask which evidence permits the next step and whi
 
 **WP09 offline · 2026-12-28.** Recomputing a decision with the same function can repeat the same mistake. In T09 we forced the producer to agree with an A05 task while a document hold was active. The independent transition checks still rejected it. Test a forbidden action with the producer deliberately agreeing, then verify the audit records the stop and no task was dispatched.
 
+### L16 · Ask what the analyst would check differently
+
+**WP09 closure · 2026-12-28 ET · [T09D](TEST_RESULTS.md), L14.** AI added value when it separated authorization dates from service scope and named fields to compare. When the checklist already identified payer history and the effective date as decisive, extra theories diluted the next step. Compare guidance with the best available checklist. Reward a more discriminating check and keep unresolved facts on hold. One win each cannot establish a general advantage.
+
+### L17 · Check what happens after a missing trace
+
+2026-12-28 · WP10C · T10D. Removing a terminal event prevented release but raised IndexError. Test that the failure is recorded, replay stays blocked and the operator can identify the missing evidence before recovery.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

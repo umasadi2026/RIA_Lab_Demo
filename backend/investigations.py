@@ -52,6 +52,14 @@ class InvestigationConflict(ValueError):
     """Duplicate investigation ID or active claim in this store."""
 
 
+class ActiveClaimConflict(InvestigationConflict):
+    """Inspection link captured under the same lock that suppressed creation."""
+
+    def __init__(self, investigation_id: UUID):
+        super().__init__("Active investigation for this claim")
+        self.investigation_id = investigation_id
+
+
 @dataclass(frozen=True)
 class Investigation:
     investigation_id: UUID
@@ -159,11 +167,19 @@ def _active(state: InvestigationState) -> bool:
 
 
 def _check_unique(db, key, state):
-    if _active(state) and db.execute(
-        "SELECT 1 FROM investigations WHERE claim_id=? AND active=1 AND investigation_id<>?",
+    if not _active(state):
+        return
+    rows = db.execute(
+        "SELECT * FROM investigations WHERE claim_id=? AND active=1 AND investigation_id<>?",
         (state.claim_id, key),
-    ).fetchone():
-        raise InvestigationConflict("Active investigation for this claim")
+    ).fetchmany(2)
+    if rows:
+        if len(rows) != 1:
+            raise StorageError("Ambiguous active investigation")
+        meta = _metadata(rows[0])
+        if not _active(_snapshot(db, meta, meta.current_version)):
+            raise StorageError("Inconsistent active investigation")
+        raise ActiveClaimConflict(meta.investigation_id)
 
 
 def _append(db, state):

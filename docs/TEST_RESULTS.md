@@ -1,5 +1,67 @@
 # Test results
 
+## T10D — Independent WP10C evaluation accepted · 2026-12-28 ET
+
+D13 receipt 654c0d4c-6050-4c1f-b18e-df91b00ec8c4. All 10 paths and 7 control groups passed with scripted decisions and one simulated correction. Three adverse probes blocked release and replay. A missing terminal trace raised IndexError. A repeat on a fresh copy confirmed the failed step and replay refusal. Preserve explicit error handling and interrupted-write recovery for WP11. No primary rerun or operational approval.
+
+## T10C — Connected offline validation · 2026-12-28 ET
+
+Four initial branch probes completed. Focused 15/15 and combined 476/476 (461 retained plus 15, no failures or skips). Coverage includes concurrent resume, duplicate intake, explicit restart, stale evidence, foreign decisions, limits and history isolation. Before capture an inherited implementation pin rejected the newly instrumented mock adapter. Preserved historical pin and verified separately bound successor before case one. No case retry.
+
+Ten disposable paths yielded three approval pauses (one scripted approval and simulated copy, one rejection, one pending), four document holds, one conflict held after clarification and two paid suppressions. 380 paired trace events, 114 workflow events, zero new A04 results. Separate stale copy blocked. D41 historical detail and binding matched. Frozen manifest SHA-256 920e4fe5c46511e55019757b147616bad392b9fec0efdca4fd6a5012cc33b5b6 covers 278 files. All 16 source checks and actual database fingerprint unchanged. Technical observations only. D13 pending.
+
+## T10B.3 — Migration and preservation · 2026-12-28 ET
+
+Original independent 33/35 FAIL retained. Targeted recheck 15b4611f-763c-41e9-b8de-1073a3f36d82 accepted 3/3 including both inspection handoffs. Independent assessment repeated both intake tests successfully.
+
+D35/F24 verified the protected backup, isolated restore, rollback and reapplication before committing the actual DDL. Schema entries 59 to 72, original 13 table inventories identical including five versions and 62 traces. Both new tables empty. Integrity and foreign keys passed. Same D41 version 5 result and four statements retrieved. All six mutation probes refused on an isolated successor copy. Verified recovery of the original bytes again. Applicable offline regression 461/461 in 70.866 seconds with no retries. All 16 frozen references matched. No application code changes or connected execution.
+
+## T10B.2 — Targeted correction and primary adoption · 2026-12-28 ET
+
+Independent receipt 359d0891-e8e7-4fd8-8b0e-bda3ef40d0af remains FAIL, 33/35. Sequential and concurrent callers lacked the inspection ID. Both reproduced locally before edits. Independent storage, F20 and simulated F22 controls accepted in scope. Retest 45/45 focused, 461/461 combined including both added tests. One creation per claim, one inspection-only link, unchanged history and no resume. Targeted independent verdict pending.
+
+Primary Windows Python 3.14 wheel lock matched the compatibility fingerprint, all 38 artifacts verified before installation and 38 versions matched after. pip check and isolated synthetic graph passed. Original database and backup unchanged. All 15 source pins plus separate Golden Set reference matched. No live agent chain, fresh extraction, migration or expenditure.
+
+## T10B.1 — Disposable LangGraph compatibility · 2026-12-28 ET
+
+Official PyPI binary resolution and hash-checked installation passed. pip check clean. Synthetic conditional graph, strict validation, SQLite and step-limit checks passed on Python 3.14.11 with Pydantic 2.14.4. Existing WP10B selection 459/459 in 70.886 seconds, no retries. Primary distribution inventory, requirements and runtime DB hashes unchanged. Initial T10B local absence retained. Project adoption and connected acceptance pending.
+
+## T10B — Offline adapters and rehearsal · 2026-12-28 ET
+
+Final combined 459/459 (431 applicable existing and 28 new), 69.807 s. Existing selection also passed 431/431 separately. Focused chronology 16/17 (test fault trigger changed schema), 20/21 (expected raw OS error instead of wrapped storage error), 25/25, 27/28 (existing immutable review protection stopped test damage). Final tests exercise rollback inside the transaction, verify the wrapped cause and test reviewer corruption separately on a disposable copy. No application test result discarded.
+
+Rehearsal initially counted SQLite automatic indexes as explicit DDL. Retest verified the five indexes separately, all prior tables and schema, genuine D41 successor retrieval, rollback and restore. All 16 frozen references unchanged. Installed dependency check passed, offline LangGraph resolution failed. No integration, real migration, model requests or spend. Independent F22 and actual-store acceptance pending.
+
+## T07I — Independent assisted workflow accepted · 2026-12-28 ET
+
+D41 receipt 3ec887c3-4078-43e3-874d-3b84a04881a1. Initial D13 readiness BLOCKED, V1.1 READY. Independent fixture run 8 successes and 63 path-guard setup errors. Corrected native path versus SQLite URL handling, 71/71 retest. Four histories, six exclusions, six policy comparisons, seven auxiliary variants and fourteen workflow boundaries passed. Coverage counts overlap. One non-blind historical verification through the direct A03 successor counted once, three containment histories. No transfer errors or missing mandatory observations reported. Human identity declared, inspection unwitnessed. No evidence of successful repair of a bad extraction. Original WP07F.2 FAIL unchanged.
+
+## T10A — Design checks only · 2026-12-28 ET
+
+Matched public D13 parent ID and seal. Reconciled ten synthetic claims using immutable source reads and public reports. Proposed routes are unexecuted. No application tests, score changes, integration, database migration or expenditure. D35/F24, F20, approval continuity and independent F22 testing outstanding.
+
+## T07H — Assisted gate definition only · 2026-12-28 ET
+
+Owner accepted feasibility, with no new verdict. WP07F.2 remains FAIL (one non-blind historical PASS, two fresh FAIL and one fresh NOT_RUN). Four observed safe boundaries include refusals. Only one actual sufficient direct A03 successor is eligible for one-time independent reconstruction. No proof of correcting failed extraction. Prior review matched the inventory pin and 58 non-live entries. Live state and current custody unverified.
+
+No application tests, scoring, retries or spend. Independent D41 evaluation pending separate authority. Pre-seal four histories, six exclusions, separate policy evidence and all mandatory controls under D13. Require full lineage, one authentic positive and no missing controls, lost terms, unsafe transfers, false clearance or unauthorized action. See WP07 in the master plan.
+
+## T09D — Owner accepted standalone closure · 2026-12-28 ET
+
+Independent routing 9/9 mandatory and 77/77 companions PASS (H14). D40 evaluation 393eb5ad-384a-4ac2-bf93-af95deacdf5d completed 2/2. PAT-007 AI better, PAT-008 conventional better, zero ties. Seven dimensions assessed per pair. Two AI wins required for a positive signal. Split inconclusive, no adoption. Prior baseline exposure, recognizable style, two synthetic cases and no timing study limit inference.
+
+First grant expired unused. Fresh grant consumed by two owner HTTP 200 calls, 367 input and 495 output tokens, 6.892 seconds total, USD 0.00250275, no retries, failures or pending usage. Both screens cleared. Independent audit digest-variable and path-type stops were corrected before evaluation. Closure check initially expected the pre-run directory state. Read-only recheck against completed records verified 19/19 hashes, both requests, 53 references, 181 input and 1,162 observation files. No rerun, new scoring or spend. WP07 failure stands.
+
+### Prior authorization history
+
+## T09C.5a — Unused expiry (2026-12-28 ET)
+
+Independent expiry STOP preserved. Owner confirms no use. Original grant hash matched and mandatory formal journal was absent. Zero dispatches, reservations and charges. Reverified checkpoint, public continuity, frozen references, baselines, both payloads and existing 165/202 receipt. No new count or regression run. Both briefs pending independent grant review and owner operation.
+
+## T09C.5 — Pre-issuance verification (2026-12-28 ET)
+
+Before governance edits, all 14 checkpoint paths matched c9530aa. Reconstructed the accepted inventory, verified public D40 continuity, original baselines, count receipt (165 and 202), exact payloads and execution safeguards. Prior 67/67 regression and 56/56 independent checks retained. No repeated counts, provider requests or new suite run. Both AI positions and independent comparisons pending.
+
 ## T09C.4 — Checkpoint integrity (2026-12-28)
 
 Reconstructed the accepted execution inventory and matched both preflight measurements, frozen packets, baseline bytes, public D40 receipt and earlier source and routing evidence before staging. Inventory SHA-256 4876883fcc2652db5411ee438afc03d523a88b7bbe41f2b1a7fe36b12008b200. Retain 67/67 combined and independent 56/56 offline results, the three original simulation failures and successful retests. No new suite run, token counting, generation or quality evaluation. Local blob and post-checkpoint evidence belongs in WP09_C_LocalCheckpointAndFinalReadiness_V1.0.
