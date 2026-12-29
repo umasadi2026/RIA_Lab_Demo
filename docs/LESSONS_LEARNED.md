@@ -119,6 +119,18 @@ For a future Supervisor review, ask which evidence permits the next step and whi
 
 2026-12-29 · WP12B · T12B. A missing demo store must never send a request to the default database. Withhold the disposable database, try all seven operations and verify that neither a replacement nor a fallback store appears. Test listing as well as writes. Reopen a valid store in a separate server process to prove persistence independently. For concurrent mutations retain both HTTP responses and durable effect counts. A losing request should explain the conflict, even when the database prevents duplicate work.
 
+### L20 · A clean demonstration needs a new session
+
+A browser can keep a valid-looking approval open after a reset. Bind every write to the selected session, including a new investigation that has no investigation ID yet. Test a process exit just before selection and reopen after publication. Check both the selected store and the earlier history. A successful HTTP response alone cannot establish either property. (T13B, 2026-12-29)
+
+### L21 · Restore the worklist when the rows are ready
+
+WP13D (2026-12-29, T13D) exposed two different return-navigation problems. Refresh lost the filter and an earlier scroll attempt could run before the refreshed table was ready. Keep the filter and position within the current tab and session, restore on table layout and discard both on reset. Exercise refresh, a delayed response and an actual scrolled viewport.
+
+### L22 · Check PDF content and display separately
+
+WP13E (2026-12-29, T13E) matched preview and download bytes but headless viewer captures were blank. Headed Chrome showed both original and simulated pages. Verify the bytes and text, then inspect the native viewer when screenshots are ambiguous. Retain the capture limitation alongside the successful check.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

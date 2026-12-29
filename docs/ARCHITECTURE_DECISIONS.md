@@ -1,5 +1,21 @@
 # Architecture decisions
 
+## WP13F · Accepted local boundary · 2026-12-29 ET
+
+Uma accepted WP13D/E after WP13B/C. The four-screen client uses nine operations on one local synthetic worker. Keep D42 session isolation and readback after uncertain writes. F11, F13 and F22 close under H22–H24. Only an explicitly resumed, approved simulation supplies comparison and PDF. No submission or recovery credit.
+
+The map uses the first non-running specialist event for the target agent. This held for single-pass dispatch. Before any repeated specialist or reassessment path, bind by task and invocation and revalidate attribution. Missing reviewer notes and some proposal details remain unavailable after recording. D13, D25, D35/F24 and D41 stand. Original A04 extraction FAIL remains. A document view never verifies evidence.
+
+## WP13D · Browser client for the accepted nine operations · 2026-12-29 ET
+
+Uma accepted WP13B and WP13C and authorized the four-screen frontend. Keep D42 and the existing application unchanged. The local launcher mounts the static build alongside the API on one loopback worker in a new disposable directory. Calls use the selected session and server permissions. Reload after uncertain delivery and discard obsolete selections. Human review and resume remain separate. Only a committed simulation can produce a local PDF. Preview and download share one browser object URL. Reviewer notes are unavailable on readback. Viewing a PDF never satisfies D41. D13, D25, D35/F24, the historical A04 FAIL and single-worker limits remain.
+
+## D42 · WP13B isolated demonstration reset · 2026-12-29 ET
+
+Uma approved a session switch for one local worker. Preserve the original demo as the initial session. Confirm the current session and exclude competing writes before creating a server-named empty store. Validate the existing schema, SQLite integrity, empty history and original roster. Only a published selection receipt activates the new session. Keep interrupted attempts, previous stores and failures. After a switch require the current session header for every investigation, review and resume. Reload after uncertain responses. No automatic retries or operational fallback.
+
+Read original PDFs only for the matching investigation and linked frozen evidence. Viewing never verifies a document. D41 and the original A04 extraction FAIL remain. Separately identify historical proposals, recorded decisions and persisted simulated copies. Keep missing measurements unavailable. D25 and D35/F24 stand. R16 still applies to privileged filesystem changes.
+
 ## WP12D · Local API accepted · 2026-12-29 ET
 
 Uma accepted seven operations for one local worker and one isolated synthetic demo store after T12C and Project Lead review. F12 closes within H21. F11 API accepted. Keep review separate from explicit resume. The in-process lock limits overlap across decision requests. The original unexpected 503 remains unexplained. Reassess on recurrence or any change to the worker model. No authenticated identity, multi-worker guarantee or production acceptance. D41 and the original A04 extraction FAIL stand.

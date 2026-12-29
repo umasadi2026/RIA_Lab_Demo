@@ -1,6 +1,18 @@
 # Master implementation plan
 
-## Current gate · 2026-12-29 ET · WP12 accepted
+## Current gate · 2026-12-29 ET · WP13 accepted
+
+Uma accepted WP13D and independent WP13E after WP13B/C. WP13F closes the local synthetic workbench only (B13F, T13E, H22–H24). RIA-01 checkpoint verification follows. WP14, publication and any scope expansion require separate approval.
+
+## Earlier gate · 2026-12-29 ET · WP13D local frontend
+
+Uma accepted the WP13B workbench API and independent WP13C PASS. Deliver the four shared screens against the existing nine operations with disposable data. RIA-01 reviews WP13D before any authorization of independent WP13E. WP13F closure, checkpoint and later packages remain separate. F11 UI, F13 and F22 remain open.
+
+## Earlier gate · 2026-12-29 ET · WP13B backend only
+
+Uma approved the four-screen workbench API preparation and Reset Demo (D42). Four enhanced reads, linked original PDF retrieval and a confirmed session switch support repeatable local demonstrations. Retain the three existing write operations with session isolation. Require independent WP13C verification and owner acceptance. F11 UI, F13 browser work and F22 simulated preview and download still require separate authority.
+
+## Earlier gate · 2026-12-29 ET · WP12 accepted
 
 Uma accepted the local synthetic single-worker API after T12C and Project Lead review (B12D). F12 closed within H21. F11 API accepted. F11 UI, F13 and F22 workbench obligations remain separately gated. No WP13 authority.
 
@@ -465,6 +477,8 @@ Expose a minimal API. The React application uses only this boundary. There are n
 **Exit gate** API request/response contracts, errors and supported status transitions independently tested before connecting React.
 
 ## WP13 Revenue Intelligence Workbench
+
+**Accepted scope · 2026-12-29 ET.** Four screens on one loopback worker, nine operations, saved single-pass history, original evidence viewing, human decisions and explicit resume, D42 reset and approved simulation preview/download. F11, F13 and F22 closed in this scope. No live stream, fresh document extraction, production operation or submission.
 
 **Requires** WP12.
 

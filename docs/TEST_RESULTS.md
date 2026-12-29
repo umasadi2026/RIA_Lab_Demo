@@ -1,5 +1,27 @@
 # Test results
 
+## T13E / T13F — Independent browser PASS and owner acceptance · 2026-12-29 ET
+
+Uma accepted independent result b18ad01d-9b0e-4b32-8a13-6536e48c9009 after RIA-01 review. Separate evidence sets overlap. Backend 517 unique passing methods (533 executions), independent API 6/6, frontend implementation 9/9 and independent browser 8/8. Zero final failures or pending groups. WP13F reused matching evidence without rerunning it.
+
+Desktop and laptop Chrome verified seven filters and the mixed ten-claim queue. Sixty trace references and 24 specialist pairs matched. A truncated activity read supplied no invented terminal event. Single-pass attribution only. Four stale Review/Resume attempts returned 409. Rejection, clarification and document holds persisted. Three separate stores each retained one simulation. One approved difference across twelve fields, matching preview and download, unchanged payments. Blank headless PDF captures prompted separate headed Chrome verification of original and simulated pages. Restricted listing succeeded with permitted read-only inspection. No independent product failure or retry. Preserve earlier T13B/D failures and retests and the unresolved T12B competing 503.
+
+WP13D manifest SHA-256 52cce15265b041d2a487f549c0c7160823ac29812628faed3041e5d24a4d20cc. WP13E public evaluation SHA-256 ce01c8d39527ec45e4789e2dbed498a3cc62d3185316cd0cb2931fa590aa92ab. Local synthetic single worker only.
+
+## T13C / T13D — Backend acceptance and frontend validation · 2026-12-29 ET
+
+Uma accepted the WP13C independent 6/6 PASS under receipt 95f1a735-e00a-4f61-afcc-366665992a94. The earlier 517 distinct backend methods were retained, not rerun. All 1,485 evidence entries, five implementation files, 16 source pins and three original demo files matched before and after.
+
+WP13D initially compiled the early walkthrough. Later TypeScript rejected an unknown React child. Added an explicit presence check. Browser runs 1–2 stopped on composite-text selectors. Run 3 exposed a filter lost after refresh. Run 4 passed that fix then stopped on the waiting-state selector. Run 5 exposed a scroll restoration race after five passing groups. Restored tab filters and applied scroll after list layout. Run 6 passed 8/8. Final run 7 passed 9/9 including delayed response isolation. Build and strict type checks passed. No failed final checks.
+
+Chrome at 1440×900 and 1280×720 across the journey. Final first session had four decisions and one simulated copy. The original and download checks matched, stale tab returned 409, two lost replies triggered fresh reads, and a controlled 503 recovered. Read-only sandbox directory inspection was denied, then authorized read-only checks passed on all four disposable stores. No model calls. RIA-01 review and subsequent WP13E authority pending.
+
+## T13B — Workbench API and reset · 2026-12-29 ET
+
+An aggregate source query was denied. Used allowed row reads to reconcile all ten claims. Compatibility 16/16. Initial focused 7/8 with one test path error after PDF retrieval. Compared against physical frozen PDFs and retested 8/8. Combined offline regression passed 533 executions in 156.541 s, covering 517 distinct methods (509 prior plus eight new). Importing the previous test class exposed 16 WP12 methods twice to discovery. Changed only the test import and helper references. Final 31-module discovery matched exactly the 517 unique passing names. The affected module passed 8/8 again in 15.911 s. No other suite rerun or pending offline failures.
+
+Nine contracts covered. Competing starts returned 200/200, review and resume each 200/409. Durable totals progressed from one investigation to one decision to one simulation. Reset lost contention with all three writes and a competing reset (409). A pre-publication process exit and a validation 503 retained the prior case. Fresh-process recovery matched the new case. All 14 final stores passed SQLite checks. Original demo, operational fingerprint and 16 source pins unchanged. WP12 unexpected 503 remains unexplained. D13 evaluation pending. WP13B manifest SHA-256 0ec1e5ce1c46fc6033ee12d114c977137ffb70de01d0fe504603fbb6a4ae34dc.
+
 ## T12C / T12D — Independent PASS and formal acceptance · 2026-12-29 ET
 
 Receipt 8ce8be5e-b40b-4b72-bad2-c534f5ab23a6. Independent 14/14 groups and seven operations passed. Retained 509/509 includes 493 prior and 16 focused methods. Uma accepted after Project Lead review. T12D verified eight public hashes, four build files, all 1,385 evidence entries and 45 installed pins without rerunning tests.

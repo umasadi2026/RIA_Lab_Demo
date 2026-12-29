@@ -1,5 +1,17 @@
 # Build progress
 
+## B13F — WP13 formally accepted · 2026-12-29 ET
+
+Uma accepted WP13D and WP13E after the RIA-01 review, following earlier WP13B/C acceptance. T13E records independent result b18ad01d-9b0e-4b32-8a13-6536e48c9009. F11 local human review and explicit resume, F13 synthetic workbench and F22 approved simulation preview/download closed under H22–H24. One local checkpoint authorized for RIA-01 verification. No publication or WP14 authority.
+
+## B13D — Local workbench · 2026-12-29 ET
+
+Uma accepted WP13B and WP13C (independent 6/6 PASS) and authorized WP13D. Four React screens use all nine accepted operations on a disposable loopback worker. T13D exercised original documents, historical routing, version-bound decisions, separate resume, simulation PDF, holds, session switches and recovery. RIA-01 review pending. No WP13E evaluation, UI acceptance, checkpoint or publication.
+
+## B13B — Workbench API and Reset Demo · 2026-12-29 ET
+
+Uma authorized backend preparation from main 49f34c3. Four enhanced reads, case-bound PDF viewing and D42 session reset join the three session-guarded writes. Disposable tests showed three approval pauses, four document holds, one clarification and two paid suppressions. A saved simulation remains separate from the original claim. Prior stores and approval history stay outside the fresh session. See T13B. Independent WP13C verification and owner acceptance pending. No frontend, deployment, live actions or Git checkpoint.
+
 ## B12D — WP12 formally accepted · 2026-12-29 ET
 
 Uma accepted T12C and the Project Lead recommendation for the local single-worker synthetic API. Local Git checkpoint authorized. F12 closed within H21 and F11 API accepted. F11 UI, F13 and F22 simulated preview/download remain open. No deployment, publication or WP13 authority.

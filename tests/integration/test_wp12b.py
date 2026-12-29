@@ -62,6 +62,7 @@ class Workbench(unittest.TestCase):
     def test_routes_and_candidates(self):
         spec = self.request("/openapi.json")
         self.assertEqual({(p, tuple(v)) for p, v in spec["paths"].items()}, {
+            ("/cases/{id}/documents/{document_id}", ("get",)), ("/demo/reset", ("post",)),
             ("/cases", ("get",)), ("/cases/{id}", ("get",)),
             *(("/cases/{id}/"+p, ("get",)) for p in ("activity", "evidence")),
             *(("/cases/{id}/"+p, ("post",)) for p in ("investigate", "review", "resume"))})
