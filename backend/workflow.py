@@ -138,28 +138,132 @@ def _dispatch(run):
     return dict(version=v+1, route="propose")
 
 
-def _pending(iid, v):
+def _details(db, meta, ends):
+    """Read existing results only. A shared snapshot cannot replace a lost detail."""
+    iid = meta.investigation_id
+    a05_runtime._pins()
+    a05_runtime._schema(db)
+    ops.require({"A02", "A03", "decision/1", "decision/2", "decision/3"} <= ends.keys(),
+                "missing specialist or supervisor receipt")
+    version, payload = ends["A02"]
+    claim = ops.A02Result.model_validate_json(payload)
+    ops._check_claim(db, iid, claim, version)
+    v, link = ends["A03"]
+    auth = a03_runtime.get_result(iid, version=v, invocation_id=UUID(link["invocation"]),
+                                  result_id=UUID(link["result"]), historical=True)
+    ops.require(v == version + 1 and not auth.review_binding
+                and states._snapshot(db, meta, v) == a03_runtime._successor(
+                    states._snapshot(db, meta, version), auth), "unexpected A03 lineage")
+    events = traceability.timeline(iid, meta.run_id)
+    if "A05" in ends and (not events or events[-1].agent_id != "A05"
+                         or events[-1].output_ref != ends["A05"][1]["result"]):
+        raise ops.MissingTerminalTrace("missing or displaced A05 terminal trace")
+    starts = [e.attempt_id for e in events if e.status == "running"]
+    terminals = [e.attempt_id for e in events if e.status != "running"]
+    ops.require(len(starts) == len(set(starts)) and sorted(starts) == sorted(terminals),
+                "unpaired execution trace")
+    for step, (_, receipt) in ends.items():
+        if step.startswith("decision/"):
+            attempt = UUID(receipt["attempt"])
+            pair = [e for e in events if e.attempt_id == attempt and e.agent_id == "A01"]
+            ops.require(len(pair) == 2 and pair[-1].status == "succeeded", "missing A01 trace")
+            folder = _root() / str(attempt)
+            source = folder / str(UUID(pair[0].input_ref))
+            output = folder / str(UUID(pair[-1].output_ref))
+            ops.require(all(path.is_file() and path.resolve(strict=True) == path and path.stat().st_nlink == 1
+                            for path in (source, output, folder / "output.sha256")),
+                        "missing supervisor artifact")
+            raw = output.read_bytes()
+            ops.require(sha256(source.read_bytes()).hexdigest() == receipt["binding"]
+                        and sha256(raw).hexdigest() == (folder / "output.sha256").read_text(encoding="ascii")
+                        and json.loads(raw) == receipt["decision"],
+                        "unverified supervisor receipt")
+    return claim, auth
+
+
+def _checkpoint(iid, v=None, *, inspect=False):
+    try:
+        return _read_checkpoint(iid, v, inspect)
+    except ops.Hold:
+        raise
+    except (OSError, LookupError, ValueError, RuntimeError, TypeError) as exc:
+        raise ops.Hold("unverified checkpoint: " + type(exc).__name__) from exc
+
+
+def _read_checkpoint(iid, v, inspect):
     with states._transaction() as db:
         key = states._key(iid)
         meta = states._get(db, key)
         starts, ends, _ = ops._journal(db, key)
+        ops.require(starts.keys() == ends.keys(), "interrupted: " + ",".join(sorted(starts.keys() ^ ends.keys())))
+        terminal = {"mock", "resolution"} & ends.keys()
+        if inspect:
+            v = meta.current_version
         ops.require(meta.active and meta.current_version == states._positive(v)
-                    and starts.keys() == ends.keys() and not {"mock", "resolution"} & ends.keys(),
-                    "stale or finished")
+                    and (inspect or not terminal), "stale or finished")
         stage = "review" if "review" in ends else "clarification"
         ops.require(stage in ends and ends[stage][0] == v, "no current pause")
         pin = ends[stage][1]
         req = reviews._request(db, UUID(pin["request"]))
-        ops.require(req.investigation_id == iid and reviews._latest(db, req))
-        reviews._target(db, req)
+        ops.require(req.investigation_id == iid and reviews._latest(db, req), "foreign or superseded request")
+        state = reviews._target(db, req)
+        claim, auth = _details(db, meta, ends)
+        human = ends.get("human")
+        row = db.execute("SELECT decision_id FROM review_decisions WHERE request_id=?",
+                         (str(req.request_id),)).fetchone()
+        ops.require(row == ((human[1]["decision"],) if human else None), "unbound review decision")
+        record = reviews._decision(db, UUID(row[0])) if row else None
+        if record:
+            ops.require(record.reviewer_role == "analyst" and record.request == req
+                        and human[0] == v and ops.digest(record.model_dump(mode="json")) == human[1]["record"],
+                        "unverified decision")
         if stage == "clarification":
-            ops.require(pin["target"] == ops.digest(req.model_dump(mode="json")))
-        return req, pin, ends.get("human")
+            ops.require("A05" not in ends and pin["target"] == ops.digest(req.model_dump(mode="json")))
+        else:
+            ops.require("A05" in ends and ends["A05"][1]["result"] == pin["result"])
+        if not inspect:
+            return req, pin, human
+        assessment = None
+        if stage == "review":
+            _, assessment, checksum = mock._inspect(db, iid, UUID(pin["result"]), False)
+            ops.require(pin["target"] == mock._target(req, assessment, checksum)
+                        and req.trace_event_id == assessment.terminal_event_id)
+        status = "decision_recorded" if record else "awaiting_review"
+        outcome = None
+        if terminal:
+            ops.require(len(terminal) == 1 and record, "ambiguous outcome")
+            step, = terminal
+            version, outcome = ends[step]
+            ops.require(version == v and outcome["decision"] == row[0])
+            if step == "mock":
+                ops.require(assessment and record.decision.decision == "approve"
+                            and outcome["simulation_only"] and outcome["target"] == pin["target"]
+                            and outcome["result"] == pin["result"]
+                            and outcome["difference"] == assessment.result.correction.model_dump(mode="json"))
+                status = "simulated_only"
+            else:
+                status = "rejected" if record.decision.decision == "reject" else "clarification_held"
+                ops.require(record.decision.decision != "approve" and outcome["status"] == status)
+        return dict(status=status, state=state, claim=claim, authorization=auth, assessment=assessment,
+                    request=req, target=pin.get("target") if assessment else None,
+                    decision=record, outcome=outcome)
+
+
+def recover(investigation_id: UUID):
+    """Inspection only. Never infer a missing commit or confer permission to resume."""
+    _root()
+    try:
+        return _checkpoint(investigation_id, inspect=True)
+    except ops.Hold as exc:
+        return dict(status="held", reason=str(exc))
+    except Exception as exc:
+        return dict(status="held", reason="unverified checkpoint: " + type(exc).__name__)
 
 
 def _review(decision, role, target):
     iid, v = decision.investigation_id, decision.investigation_version
-    req, pin, prior = _pending(iid, v)
+    ops.require(role == "analyst", "unauthorized reviewer role")
+    req, pin, prior = _checkpoint(iid, v)
     ops.require(not prior and decision.request_id == req.request_id
                 and reviews._versions(decision) == reviews._versions(req)
                 and req.review_type == decision.review_type)
@@ -178,7 +282,7 @@ def _review(decision, role, target):
 
 def _resume(run):
     iid, v, did = run["iid"], run["version"], run["decision"]
-    req, _, human = _pending(iid, v)
+    req, _, human = _checkpoint(iid, v)
     ops.require(human and human[0] == v and human[1]["decision"] == str(did), "no bound decision")
     record = reviews.get_decision(did)
     ops.require(record.request == req and record.decision.decision_id == did

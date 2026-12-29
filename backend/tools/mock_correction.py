@@ -4,7 +4,7 @@ from uuid import UUID
 
 from backend import investigations as states, reviews
 from backend.agents import a01, a05_runtime as retained
-from backend.orchestration import digest, isolated, operation, projection, require
+from backend.orchestration import MissingTerminalTrace, digest, isolated, operation, projection, require
 from backend.tools.claims import Claim, get_claim
 from backend.tools.supervisor import ApprovalTarget
 
@@ -27,16 +27,17 @@ def _inspect(db, iid, result_id, current):
     require(row, "missing assessment")
     detail = retained._RetainedAssessment.model_validate_json(row[-2])
     require(row == retained._row(detail))
-    retained._inspect(db, detail, current)
     r = detail.result
     meta = states._get(db, str(iid))
+    # Check the required terminal before the retained reader indexes the event sequence.
+    events = retained._events(db, meta)
+    if not events or events[-1].event_id != detail.terminal_event_id:
+        raise MissingTerminalTrace("missing or displaced A05 terminal trace")
+    retained._inspect(db, detail, current)
     require(meta.active and meta.current_version == detail.saved_version
             and r.disposition == "supported" and r.policy_id == "POL-001"
             and r.correction and r.correction.claim_id == meta.claim_id
             and r.simulation_only and r.human_approval_required and not r.execution_authorized)
-    events = retained._events(db, meta)
-    # No new specialist trace is permitted in the approval interval.
-    require(events[-1].event_id == detail.terminal_event_id)
     require(not db.execute("SELECT 1 FROM document_requests WHERE investigation_id=?",
                            (str(iid),)).fetchone())
     state = states._snapshot(db, meta, meta.current_version)
@@ -77,6 +78,7 @@ def request_correction(iid, version, result_id):
 def record_review(decision, target, *, reviewer_role):
     """The operator confirms the displayed target. A generic approval alone is insufficient."""
     iid = decision.investigation_id
+    require(reviewer_role == "analyst", "unauthorized reviewer role")
     with operation(iid, decision.investigation_version, "human") as (finish, ends, _):
         require("review" in ends, "no pinned review")
         _, pinned = ends["review"]
@@ -106,7 +108,8 @@ def prepare_mock_corrected_claim(iid, version, decision_id):
             state, detail, checksum = _inspect(db, iid, rid, False)
             record = reviews._decision(db, decision_id)
             req, d = record.request, record.decision
-            require(reviews._target(db, req) == state and reviews._latest(db, req)
+            require(record.reviewer_role == "analyst"
+                    and reviews._target(db, req) == state and reviews._latest(db, req)
                     and d.decision_id == decision_id and d.request_id == req.request_id
                     and d.review_type == req.review_type == "recovery_approval"
                     and d.decision == "approve" and reviews._versions(d) == reviews._versions(state)

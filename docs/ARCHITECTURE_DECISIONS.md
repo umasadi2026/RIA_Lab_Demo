@@ -1,5 +1,15 @@
 # Architecture decisions
 
+## WP11D · Scoped acceptance under D25 · 2026-12-29 ET
+
+Uma accepted the existing isolated backend after T11C and Project Lead review. F09/F10 close within one shared store and F20 for available retained evidence only. F11/F22 backend accepted. Preserve D35/F24, D41 and the permanent original A04 extraction FAIL. Uncertain work can require intervention. Local labels do not authenticate reviewers. No expansion to operational use, live models or later layers.
+
+## WP11B · D25 recovery within the existing SQLite boundary · 2026-12-29 ET
+
+Owner authorized isolated resilience work following B10D. A restart inspects an existing WP10 evaluation store without initialization or execution. Match the operation journal to snapshots, specialist findings, trace pairs, Supervisor artifacts and the latest review. A committed simulation remains inspection-only even after response loss. A partial commit, mismatched receipt or failed step requires intervention. Never manufacture a terminal event or replay a step to fill a gap. Only explicit resume revalidates a current decision for action. The synthetic analyst role check is local and does not authenticate a person.
+
+Reuse D35/F24 storage as accepted. No schema change, recovery engine, additional retry or operational permission. D13 independent acceptance remains separate. D41 document holds and the original extraction FAIL remain in force.
+
 ## D35/F24 storage accepted and WP10C scope · 2026-12-28 ET
 
 Owner accepted the additive migration and authorized only offline connected testing in disposable stores. B10C implements the accepted sequential LangGraph design over WP04 state and durable workflow events. A01 proposes, runtime rechecks and dispatches. A05 approval routing uses the deterministic A01 decision with a journal binding to preserve the current assessment receipt. Review and resume are separate. Terminal simulation, rejection and clarification outcomes remain in the journal without rewriting the specialist snapshot. D41 inspection requires a pinned historical copy and cannot transfer verification to a fresh case. Original extraction FAIL stands. No operational runtime authority or change to D13, D30, D39–41 or WP11 requirements.

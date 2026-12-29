@@ -1,5 +1,17 @@
 # Test results
 
+## T11C / T11D — Independent PASS and owner acceptance · 2026-12-29 ET
+
+Receipt c24d1379-cd62-4f0f-bd97-c26b515cfb0b. Independent technical evaluation passed 13/13 groups with zero failed or pending. All 14 recovery observations matched, all 14 repeat resumes refused and three adverse probes prevented action. One simulated copy persisted. Seven interruptions and two failed operations remain visible. The injected tool exception propagated after recording. Retain safe error handling under F12. The evaluator corrected a governance lookup path and verified original pins.
+
+Uma accepted following Project Lead review. Reverified five public receipt hashes, four build files, 870 evidence files and 493 distinct passing methods including 17 focused tests. Reused results without rerun. T11B failures and retests remain below.
+
+## T11B — Offline recovery · 2026-12-29 ET
+
+Pre-change terminal omission reproduced IndexError, empty reader ValueError and observer role recording. Duplicate decision on one request already refused. Smoke 15/15, interim focused 16/16, expanded focused 17/17. First combined 493 methods reported eight subtest errors in one WP10B unsupported-history method. Moving the disposition guard ahead of retained inspection changed CaptureError to Hold. Restored error precedence after the terminal check without changing the test.
+
+Final focused 17/17 in 49.388 s. Combined 493/493 in 136.105 s including all 476 accepted names. Seven interrupted writes or incomplete operations remained held. One committed simulation survived lost reply without duplication. Rejection, clarification, supersession, missing evidence, role, offline transport and budget controls passed. Missing terminal now records MissingTerminalTrace. All 17 final stores passed SQLite integrity and foreign-key checks. All 16 source checks, WP10 handoff and operational file hash unchanged. Manifest SHA-256 cdacece798bb219f88c4dfb6c1efe670712d72fb60279d2798105f08a2e0440d. D13 review pending. No live validation.
+
 ## T10D — Independent WP10C evaluation accepted · 2026-12-28 ET
 
 D13 receipt 654c0d4c-6050-4c1f-b18e-df91b00ec8c4. All 10 paths and 7 control groups passed with scripted decisions and one simulated correction. Three adverse probes blocked release and replay. A missing terminal trace raised IndexError. A repeat on a fresh copy confirmed the failed step and replay refusal. Preserve explicit error handling and interrupted-write recovery for WP11. No primary rerun or operational approval.

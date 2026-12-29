@@ -111,6 +111,10 @@ For a future Supervisor review, ask which evidence permits the next step and whi
 
 2026-12-28 · WP10C · T10D. Removing a terminal event prevented release but raised IndexError. Test that the failure is recorded, replay stays blocked and the operator can identify the missing evidence before recovery.
 
+### L18 · Test a lost reply separately from a lost write
+
+2026-12-29 · WP11B · T11B. The caller saw no answer in both interruptions. Before commit the copy was absent and the start remained unresolved. After commit the copy was already present. Check durable evidence before deciding what happened. Return the saved outcome for inspection and block replay in either case.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

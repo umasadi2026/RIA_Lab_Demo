@@ -48,6 +48,10 @@ class Hold(ValueError):
     """No authority to proceed."""
 
 
+class MissingTerminalTrace(Hold):
+    """The persisted assessment has no matching final audit event."""
+
+
 def require(ok, reason="invalid lineage"):
     if not ok:
         raise Hold(reason)
@@ -89,7 +93,9 @@ def _journal(db, key):
     spent = 0
     for row in db.execute("SELECT * FROM workflow_events WHERE investigation_id=?", (key,)):
         _, step, phase, version, _, elapsed, payload, seal = row
-        require(seal == digest(row[:-1]) and phase != "failed", "failed or damaged workflow")
+        require(seal == digest(row[:-1]), "damaged workflow")
+        if phase == "failed":
+            raise Hold(f"failed or damaged workflow: {step} ({json.loads(payload)['error']})")
         spent += elapsed
         (starts if phase == "start" else ends)[step] = (version, json.loads(payload))
     require(spent < LIMIT_NS, "active time exhausted")

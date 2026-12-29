@@ -1,5 +1,13 @@
 # Build progress
 
+## B11D — WP11 formally accepted · 2026-12-29 ET
+
+Uma accepted the isolated synthetic backend after the independent T11C PASS and Project Lead review. Local checkpoint authorized. Same-store duplicate controls, partial execution handling and recovery of retained details accepted (H18–20). Backend review and simulated preparation accepted. F11 API/UI and F22 simulated preview/download remain open. No operational release or WP12 authority.
+
+## B11B — Isolated backend recovery · 2026-12-29 ET
+
+Owner authorized consolidated WP11B at main c6a3aaa. Reused the existing graph, journal, snapshots and review guards. Added read-only recovery diagnostics, exact detail and trace checks, explicit missing terminal handling and analyst role enforcement. Disconnected callers can inspect the committed simulated result. Interrupted or ambiguous work stays held. Scripted reviews only. No actual database execution, A04 extraction or external calls. T11B tracks regression and retest evidence. Independent review and owner acceptance remain pending. No WP12 authority.
+
 ## B10D — WP10 accepted · 2026-12-28 ET
 
 Owner accepted independent evaluation T10D for isolated synthetic orchestration. F07 and F08 closed within this scope. Preserve D41 and the extraction FAIL. Resume with owner authorization for WP11 before implementation. No operational dispatch.

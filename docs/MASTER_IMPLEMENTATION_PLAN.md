@@ -1,6 +1,14 @@
 # Master implementation plan
 
-## Current gate · 2026-12-28 ET · WP10 accepted
+## Current gate · 2026-12-29 ET · WP11 accepted
+
+Uma accepted the isolated synthetic backend after T11C and Project Lead review (B11D). F09/F10/F20 closed within demonstrated limits. F11 and F22 backend accepted. WP12 API controls and WP13 workbench obligations remain separately gated.
+
+## Earlier gate · 2026-12-29 ET · WP11B offline validation
+
+Owner authorized isolated backend recovery and validation under D25. D13 review and owner acceptance remain separate. No WP12 authorization.
+
+## Earlier gate · 2026-12-28 ET · WP10 accepted
 
 B10D and T10D close isolated orchestration. WP11 requires separate owner authorization. Preserve F09–11, F20, F22 and D41.
 
@@ -385,7 +393,7 @@ Run the full independent acceptance matrix in the approved plan with evaluator-h
 
 ## WP10 Multi agent orchestration
 
-**WP10C · offline implementation complete, acceptance pending.** Entry prerequisites met for this bounded demonstration. Preserve D41 holds and carry restart and resilience checks to WP11.
+**WP10C · offline implementation complete, owner accepted under T10D.** Entry prerequisites met for this bounded demonstration. Preserve D41 holds and carry restart and resilience checks to WP11.
 
 **WP10A · design and preparation only.** All five scoped qualifications reconciled. B10A sequence accepted. Isolated implementation was followed by separate authority for the B10B.3 migration only. First qualify storage, durable handoffs, bounded runtime controls and independently tested F22 in isolation. Review the change plan before actual application. Only after storage acceptance and separate authority connect the roles and validate ten claim paths offline. Preserve D41 history in place. Never assign its review to another run or replay a completed reassessment. No new experiment.
 
@@ -405,6 +413,8 @@ After all five independently tested components pass their gates, connect them us
 **Exit gate** Integrated routes reflect actual evidence and permitted transitions. No UI or pre-scripted success results needed.
 
 ## WP11 Resilience persistence and governance
+
+**Exit gate met for the isolated synthetic backend on 2026-12-29 ET (B11D).** No broader resilience or authentication claim.
 
 Under D35/F24, verify restart and resilience of the WP10 A05 storage change, including recovery, partial execution and duplicate prevention. Preserve F10 and F20.
 
