@@ -5,6 +5,7 @@ from time import monotonic_ns
 from uuid import UUID, uuid4
 
 from backend import document_reviews as reviews, investigations as states, traceability as trace
+from backend.traceability import store as trace_store
 from backend.agents.a03 import investigate_authorization
 from backend.contracts.a02 import A02Result
 from backend.contracts.a03 import A03Result, A03Task, ReviewBinding
@@ -62,25 +63,33 @@ def initialize() -> None:
 def get_result(investigation_id: UUID, *, version: int, invocation_id: UUID,
                result_id: UUID, historical: bool = False) -> A03Result:
     """Assessment detail only. Governed consumers must use a04_runtime.get_review_binding."""
+    with states._transaction(operation="a03_detail") as db:
+        return _get_result(db, investigation_id, version=version, invocation_id=invocation_id,
+                           result_id=result_id, historical=historical)
+
+
+def _get_result(db, investigation_id, *, version, invocation_id, result_id, historical):
     key = states._key(investigation_id)
-    with states._transaction() as db:
-        meta = states._get(db, key)
-        if historical is not True and version != meta.current_version:
-            raise states.VersionConflict("Stale A03 reference")
-        row = db.execute("""SELECT payload FROM a03_results WHERE investigation_id=?
-                          AND version=? AND invocation_id=? AND result_id=?""",
-                         (key, states._positive(version), states._key(invocation_id),
-                          states._key(result_id))).fetchone()
-        if not row:
-            raise states.NotFound("No matching A03 result")
-        state = states._snapshot(db, meta, version)
-        result = A03Result.model_validate_json(row[0])
-        if (result.investigation_id != investigation_id or result.claim_id != meta.claim_id
-                or result.investigation_version + 1 != version or result.invocation_id != invocation_id
-                or state.task_ids[-1:] != (result.task_id,) or result.status != "succeeded"
-                or not set(result.evidence) <= set(state.evidence)):
-            raise states.StorageError("Inconsistent A03 detail")
-    end = trace.timeline(investigation_id, meta.run_id, invocation_id=invocation_id)[-1]
+    meta = states._get(db, key)
+    if historical is not True and version != meta.current_version:
+        raise states.VersionConflict("Stale A03 reference")
+    row = db.execute("""SELECT payload FROM a03_results WHERE investigation_id=?
+                      AND version=? AND invocation_id=? AND result_id=?""",
+                     (key, states._positive(version), states._key(invocation_id),
+                      states._key(result_id))).fetchone()
+    if not row:
+        raise states.NotFound("No matching A03 result")
+    state = states._snapshot(db, meta, version)
+    result = A03Result.model_validate_json(row[0])
+    if (result.investigation_id != investigation_id or result.claim_id != meta.claim_id
+            or result.investigation_version + 1 != version or result.invocation_id != invocation_id
+            or state.task_ids[-1:] != (result.task_id,) or result.status != "succeeded"
+            or not set(result.evidence) <= set(state.evidence)):
+        raise states.StorageError("Inconsistent A03 detail")
+    events = trace_store._timeline(db, investigation_id, meta.run_id, invocation_id=invocation_id)
+    if not events:
+        raise IncompleteTrace(invocation_id, version, result_id)
+    end = events[-1]
     if (end.status != "succeeded" or end.output_ref != str(result_id)
             or end.task_id != result.task_id or end.assessment != result.sufficiency):
         raise IncompleteTrace(invocation_id, version, result_id)

@@ -6,7 +6,6 @@ import {
   FileText,
   Search,
   Network,
-  LoaderCircle,
 } from "lucide-react";
 import { Button } from "./button";
 import {
@@ -14,42 +13,157 @@ import {
   date,
   money,
   pretty,
-  type Activity,
+  type Case,
   type Action,
   type Bundle,
 } from "./data";
+import {
+  agentNames,
+  workflow,
+  linkedStep,
+  sameCase,
+  type Step,
+} from "./workflow";
 type Props = Bundle & { write: Action };
 const statusColor = (s: string) =>
-  s === "succeeded" || s === "done" ? "green" : s === "failed" ? "red" : "blue";
-const agents: Record<string, string> = {
-  A02: "Claim review",
-  A03: "Authorization",
-  A05: "Recovery",
-};
-export function Investigation({
+  s === "succeeded" || s === "done" ? "green" : s === "failed" ? "red" : "gray";
+function Inspector({
+  steps,
+  idx,
+  choose,
   c,
-  a,
-  write,
-  busy,
-  live,
-}: Props & { busy: string; live?: Activity }) {
-  const [idx, select] = useState(0),
-    [timeline, toggle] = useState(false);
-  const events = a?.events ?? [],
-    ds = events.filter((e) => e.supervisor_decision),
-    d = ds[idx]?.supervisor_decision,
-    t = d?.target_agent;
-  useEffect(() => {
-    if (timeline) {
-      const el = document.querySelector<HTMLElement>(".timeline .selected");
-      if (el?.parentElement?.parentElement)
-        el.parentElement.parentElement.scrollTop =
-          el.parentElement.offsetTop - 64;
-    }
-  }, [idx, timeline]);
-  const actual = events.find(
-    (x) => x.agent === t && x.kind === "agent" && x.status !== "running",
+}: {
+  steps: Step[];
+  idx: number;
+  choose: (id: string) => void;
+  c: Case;
+}) {
+  const step = steps[idx],
+    next = steps[idx + 1];
+  if (!step)
+    return (
+      <article>
+        <h2>
+          <Search />
+          Step Inspector
+        </h2>
+        No verified agent start available.
+      </article>
+    );
+  const { agent, start, end, decision, receipt, finding, status, task } = step;
+  const refs = end?.evidence?.map(
+    (r) => r.source_id + (r.page_number ? " · p. " + r.page_number : ""),
   );
+  return (
+    <article className="inspector">
+      <h2>
+        <Search />
+        Step Inspector
+      </h2>
+      <div className="stepControls">
+        <button
+          disabled={!idx}
+          aria-label="Previous step"
+          onClick={() => choose(steps[idx - 1].id)}
+        >
+          <ChevronLeft />
+        </button>
+        <span aria-live="polite">
+          Step {idx + 1} of {steps.length}
+        </span>
+        <button
+          disabled={!next}
+          aria-label="Next step"
+          onClick={() => choose(next.id)}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+      <div key={step.id} data-invocation={step.id}>
+        <h2>
+          {agent} · {agentNames[agent] ?? "Unavailable"}
+        </h2>
+        <div className="line">
+          <h3>Task</h3>
+          {decision?.task_request?.objective
+            ? pretty(decision.task_request.objective)
+            : task}
+        </div>
+        <div className="line">
+          <h3>{agent === "A01" ? "Routing decision" : "Recorded finding"}</h3>
+          {decision?.next_action === "propose" && (
+            <p>Proposed route to {decision.target_agent}</p>
+          )}
+          {status === "failed"
+            ? "Execution failed. " + (end?.error_code ?? "Reason unavailable.")
+            : decision?.rationale || finding || "Unavailable"}
+        </div>
+        <div className="line">
+          <h3>What followed</h3>
+          {next ? (
+            "Next recorded start · " +
+            next.agent +
+            " · " +
+            (agentNames[next.agent] ?? "Unavailable")
+          ) : c.request_id ? (
+            <>
+              Human review · <Status s={c.status} />
+            </>
+          ) : (
+            "No later agent start recorded."
+          )}
+        </div>
+        <div className="line">
+          <h3>Source references</h3>
+          {refs?.length ? [...new Set(refs)].join(", ") : "Unavailable"}
+        </div>
+        <details>
+          <summary>Execution details</summary>
+          <pre>
+            {JSON.stringify(
+              {
+                start,
+                terminal: end ?? "Unavailable",
+                routing: receipt ?? "Unavailable",
+              },
+              null,
+              2,
+            )}
+          </pre>
+        </details>
+        {c.request_id && (
+          <a className="back" href={"#review/" + c.claim_id}>
+            View evidence <ArrowRight size={16} />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+export function Investigation({ c, a, write, busy }: Props & { busy: string }) {
+  const steps = a ? workflow(c, a) : [];
+  const events = a && sameCase(c, a) ? a.events : [];
+  const scope = [c.session_id, c.investigation_id, c.run_id].join("/");
+  const [selected, select] = useState(() => {
+    const stored = sessionStorage.getItem("workflow");
+    return stored?.startsWith(scope + "/")
+      ? stored.slice(scope.length + 1)
+      : "";
+  });
+  const [timeline, toggle] = useState(false);
+  const idx = Math.max(
+    0,
+    steps.findIndex((s) => s.id === selected),
+  );
+  const current = steps[idx]?.id;
+  useEffect(() => {
+    if (current) sessionStorage.setItem("workflow", scope + "/" + current);
+    if (timeline) {
+      const box = document.querySelector<HTMLElement>(".timeline");
+      const row = box?.querySelector<HTMLElement>(".selected");
+      if (box && row) box.scrollTop = row.offsetTop - 42;
+    }
+  }, [current, scope, timeline]);
   return (
     <div className="workspace">
       <article>
@@ -94,16 +208,12 @@ export function Investigation({
         {!a ? (
           <div className="empty">
             <div className="orb">
-              {busy ? <LoaderCircle className="animate-spin" /> : <Network />}
+              <Network />
             </div>
             {busy ? (
               <div role="status">
                 Investigation requested
-                <p>
-                  {live?.events.length
-                    ? live.events.length + " saved events"
-                    : "Waiting for the first saved update."}
-                </p>
+                <p>Results appear after the request finishes.</p>
               </div>
             ) : (
               <>
@@ -122,53 +232,63 @@ export function Investigation({
         ) : (
           <>
             <div className="tabs">
-              {["Agent Map", "Activity Timeline"].map((s, i) => (
+              {["Agent Workflow", "Activity Timeline"].map((title, i) => (
                 <button
-                  key={s}
+                  key={title}
                   aria-pressed={timeline === !!i}
                   onClick={() => toggle(!!i)}
                 >
-                  {s}
+                  {title}
                 </button>
               ))}
             </div>
-            <div className="text-center my-3">Saved history</div>
+            <div className="historyLabel">
+              <span>Saved history</span>
+              <span>{steps.length} agent steps</span>
+            </div>
             {c.status === "held" && <p role="alert">{c.next_step}</p>}
-            {a.unfinished_steps.length > 0 && (
+            {!!a.unfinished_steps.length && sameCase(c, a) && (
               <p>
                 Unfinished · {a.unfinished_steps.join(", ")}. Current execution
                 unknown.
               </p>
             )}
+            {events.some(
+              (e) => e.kind === "agent" && !linkedStep(steps, e),
+            ) && <p>Unmatched agent history. Inspect the timeline.</p>}
+            {!steps.length && <p>Agent history unavailable.</p>}
             {timeline ? (
               <div className="timeline relative">
-                {events.map((e) => {
-                  const i = ds.indexOf(e);
+                {events.map((event, i) => {
+                  const step = linkedStep(steps, event);
                   return (
                     <details
-                      key={e.reference}
+                      key={i}
                       onToggle={(ev) => {
-                        if (ev.currentTarget.open && i >= 0) select(i);
+                        if (ev.currentTarget.open && step) select(step.id);
                       }}
                     >
-                      <summary className={i === idx ? "selected" : ""}>
+                      <summary
+                        data-step={step?.id}
+                        className={
+                          step && step.id === current ? "selected" : ""
+                        }
+                      >
                         <span className="status">
-                          <i className={statusColor(e.status)} />
-                          {e.agent}{" "}
-                          {e.supervisor_decision
-                            ? "A01 → " +
-                              (e.supervisor_decision.target_agent ||
-                                e.supervisor_decision.next_action)
-                            : pretty(e.step)}{" "}
-                          · {e.status}
+                          <i className={statusColor(event.status)} />
+                          {event.agent}{" "}
+                          {event.supervisor_decision
+                            ? "Supervisor decision"
+                            : pretty(event.step)}{" "}
+                          · {event.status}
                         </span>
                         <small>
-                          {new Date(e.timestamp).toLocaleTimeString()}
+                          {new Date(event.timestamp).toLocaleTimeString()}
                         </small>
                       </summary>
                       <pre>
                         {JSON.stringify(
-                          e,
+                          event,
                           (_, v) => (v === null ? "Unavailable" : v),
                           2,
                         )}
@@ -177,58 +297,61 @@ export function Investigation({
                   );
                 })}
               </div>
-            ) : d ? (
+            ) : (
               <>
-                <div className="node">
+                <div className="sequence">
+                  {steps.map((step, i) => (
+                    <div key={step.id}>
+                      <button
+                        data-step={step.id}
+                        aria-pressed={idx === i}
+                        onClick={() => select(step.id)}
+                      >
+                        <span className="ordinal">{i + 1}</span>
+                        <span>
+                          <strong>
+                            {step.agent} ·{" "}
+                            {agentNames[step.agent] ?? "Unavailable"}
+                          </strong>
+                          <small>{step.task}</small>
+                        </span>
+                        <span className="status">
+                          <i className={statusColor(step.status)} />
+                          {pretty(step.status)}
+                        </span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div className="legend">
+                  <span>
+                    <i /> Selected step
+                  </span>
                   <span className="status">
                     <i className="green" />
-                    A01 · Supervisor
+                    Succeeded
                   </span>
-                  <br />
-                  {ds.length} decisions
-                </div>
-                <div className="nodes">
-                  {ds.map((e, i) => {
-                    const target = e.supervisor_decision!.target_agent;
-                    const result = events.find(
-                      (x) =>
-                        x.agent === target &&
-                        x.kind === "agent" &&
-                        x.status !== "running",
-                    );
-                    return (
-                      <button
-                        key={e.reference}
-                        aria-pressed={idx === i}
-                        onClick={() => select(i)}
-                      >
-                        <span className="status">
-                          {result && (
-                            <i className={statusColor(result.status)} />
-                          )}
-                          {i + 1} · {target || "Hold"}
-                        </span>
-                        <br />
-                        {agents[target] ||
-                          pretty(e.supervisor_decision!.next_action)}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="result">
-                  Step {idx + 1} of {ds.length}
-                  <p>
-                    {actual
-                      ? actual.agent + " · " + pretty(actual.status)
-                      : "No specialist result linked"}
-                  </p>
+                  <span className="status">
+                    <i className="red" />
+                    Failed
+                  </span>
+                  <span className="status">
+                    <i className="amber" />
+                    Human review
+                  </span>
+                  <span className="status">
+                    <i className="gray" />
+                    Unverified or unfinished
+                  </span>
                 </div>
               </>
-            ) : (
-              <p>No verified supervisor decision available.</p>
             )}
             <div className="flex justify-between gap-2 mt-auto items-center pt-5 flex-wrap">
-              <Status s={c.status} />
+              <div>
+                {c.request_id && <h3>Human review</h3>}
+                {c.decision && <div>{pretty(c.decision)} · recorded</div>}
+                <Status s={c.status} />
+              </div>
               {c.request_id && (
                 <Button asChild>
                   <a href={"#review/" + c.claim_id}>
@@ -240,75 +363,7 @@ export function Investigation({
           </>
         )}
       </article>
-      <article>
-        <h2>
-          <Search />
-          {d ? "Supervisor decision" : "Decision inspector"}
-        </h2>
-        A01 · Supervisor
-        {d ? (
-          <>
-            <div className="flex items-center justify-between line">
-              <button
-                disabled={!idx}
-                aria-label="Previous decision"
-                onClick={() => select(idx - 1)}
-              >
-                <ChevronLeft />
-              </button>
-              Decision {idx + 1} of {ds.length}
-              <button
-                disabled={idx === ds.length - 1}
-                aria-label="Next decision"
-                onClick={() => select(idx + 1)}
-              >
-                <ChevronRight />
-              </button>
-            </div>
-            <h2>{t ? "A01 → " + t : pretty(d.next_action)}</h2>
-            <div className="line">
-              <h3>Task</h3>
-              {pretty(d.task_request?.objective || d.next_action)}
-            </div>
-            <div className="line">
-              <h3>Rationale</h3>
-              {d.rationale}
-            </div>
-            <div className="line">
-              <h3>Recorded finding</h3>
-              {(t === "A02"
-                ? c.claim_finding
-                : t === "A03"
-                  ? c.authorization_finding
-                  : t === "A05"
-                    ? c.recommendation
-                    : null) || "Unavailable"}
-            </div>
-            <details>
-              <summary>Decision references</summary>
-              <pre>{JSON.stringify(ds[idx], null, 2)}</pre>
-            </details>
-            {c.request_id && (
-              <a className="back" href={"#review/" + c.claim_id}>
-                View evidence <ArrowRight size={16} />
-              </a>
-            )}
-          </>
-        ) : (
-          <>
-            <div className="line">
-              <h3>Next action</h3>
-              {busy ? "Waiting for a decision" : c.next_step}
-            </div>
-            <div className="line">
-              <h3>Supporting evidence</h3>No verified decision available.
-            </div>
-            <div className="line">
-              <h3>Runtime checks</h3>Unavailable
-            </div>
-          </>
-        )}
-      </article>
+      <Inspector c={c} steps={steps} idx={idx} choose={select} />
     </div>
   );
 }

@@ -9,12 +9,12 @@ import {
   TriangleAlert,
   CirclePause,
 } from "lucide-react";
+import { investigationSummary } from "./summary";
 import { Button } from "./button";
 import {
   query,
   Status,
   pretty,
-  date,
   money,
   type Bundle,
   type Evidence,
@@ -45,6 +45,21 @@ function FieldsView({ data }: { data: Fields }) {
         </div>
       ))}
     </dl>
+  );
+}
+function Summary({ c, e }: Props) {
+  const { happened, found, action, note } = investigationSummary(c, e);
+  return (
+    <section className="brief mb-5" aria-label="Investigation Summary">
+      <h2>Investigation Summary</h2>
+      <h3>What happened?</h3>
+      <p>{happened}</p>
+      <h3>What did we find?</h3>
+      <p>{found}</p>
+      <h3>What do you need to do?</h3>
+      <p>{action}</p>
+      {note && <aside>{note}</aside>}
+    </section>
   );
 }
 function Sources({ c, e }: Props) {
@@ -88,6 +103,32 @@ function Sources({ c, e }: Props) {
   return (
     <>
       <h2>Supporting evidence</h2>
+      {e.documents.map((doc) => {
+        const ref = e.references.find(
+          (x) => x.source_id === doc.document_id && x.page_number,
+        );
+        return (
+          <div className="line" key={doc.document_id}>
+            <button
+              className="flex gap-2 items-center text-left w-full hover:underline"
+              onClick={() => view(doc.document_id)}
+            >
+              <FileText />
+              {doc.title} · {doc.document_id}
+              {ref && " · Page " + ref.page_number}
+              <ChevronRight className="ml-auto" />
+            </button>
+            {doc.verification_required && <p>Document verification required</p>}
+            {ref?.excerpt && (
+              <details>
+                <summary>Original excerpt</summary>
+                <p className="whitespace-pre-wrap">{ref.excerpt}</p>
+              </details>
+            )}
+          </div>
+        );
+      })}
+
       <details>
         <summary>
           <FileText /> Original claim · {c.claim_id}
@@ -113,36 +154,6 @@ function Sources({ c, e }: Props) {
           </details>
         );
       })}
-      {e.documents.map((doc) => {
-        const ref = e.references.find(
-          (x) => x.source_id === doc.document_id && x.page_number,
-        );
-        return (
-          <div className="line" key={doc.document_id}>
-            <button
-              className="flex gap-2 items-center text-left w-full hover:underline"
-              onClick={() => view(doc.document_id)}
-            >
-              <FileText />
-              {doc.title} · {doc.document_id}
-              {ref && " · Page " + ref.page_number}
-              <ChevronRight className="ml-auto" />
-            </button>
-            {doc.verification_required && (
-              <p>
-                Human verification pending. Viewing this original cannot clear
-                the hold.
-              </p>
-            )}
-            {ref?.excerpt && (
-              <details>
-                <summary>Original excerpt</summary>
-                <p className="whitespace-pre-wrap">{ref.excerpt}</p>
-              </details>
-            )}
-          </div>
-        );
-      })}
       <dialog
         className="pdf"
         ref={modal}
@@ -159,6 +170,14 @@ function Sources({ c, e }: Props) {
           <p>{problem || "Opening original…"}</p>
         )}
       </dialog>
+      {(c.gaps.length > 0 || c.conflicts.length > 0) && (
+        <details>
+          <summary>Recorded gaps and conflicts</summary>
+          {[...c.gaps, ...c.conflicts].map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </details>
+      )}
       <details>
         <summary>Business rules and checks</summary>
         {e.rules.map((r) => (
@@ -229,10 +248,9 @@ function Decide({ c, write }: { c: Case; write: Action }) {
     return (
       <>
         <Metadata c={c} />
-        <div className="notice">
-          {c.next_step}
-          <p>No simulation has been created.</p>
-        </div>
+        {c.status !== "decision_recorded" && c.status !== "clarification_held" && (
+          <p>{c.next_step}</p>
+        )}
         {c.allowed_actions.includes("resume") && (
           <Button
             className="w-full"
@@ -413,6 +431,12 @@ function Saved({ c, e }: Props) {
   );
   return (
     <article>
+      <div className="review mb-5">
+        <Summary c={c} e={e} />
+        <div>
+          <Metadata c={c} />
+        </div>
+      </div>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2>
@@ -462,14 +486,7 @@ function Saved({ c, e }: Props) {
         Approved difference · {c.simulation!.difference.field} · Source{" "}
         {c.simulation!.difference.source.source_id}. The original is unchanged.
       </p>
-      <div className="review">
-        <div>
-          <Metadata c={c} />
-        </div>
-        <div>
-          <Sources c={c} e={e} />
-        </div>
-      </div>
+      <Sources c={c} e={e} />
     </article>
   );
 }
@@ -482,22 +499,14 @@ export function Review({ c, e, write }: Bundle & { write: Action }) {
   return (
     <div className="review">
       <article>
-        {held || c.status === "rejected" ? (
-          <>
-            <h2>
-              <CirclePause />
-              {held ? "Case remains on hold" : "Correction rejected"}
-            </h2>
-            <p>{c.next_step}</p>
-          </>
-        ) : null}
+        <Summary c={c} e={e} />
         {c.correction ? (
           <>
             <h2>
               <FileText />
               Proposed correction
             </h2>
-            <p>Add the supported authorization reference.</p>
+
             <div className="compare">
               <div>
                 <h3>Original claim</h3>Authorization reference
@@ -515,24 +524,13 @@ export function Review({ c, e, write }: Bundle & { write: Action }) {
               {c.recommendation}
             </details>
           </>
-        ) : doc ? (
-          <>
-            <h2>
-              <TriangleAlert />
-              Document verification required
-            </h2>
-            <p>
-              Check the patient, payer, service and authorization scope against
-              the original for {date(c.service_date)}.
-            </p>
-          </>
-        ) : conflict ? (
+        ) : conflict && !doc ? (
           <>
             <h2>
               <TriangleAlert />
               Conflicting evidence
             </h2>
-            <p>Which status applied on {date(c.service_date)}?</p>
+
             <div className="compare">
               {e.authorizations.map((r) => (
                 <div key={r.auth_record_id}>
@@ -549,22 +547,20 @@ export function Review({ c, e, write }: Bundle & { write: Action }) {
               ))}
             </div>
           </>
-        ) : !c.decision_id ? (
-          <p>{c.next_step}</p>
         ) : null}
-        {(c.gaps.length > 0 || conflict) && (
-          <details>
-            <summary>Recorded gaps and conflicts</summary>
-            {[...c.gaps, ...c.conflicts].map((x) => (
-              <p key={x}>{x}</p>
-            ))}
-          </details>
-        )}
         <div className="mt-5">
           <Sources c={c} e={e} />
         </div>
       </article>
       <article>
+        {held || c.status === "rejected" ? (
+          <>
+            <h2>
+              <CirclePause />
+              {held ? "Case remains on hold" : "Correction rejected"}
+            </h2>
+          </>
+        ) : null}
         <Decide c={c} write={write} />
       </article>
     </div>

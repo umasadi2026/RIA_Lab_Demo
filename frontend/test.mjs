@@ -57,11 +57,18 @@ const list = async () => {
 const review = async () => {
   await page.getByRole("link", { name: "Human review", exact: true }).click();
   await txt("Supporting evidence");
+  await txt("Investigation Summary");
+  assert.equal(await page.getByText("Welcome Uma", { exact: true }).count(), 0);
+  assert.deepEqual(await page.locator(".brief h3").allTextContents(), [
+    "What happened?",
+    "What did we find?",
+    "What do you need to do?",
+  ]);
 };
 const investigate = async (n) => {
   await open(n);
   await click("Start investigation");
-  await txt("Agent Map");
+  await txt("Agent Workflow");
   await review();
 };
 async function decide(choice, confirm = true) {
@@ -82,6 +89,7 @@ async function reset() {
   await click("Confirm reset");
   await page.getByText(/Demo session changed/).waitFor();
   await txt("Not started");
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("workflow")), null);
 }
 try {
   await page.goto(base);
@@ -95,7 +103,38 @@ try {
   assert.equal(await page.locator("tbody tr").count(), 10);
   for (let v of ["$8,000", "$1,600", "$6,400", "Gross charges $12,000"])
     assert((await page.locator(".cards").innerText()).includes(v), v);
+  assert.equal(await page.getByText("Welcome Uma", { exact: true }).count(), 1);
   await shot("02-queue");
+  const displayWrites = writes.length;
+  await page.getByRole("link", { name: "Agent Hub" }).click();
+  const cards = page.locator(".agentCard");
+  await cards.first().waitFor();
+  assert.equal(await cards.count(), 5);
+  for (const card of await cards.all()) {
+    await page.locator(".hub dialog").evaluate((modal) => {
+      window.profileAtFocus = null;
+      modal.addEventListener("focus", () => {
+        const label = document.getElementById(modal.getAttribute("aria-labelledby"));
+        window.profileAtFocus = [label.querySelector("strong").textContent, modal.querySelector(".profile").textContent];
+      }, { capture: true, once: true });
+      window.profileClosed = new Promise((resolve) => modal.addEventListener("close", () => resolve(true), { once: true }));
+    });
+    await card.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor();
+    assert((await dialog.innerText()).includes(await card.locator("strong").innerText()));
+    assert.deepEqual(await page.evaluate(() => window.profileAtFocus), [
+      await card.locator("strong").innerText(),
+      await dialog.locator(".profile").textContent(),
+    ]);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    await page.evaluate(() => window.profileClosed);
+    assert(await card.evaluate((el) => document.activeElement === el));
+  }
+  await list();
+  assert.equal(writes.length, displayWrites);
   await click("Paid 2");
   assert.equal(await page.locator("tbody tr").count(), 2);
   await open(9);
@@ -134,20 +173,27 @@ try {
   await button("Start investigation").dblclick();
   await page.getByText(/Investigation requested/).waitFor();
   await shot("04-wait");
-  await txt("Agent Map");
+  await txt("Agent Workflow");
   assert.equal(writes.length, before + 1);
-  await click("Next decision");
-  await txt("Decision 2 of 3");
-  await shot("05-map");
+  await click("Next step");
+  await txt("Step 2 of 6");
+  await click("Next step");
+  await txt("Step 3 of 6");
+  const picked = await page.locator(".sequence [aria-pressed=true]").getAttribute("data-step");
+  assert(picked);
+  assert.equal(await page.locator(".inspector [data-invocation]").getAttribute("data-invocation"), picked);
+  await shot("05-workflow");
   await click("Activity Timeline");
-  await txt("Decision 2 of 3");
+  await txt("Step 3 of 6");
+  assert.equal(await page.locator(".timeline .selected").first().getAttribute("data-step"), picked);
   await shot("06-timeline");
-  await click("Agent Map");
-  await txt("Decision 2 of 3");
-  log("PASS single start, saved map, timeline and selected decision");
+  await click("Agent Workflow");
+  await txt("Step 3 of 6");
+  log("PASS single start, saved workflow, timeline and selected decision");
   await review();
   await txt("Proposed correction");
   assert.equal(await page.locator("input:checked").count(), 0);
+  assert.match(await page.locator(".brief").innerText(), /blank.*AUTH-4601/);
   await shot("07-review");
   await page.getByRole("button", { name: /DOC-005/ }).click();
   await page.locator("iframe").waitFor();
@@ -155,6 +201,7 @@ try {
   await decide("Approve simulation");
   await page.reload();
   await txt("Decision recorded");
+  assert.match(await page.locator(".brief").innerText(), /Resume/);
   await shot("08-decision");
   assert.equal(await button("Preview PDF").count(), 0);
   const n = writes.length;
@@ -194,6 +241,10 @@ try {
   await txt("Record AR-005");
   await txt("Record AR-006");
   assert.equal(await page.getByLabel("Approve simulation").count(), 0);
+  assert.match(
+    await page.locator(".brief").innerText(),
+    /AR-005.*approved.*AR-006.*cancelled/i,
+  );
   await shot("11-conflict");
   await decide("Request clarification");
   await click("Resume");
@@ -202,6 +253,10 @@ try {
   await list();
   await investigate(2);
   await txt("Document verification required");
+  assert.match(
+    await page.locator(".brief").innerText(),
+    /DOC-001.*Nov 5, 2026/,
+  );
   await shot("12-document");
   await page.getByRole("button", { name: /DOC-001/ }).click();
   await page.locator("iframe").waitFor();
@@ -261,7 +316,7 @@ try {
     { times: 1 },
   );
   await click("Start investigation");
-  await txt("Agent Map");
+  await txt("Agent Workflow");
   await page.getByRole("alert").waitFor();
   assert.equal(writes.length, i + 1);
   await list();

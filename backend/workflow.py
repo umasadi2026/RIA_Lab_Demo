@@ -11,6 +11,7 @@ from langsmith import tracing_context
 
 from backend import investigations as states, orchestration as ops, reviews, traceability
 from backend.agents import a03_runtime, a04_runtime, a05_runtime
+from backend.traceability import store as trace_store
 from backend.contracts.review import HumanReviewDecision
 from backend.tools import mock_correction as mock
 
@@ -111,7 +112,7 @@ def _dispatch(run):
                                          expected_version=v, upstream=parent)
             ops.require(answer.saved_version == v + 1 and answer.result_id
                         and ops.authorization(iid, v + 1) == answer.result)
-            with states._transaction(write=True) as db:
+            with states._transaction(write=True, operation="a03_done") as db:
                 finish(db, dict(result=str(answer.result_id), invocation=str(answer.result.invocation_id)), v+1)
     else:
         ops.require(task.objective == "assess_recovery")
@@ -149,12 +150,12 @@ def _details(db, meta, ends):
     claim = ops.A02Result.model_validate_json(payload)
     ops._check_claim(db, iid, claim, version)
     v, link = ends["A03"]
-    auth = a03_runtime.get_result(iid, version=v, invocation_id=UUID(link["invocation"]),
+    auth = a03_runtime._get_result(db, iid, version=v, invocation_id=UUID(link["invocation"]),
                                   result_id=UUID(link["result"]), historical=True)
     ops.require(v == version + 1 and not auth.review_binding
                 and states._snapshot(db, meta, v) == a03_runtime._successor(
                     states._snapshot(db, meta, version), auth), "unexpected A03 lineage")
-    events = traceability.timeline(iid, meta.run_id)
+    events = trace_store._timeline(db, iid, meta.run_id)
     if "A05" in ends and (not events or events[-1].agent_id != "A05"
                          or events[-1].output_ref != ends["A05"][1]["result"]):
         raise ops.MissingTerminalTrace("missing or displaced A05 terminal trace")
@@ -191,7 +192,7 @@ def _checkpoint(iid, v=None, *, inspect=False):
 
 
 def _read_checkpoint(iid, v, inspect):
-    with states._transaction() as db:
+    with states._transaction(operation="checkpoint") as db:
         key = states._key(iid)
         meta = states._get(db, key)
         starts, ends, _ = ops._journal(db, key)

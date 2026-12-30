@@ -23,6 +23,7 @@ from backend.contracts import EvidenceReference, HumanReviewDecision
 from backend.contracts.a05 import ProposedCorrection
 from backend.contracts.common import ClaimID, Text
 from backend.tools import claims, rules, sources, structured
+from backend.traceability import store as trace_store
 from backend.tools.validation import Check
 
 _PARENT = Path(__file__).resolve().parents[1] / "runtime"
@@ -207,7 +208,8 @@ async def local_only(request: Request, call_next):
                 raise states.StorageError()
             uid = request.state.attempt = uuid4()
             _audit(_PARENT / f"wp13-{uid}.start", attempt=str(uid), status="requested")
-        response = await _handle(request, call_next)
+        with states._correlation.set(uuid4()):
+            response = await _handle(request, call_next)
         if resetting and response.status_code != 200:
             _audit(_PARENT / f"wp13-{uid}.failed", attempt=str(uid), status="failed", http=response.status_code)
         return response
@@ -559,7 +561,7 @@ def _investigate(id):
     return _case(claim, meta, "inspection_only" if result["status"] == "inspection_only" else None)
 
 
-def _decision(meta, version, pair, info):
+def _decision(db, meta, version, pair, info):
     """The recorded proposal is not a claim that its target actually ran."""
     first, last = pair
     folder = workflow._root() / str(first.attempt_id)
@@ -574,7 +576,7 @@ def _decision(meta, version, pair, info):
         output = result.read_bytes()
         if (first.status != "running" or first.invocation_id != last.invocation_id
                 or sha256(raw).hexdigest() != info["binding"] or case.run_id != meta.run_id
-                or case.state != states.get_state(meta.investigation_id, version)
+                or case.state != states._state(db, meta, version)
                 or sha256(output).hexdigest() != checksum.read_text(encoding="ascii")
                 or json.loads(output) != info["decision"]):
             return None
@@ -587,14 +589,19 @@ def _decision(meta, version, pair, info):
 def activity(id: ClaimID, investigation_id: UUID4) -> Activity:
     """Saved activity only. Unmatched starts may be running or interrupted."""
     _claim(id)
-    meta = _find(id, investigation_id)
     events = []
-    for seq, e in enumerate(traceability.timeline(investigation_id, meta.run_id), 1):
-        ops.require(e.investigation_id == investigation_id and e.run_id == meta.run_id)
-        events.append(Event(step=e.tool_name or e.kind, agent=e.agent_id, trace_sequence=seq,
-                            reference=str(e.event_id), **e.model_dump()))
     started, ended = set(), set()
-    with states._transaction() as db:
+    with states._transaction(operation="activity") as db:
+        try:
+            meta = states._get(db, states._key(investigation_id))
+        except states.NotFound:
+            meta = None
+        if not meta or meta.claim_id != id:
+            raise Conflict("not_found", "No matching investigation for this claim.", 404)
+        for seq, e in enumerate(trace_store._timeline(db, investigation_id, meta.run_id), 1):
+            ops.require(e.investigation_id == investigation_id and e.run_id == meta.run_id)
+            events.append(Event(step=e.tool_name or e.kind, agent=e.agent_id, trace_sequence=seq,
+                                reference=str(e.event_id), **e.model_dump()))
         rows = db.execute("SELECT * FROM workflow_events WHERE investigation_id=?", (str(investigation_id),))
         for row in rows:
             if ops.digest(row[:-1]) != row[-1]:
@@ -614,7 +621,7 @@ def activity(id: ClaimID, investigation_id: UUID4) -> Activity:
                 event.attempt_id = UUID(info["attempt"])
                 pair = [e for e in events if e.agent == "A01" and e.attempt_id == event.attempt_id]
                 if len(pair) == 2 and pair[-1].status == "succeeded":
-                    event.supervisor_decision = _decision(meta, version, pair, info)
+                    event.supervisor_decision = _decision(db, meta, version, pair, info)
             events.append(event)
     return Activity(claim_id=id, investigation_id=investigation_id, run_id=meta.run_id,
                     unfinished_steps=sorted(started-ended),

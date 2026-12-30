@@ -52,17 +52,41 @@ export type Log = {
   kind: string;
   status: string;
   reference: string;
+  trace_sequence: number | null;
+  task_id: string | null;
+  invocation_id: string | null;
+  attempt_id: string | null;
+  parent_invocation_id: string | null;
+  parent_task_id: string | null;
+  input_ref: string | null;
+  output_ref: string | null;
+  investigation_version: number | null;
+  evidence?: Evidence["references"];
   supervisor_decision?: {
     rationale: string;
     next_action: string;
-    target_agent: string;
-    task_request?: { objective: string };
+    target_agent: string | null;
+    task_request?: {
+      objective: string;
+      case: {
+        claim_id: string;
+        investigation_id: string;
+        run_id: string;
+        investigation_version: number;
+      };
+    };
   };
   error_code?: string;
   outcome?: string;
   recorded_control?: string;
 };
-export type Activity = { events: Log[]; unfinished_steps: string[] };
+export type Activity = {
+  claim_id: string;
+  investigation_id: string;
+  run_id: string;
+  events: Log[];
+  unfinished_steps: string[];
+};
 export type Evidence = {
   authorizations: Fields[];
   documents: {

@@ -131,6 +131,18 @@ WP13D (2026-12-29, T13D) exposed two different return-navigation problems. Refre
 
 WP13E (2026-12-29, T13E) matched preview and download bytes but headless viewer captures were blank. Headed Chrome showed both original and simulated pages. Verify the bytes and text, then inspect the native viewer when screenshots are ambiguous. Retain the capture limitation alongside the successful check.
 
+### L23 · Exercise overlapping reads and commits
+
+WP13F maintenance (2026-12-29, T13F-S). Fast walkthroughs finished before polling exposed a second connection waiting behind a pending writer. Reuse the caller’s read transaction. Synchronize a regression at the real commit, verify the wait and inspect the final state after the request finishes. Keep redacted diagnostics outside the database so a failed failure receipt cannot hide the first error.
+
+### L24 · Show the difference between routing and execution
+
+WP13F (2026-12-29, T13F-A). A saved verification decision can name the document specialist without a dispatch request. Requiring task details for every named target hid the reason for human review. Validate the specific decision type and count only actual starts. Test a named target with no invocation alongside repeated calls to the same agent.
+
+### L25 · Verify what receives focus
+
+WP13F (2026-12-29, T13F-H and T13F-M). All 40 settled titles were correct while every profile change initially exposed the previous name. Commit the new heading and body before opening a native dialog. Capture both at focus entry and check focus return after native close, including different and repeated selections.
+
 ## Keeping this useful
 
 Append a short entry when a milestone, failure, retest or owner decision changes how we would work next time. Use the next L number, date, work package, what happened, what to do differently and an evidence reference. If later evidence changes a lesson, link the new entry to the earlier one. Skip routine status updates.

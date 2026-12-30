@@ -110,7 +110,7 @@ _SCHEMA = (
 @contextmanager
 def _transaction(write=False):
     try:
-        with runtime._transaction(write=write) as db:
+        with runtime._transaction(write=write, operation="trace") as db:
             yield db
     except runtime.StorageError as exc:
         raise TraceFailure("Trace storage failure") from exc
@@ -227,15 +227,20 @@ def timeline(investigation_id: UUID, run_id: UUID, *,
     if invocation_id is not None and children_of is not None:
         raise ValueError("Choose one filter")
     with _transaction() as db:
-        key = str(_scope(db, investigation_id, run_id).investigation_id)
-        sql = "SELECT payload FROM trace_events WHERE investigation_id=? AND run_id=?"
-        args = [key, str(run_id)]
-        target = invocation_id if invocation_id is not None else children_of
-        if target is not None:
-            uid = runtime._key(target)
-            if not db.execute("SELECT 1 FROM trace_events WHERE investigation_id=? AND invocation_id=?",
-                              (key, uid)).fetchone():
-                raise RejectedEvent("Unknown invocation for this investigation")
-            sql += " AND invocation_id=?" if invocation_id else " AND parent_id=?"
-            args.append(uid)
-        return tuple(_decode(row[0]) for row in db.execute(sql + " ORDER BY sequence", args))
+        return _timeline(db, investigation_id, run_id, invocation_id=invocation_id, children_of=children_of)
+
+
+def _timeline(db, investigation_id, run_id, *, invocation_id=None, children_of=None):
+    """Read ordered, scoped records inside the caller's snapshot."""
+    key = str(_scope(db, investigation_id, run_id).investigation_id)
+    sql = "SELECT payload FROM trace_events WHERE investigation_id=? AND run_id=?"
+    args = [key, str(run_id)]
+    target = invocation_id if invocation_id is not None else children_of
+    if target is not None:
+        uid = runtime._key(target)
+        if not db.execute("SELECT 1 FROM trace_events WHERE investigation_id=? AND invocation_id=?",
+                          (key, uid)).fetchone():
+            raise RejectedEvent("Unknown invocation for this investigation")
+        sql += " AND invocation_id=?" if invocation_id else " AND parent_id=?"
+        args.append(uid)
+    return tuple(_decode(row[0]) for row in db.execute(sql + " ORDER BY sequence", args))

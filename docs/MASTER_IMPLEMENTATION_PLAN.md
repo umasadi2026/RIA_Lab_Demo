@@ -1,6 +1,14 @@
 # Master implementation plan
 
-## Current gate · 2026-12-29 ET · WP13 accepted
+## WP13F maintenance closed · 2026-12-29 ET
+
+Uma accepted the storage and diagnostics correction, personalized Command Center, case summaries and held decisions, selectable workflow and inspector, and five accessible Hub profiles within the local synthetic scope. B13F-M and T13F-M supersede earlier maintenance holds. One local checkpoint authorized for RIA-01 verification. WP14 remains paused.
+
+## Maintenance gate · 2026-12-29 ET · WP14 paused
+
+WP13 acceptance stands within its original scope. Uma authorized the Scenario B storage correction and offline regression only after checkpoint c5b1533. RIA-01 review and owner disposition precede any further authorization. No replay, new checkpoint or WP14 work in this step. See B13F-S and T13F-S.
+
+## Earlier gate · 2026-12-29 ET · WP13 accepted
 
 Uma accepted WP13D and independent WP13E after WP13B/C. WP13F closes the local synthetic workbench only (B13F, T13E, H22–H24). RIA-01 checkpoint verification follows. WP14, publication and any scope expansion require separate approval.
 

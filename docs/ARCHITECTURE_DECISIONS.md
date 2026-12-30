@@ -1,5 +1,21 @@
 # Architecture decisions
 
+## WP13F maintenance acceptance · 2026-12-29 ET
+
+Uma accepted the shared SQLite read scope and redacted diagnostics, saved-evidence presentation and static profiles (B13F-M, T13F-M). Commit the selected profile before native dialog focus moves. Keep the saved decision authoritative across both review panels. No change to public contracts, storage schema, routing authority or approval gates.
+
+## WP13F presentation · 2026-12-29 ET · Saved invocations and static roles
+
+Use agent starts in trace order within the active investigation and run. Match terminals by invocation with task, attempt and reference checks. Associate A01 decisions by attempt. A proposed target or human verification requirement supplies no proof of execution. Preserve incomplete histories and separate human outcomes. Agent Hub describes capabilities only. No runtime or contract change. See T13F-A.
+
+## WP13F presentation refinements · 2026-12-29 ET
+
+Uma approved a static greeting confined to Command Center and one deterministic Human Review summary derived from the current case, evidence and permitted actions. Personalization conveys no identity or authority. Saved decisions, unavailable proposal details and completed simulations remain distinct. No changes to contracts, routing, persistence or verification. See B13F-UI and T13F-UI.
+
+## WP13F corrective maintenance · 2026-12-29 ET · Option A
+
+Uma approved one read transaction per checkpoint or activity inspection. Pass the caller’s SQLite connection through A03 detail, ordered traces and versioned state so a pending writer can finish when the original reader exits. Public readers still own their transactions. Retain separate durable writes, DELETE journaling, time limits, polling, human review, explicit Resume and D42 isolation. Emit local, request-correlated phase timings and SQLite codes without exception text, SQL or case data. Preserve the first error if its failure receipt also fails. R05 remains open. See T13F-S.
+
 ## WP13F · Accepted local boundary · 2026-12-29 ET
 
 Uma accepted WP13D/E after WP13B/C. The four-screen client uses nine operations on one local synthetic worker. Keep D42 session isolation and readback after uncertain writes. F11, F13 and F22 close under H22–H24. Only an explicitly resumed, approved simulation supplies comparison and PDF. No submission or recovery credit.

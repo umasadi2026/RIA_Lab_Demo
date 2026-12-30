@@ -1,5 +1,9 @@
 """Versioned investigation snapshots. Each operation owns one short connection."""
+import json
+import os
 import sqlite3
+import sys
+from time import monotonic_ns
 from contextlib import closing, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -12,6 +16,7 @@ from pydantic import ValidationError
 from .contracts import InvestigationState
 
 _RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+_correlation = ContextVar('storage_correlation', default=None)
 _evaluation_root = ContextVar("evaluation_root", default=None)
 _SCHEMA = (
     """CREATE TABLE investigations (
@@ -70,8 +75,25 @@ class Investigation:
     active: bool
 
 
+def _diagnose(error, operation, mode, phase, started):
+    """Local only. Never log SQL, exception text, paths or application data."""
+    record = dict(event="storage_failure", correlation_id=str(_correlation.get() or uuid4()),
+                  operation=operation, mode=mode, phase=phase,
+                  elapsed_ms=(monotonic_ns() - started) // 1_000_000,
+                  sqlite_name=getattr(error, "sqlite_errorname", None),
+                  sqlite_code=getattr(error, "sqlite_errorcode", None))
+    try:
+        print(json.dumps(record), file=sys.stderr, flush=True)
+    except Exception:
+        try:
+            os.write(2, (json.dumps(dict(record, diagnostic_sink_failed=True)) + "\n").encode())
+        except Exception:
+            pass  # Neither sink may replace the storage exception or trigger a database write.
+
+
 @contextmanager
-def _transaction(*, initialize=False, write=False) -> Iterator[sqlite3.Connection]:
+def _transaction(*, initialize=False, write=False, operation="investigation") -> Iterator[sqlite3.Connection]:
+    phase, started = "open", monotonic_ns()
     root = _evaluation_root.get() or _RUNTIME
     path = root / "investigations.db"
     try:
@@ -85,8 +107,10 @@ def _transaction(*, initialize=False, write=False) -> Iterator[sqlite3.Connectio
         mode = "rwc" if initialize else "rw" if write else "ro"
         with closing(sqlite3.connect(path.as_uri() + "?mode=" + mode, uri=True)) as db:
             db.execute("PRAGMA foreign_keys = ON")
+            phase, started = "begin", monotonic_ns()
             db.execute("BEGIN IMMEDIATE" if write or initialize else "BEGIN")
             with db:
+                phase, started = "schema", monotonic_ns()
                 version = db.execute("PRAGMA user_version").fetchone()[0]
                 if version == 0 and initialize:
                     if db.execute("SELECT 1 FROM sqlite_schema LIMIT 1").fetchone():
@@ -102,8 +126,14 @@ def _transaction(*, initialize=False, write=False) -> Iterator[sqlite3.Connectio
                     )}
                     if not set(_SCHEMA).issubset(actual):
                         raise StorageError("Runtime schema mismatch")
+                phase, started = "body", monotonic_ns()
                 yield db
-    except (sqlite3.Error, OSError) as exc:
+                phase, started = "commit", monotonic_ns()
+            phase, started = "close", monotonic_ns()
+    except (sqlite3.Error, OSError, StorageError) as exc:
+        _diagnose(exc, operation, "write" if initialize or write else "read", phase, started)
+        if isinstance(exc, StorageError):
+            raise
         raise StorageError("Runtime database operation failed") from exc
 
 
@@ -220,10 +250,14 @@ def _snapshot(db, meta, version):
 def get_state(investigation_id: UUID, version: int | None = None) -> InvestigationState:
     with _transaction() as db:
         meta = _get(db, _key(investigation_id))
-        revision = meta.current_version if version is None else _positive(version)
-        if revision > meta.current_version:
-            raise NotFound("Revision not found")
-        return _snapshot(db, meta, revision)
+        return _state(db, meta, version)
+
+
+def _state(db, meta, version):
+    revision = meta.current_version if version is None else _positive(version)
+    if revision > meta.current_version:
+        raise NotFound("Revision not found")
+    return _snapshot(db, meta, revision)
 
 
 def save_state(investigation_id: UUID, state: InvestigationState, *,
@@ -240,7 +274,7 @@ def _saving_state(investigation_id, state, *, expected_version):
     _positive(expected_version)
     if state.investigation_id != investigation_id:
         raise ValueError("Investigation ID mismatch")
-    with _transaction(write=True) as db:
+    with _transaction(write=True, operation="snapshot_save") as db:
         meta = _get(db, key)
         if meta.current_version != expected_version:
             raise VersionConflict("Reload current state before retrying")

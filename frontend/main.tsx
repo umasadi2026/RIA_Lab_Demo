@@ -15,6 +15,7 @@ import {
   ArrowUpDown,
   RotateCcw,
 } from "lucide-react";
+import { AgentHub } from "./hub";
 import { Brand, Wave } from "./art";
 import { Button } from "./button";
 import {
@@ -319,10 +320,28 @@ function App() {
     }),
     [live, progress] = useState<Activity>();
   useEffect(() => sessionStorage.setItem("filters", JSON.stringify(f)), [f]);
+  const returnPosition = useRef<{
+    route: string;
+    y: number;
+    session: string;
+  } | null>(null);
+  useLayoutEffect(() => {
+    const saved = returnPosition.current;
+    if (
+      saved &&
+      route === saved.route &&
+      bundle &&
+      bundle.c.session_id === saved.session
+    ) {
+      window.scrollTo(0, saved.y);
+      returnPosition.current = null;
+    }
+  }, [route, bundle]);
   const epoch = useRef(0),
     lock = useRef(false),
     modal = useRef<HTMLDialogElement>(null);
   const [screen, id] = route.slice(1).split("/"),
+    hub = screen === "hub",
     c = bundle?.c,
     review = screen === "review" && !!c?.request_id;
   async function load(hash: string, note = "") {
@@ -330,6 +349,10 @@ function App() {
     const ticket = ++epoch.current;
     const key = hash.split("/")[1];
     go(hash);
+    if (hash === "#hub") {
+      say("");
+      return;
+    }
     list([]);
     show(undefined);
     say(note);
@@ -348,6 +371,7 @@ function App() {
       if (old && old !== session) {
         set(initial);
         sessionStorage.removeItem("y");
+        sessionStorage.removeItem("workflow");
         say(
           (note ? note + " " : "") +
             "Demo session changed. Previous selections cleared.",
@@ -432,6 +456,7 @@ function App() {
       list([]);
       set(initial);
       sessionStorage.removeItem("y");
+      sessionStorage.removeItem("workflow");
       history.replaceState(null, "", "#claims");
     }
     await load(location.hash, note);
@@ -450,20 +475,33 @@ function App() {
             ["claims", "Command Center"],
             ["case", "Investigation"],
             ["review", "Human Review"],
+            ["hub", "Agent Hub"],
           ].map(([k, l]) => (
             <a
               key={k}
               aria-current={
-                (review ? "review" : id ? "case" : "claims") === k
+                (hub ? "hub" : review ? "review" : id ? "case" : "claims") === k
                   ? "page"
                   : undefined
               }
+              onClick={() => {
+                if (k === "hub" && screen === "claims")
+                  sessionStorage.setItem("y", String(scrollY));
+                if (k === "hub" && id && c)
+                  returnPosition.current = {
+                    route,
+                    y: scrollY,
+                    session: c.session_id,
+                  };
+              }}
               href={
-                k === "claims"
-                  ? "#claims"
-                  : c && (k === "case" || c.request_id)
-                    ? "#" + k + "/" + id
-                    : undefined
+                k === "hub"
+                  ? "#hub"
+                  : k === "claims"
+                    ? "#claims"
+                    : c && (k === "case" || c.request_id)
+                      ? "#" + k + "/" + c.claim_id
+                      : undefined
               }
             >
               {l}
@@ -476,95 +514,118 @@ function App() {
       </header>
       <div className="banner">
         <Wave />
-        <h1>
-          {review
-            ? "Human Review"
-            : id
-              ? "Investigation Workbench"
-              : "Command Center"}
-        </h1>
-        {id ? (c ? c.patient_name + " · " + id : id) : "Your claims backlog"}
+        {hub ? (
+          <div className="greeting">
+            <h1>Agent Hub</h1>Meet the five agents that support your claims
+            investigations.
+          </div>
+        ) : id ? (
+          <>
+            <h1>{review ? "Human Review" : "Investigation Workbench"}</h1>
+            {c ? c.patient_name + " · " + id : id}
+          </>
+        ) : (
+          <div className="greeting">
+            <h3>Command Center</h3>
+            <h1>Welcome Uma</h1>
+            Review your backlog, investigate denials and prioritize claims that
+            need your attention.
+          </div>
+        )}
       </div>
       <main>
-        {message && (
-          <article role="alert">
-            <span>{message}</span>{" "}
-            <Button variant="quiet" onClick={() => load(location.hash)}>
-              Reload
-            </Button>
-          </article>
-        )}
-        {busy && busy !== "investigate" && (
-          <p role="status">Checking the saved session…</p>
-        )}
-        <fieldset disabled={!!busy}>
-          {(!rows.length || (id && !c)) && !message ? (
-            <article role="status">Loading saved information…</article>
-          ) : id && bundle && c ? (
-            <>
-              <article className="summary">
-                <div>
-                  <h3>Payer status</h3>
-                  <Status s={c.adjudication_status} />
-                </div>
-                <div>
-                  <h3>Expected reimbursement</h3>
-                  {money(c.expected_payment_cents)}
-                </div>
-                <div>
-                  <h3>Paid</h3>
-                  {money(c.paid_amount_cents)}
-                </div>
-                <div>
-                  <h3>Outstanding</h3>
-                  {money(c.outstanding_cents)}
-                </div>
+        {hub ? (
+          <AgentHub />
+        ) : (
+          <>
+            {message && (
+              <article role="alert">
+                <span>{message}</span>{" "}
+                <Button variant="quiet" onClick={() => load(location.hash)}>
+                  Reload
+                </Button>
               </article>
-              {review ? (
-                <Review key={c.investigation_id} {...bundle} write={write} />
-              ) : (
-                <Investigation
-                  key={id}
-                  {...bundle}
-                  write={write}
-                  busy={busy}
-                  live={live}
+            )}
+            {busy && busy !== "investigate" && (
+              <p role="status">Checking the saved session…</p>
+            )}
+            <fieldset disabled={!!busy}>
+              {(!rows.length || (id && !c)) && !message ? (
+                <article role="status">Loading saved information…</article>
+              ) : id && bundle && c ? (
+                <>
+                  <article className="summary">
+                    <div>
+                      <h3>Payer status</h3>
+                      <Status s={c.adjudication_status} />
+                    </div>
+                    <div>
+                      <h3>Expected reimbursement</h3>
+                      {money(c.expected_payment_cents)}
+                    </div>
+                    <div>
+                      <h3>Paid</h3>
+                      {money(c.paid_amount_cents)}
+                    </div>
+                    <div>
+                      <h3>Outstanding</h3>
+                      {money(c.outstanding_cents)}
+                    </div>
+                  </article>
+                  {review ? (
+                    <Review
+                      key={c.investigation_id}
+                      {...bundle}
+                      write={write}
+                    />
+                  ) : (
+                    <Investigation
+                      key={id}
+                      {...bundle}
+                      write={write}
+                      busy={busy}
+                    />
+                  )}
+                </>
+              ) : !id && rows.length ? (
+                <Queue
+                  rows={rows}
+                  f={f}
+                  set={set}
+                  reset={() => modal.current?.showModal()}
                 />
-              )}
-            </>
-          ) : !id && rows.length ? (
-            <Queue
-              rows={rows}
-              f={f}
-              set={set}
-              reset={() => modal.current?.showModal()}
-            />
-          ) : null}
-        </fieldset>
-        {id && (
-          <a className="back" href={review ? "#case/" + id : "#claims"}>
-            <ArrowLeft size={18} /> Back to{" "}
-            {review ? "investigation" : "claims"}
-          </a>
+              ) : null}
+            </fieldset>
+            {id && (
+              <a className="back" href={review ? "#case/" + id : "#claims"}>
+                <ArrowLeft size={18} /> Back to{" "}
+                {review ? "investigation" : "claims"}
+              </a>
+            )}
+            <dialog ref={modal}>
+              <h2>Reset Demo?</h2>
+              <p>
+                Start a clean session with the ten original claims. Earlier
+                investigations and decisions will stay in their previous
+                session.
+              </p>
+              <Button variant="quiet" onClick={() => modal.current?.close()}>
+                Cancel
+              </Button>{" "}
+              <Button
+                onClick={() => {
+                  modal.current?.close();
+                  write("reset", {
+                    session_id: rows[0].session_id,
+                    confirm: true,
+                  });
+                }}
+              >
+                Confirm reset
+              </Button>
+            </dialog>
+          </>
         )}
-        <dialog ref={modal}>
-          <h2>Reset Demo?</h2>
-          <p>
-            Start a clean session with the ten original claims. Earlier
-            investigations and decisions will stay in their previous session.
-          </p>
-          <Button variant="quiet" onClick={() => modal.current?.close()}>
-            Cancel
-          </Button>{" "}
-          <Button
-            onClick={() => {
-              modal.current?.close();
-              write("reset", { session_id: rows[0].session_id, confirm: true });
-            }}
-          >
-            Confirm reset
-          </Button>
-        </dialog>
       </main>
     </>
   );

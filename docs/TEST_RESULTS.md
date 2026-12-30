@@ -1,5 +1,35 @@
 # Test results
 
+## T13F-M · Maintenance acceptance · 2026-12-29 ET
+
+Retain T13F-S, UI, W, A and H below, including the failures. RIA-03 storage passed 8/8 (02380290-85f1-486a-8351-a1e23f237eb3), including 40/40 fresh Starts and eight synchronized overlaps. Genuine storage denial remains blocking. Earlier WP12 503 attribution remains unknown.
+
+Workflow and Hub initially passed 7/8 (93bc72eb-a20a-4e9b-9a27-d3d3295c2883). After 38 stale labels in 38 switches, targeted independent recheck 43cb5a41-21d9-4ec3-82ee-0735e01dd196 passed 60/60 openings and 9/9 browser groups. Group 6 plus seven retained passes gives 8/8. Final launch 3/3 after initial readiness and sandbox connection issues. Uma accepted this evidence without a new execution. Chrome focus events verified. Speech and other browsers remain untested.
+
+## T13F-H · Agent Hub focus order · 2026-12-29 ET
+
+RIA-03 reported 7/8 groups passing. Initial keyboard assertion failed for an undetermined reason, then nine groups passed. Two probes each found 19/19 switches stale at focus despite correct settled titles. Local harness first hit a mock line-ending parse error, then lost next-card focus before native close completed. After event synchronization the original build failed 24/24 switches while all 30 settled checks passed.
+
+Correction retest in two isolated Chrome sessions passed 60/60 first-focus and settled checks across all five profiles, including 48 switches, 10 same-card reopens, scrolling, dismissal and focus return. Nine browser groups including the original assertion and production build passed. Screen-reader speech untested. Independent disposition unchanged pending targeted recheck.
+
+## T13F-A · Agent Workflow and Agent Hub · 2026-12-29 ET
+
+First trials exposed a scroll probe that moved before activation, arrow overflow on step buttons, a JSX build error and missing A01 human-verification rationale. Retained each failure. Measured scroll at activation, moved arrows between steps, corrected JSX and distinguished human verification from dispatch. Final strict build, 19 grouping tests, 27 summary checks, 10 claims (43 steps), 5 profiles, 9 browser groups, 18 held-decision views, 2 unavailable controls and 5 history fault controls passed. No unexpected 503. No fresh A04 or model calls. Pending RIA-01 and owner review.
+
+## T13F-W · Held decision wording · 2026-12-29 ET
+
+RIA-01 found conflicting clarification text after escalation and evidence requests despite earlier passing summary tests. Preserved that history. After correction, 18/18 whole-screen checks passed across three decisions, three stages and two sizes. Saved IDs matched and holds persisted. Type check, production build, 27/27 summary checks and 9/9 Chrome groups passed. No test failures or skips. No independent verdict.
+
+## T13F-UI · Workbench refinements · 2026-12-29 ET
+
+Type check and production build passed. Initial nine browser groups and ten-claim walkthrough passed. After refining decision attribution and service wording, the final build passed 27 summary checks, all nine browser groups, ten claim paths and two simulated unavailable/incomplete controls. Saved decisions and outcomes survived refresh. Three prior failure scenarios returned 200 during list polling after two resets. No unexpected failures or skips. Captured both layouts and outcomes at 1440×900 and 1280×720. Reused T13F-S backend evidence after fingerprint checks. No independent UI verdict.
+
+## T13F-S · Scenario B storage maintenance · 2026-12-29 ET
+
+Three owner 503s remain recorded. Earlier isolated schedule yielded 43/64 successful starts and 21 failures with 23 busy commits. Option A repeat on fresh stores returned 64/64 HTTP 200 across 13 sessions including delayed Chrome polls, unrelated starts and eleven synchronized commits. All 64 histories matched one request and version, with no false final holds. Actual storage denial still blocks completion and can block its failure receipt. Both commit failures produced linked redacted diagnostics.
+
+Initial focused 5/6. The new negative test sent a JSON object and received 422 before reaching storage. Correct bodyless Start and expanded overlap matrix passed 10/10. Combined 527/527 distinct backend methods (517 prior plus 10 new, zero skips, 174.091 s), nine Chrome groups passed separately. No changed public contract, frozen inputs, UI, operational session or model usage. R05 remains open. Pending RIA-01 review.
+
 ## T13E / T13F — Independent browser PASS and owner acceptance · 2026-12-29 ET
 
 Uma accepted independent result b18ad01d-9b0e-4b32-8a13-6536e48c9009 after RIA-01 review. Separate evidence sets overlap. Backend 517 unique passing methods (533 executions), independent API 6/6, frontend implementation 9/9 and independent browser 8/8. Zero final failures or pending groups. WP13F reused matching evidence without rerunning it.

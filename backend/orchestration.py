@@ -114,7 +114,7 @@ def operation(iid, version, step):
     key = states._key(iid)
     clock = active_clock.get()
     began = clock[0] if clock is not None else monotonic_ns()
-    with states._transaction(write=True) as db:
+    with states._transaction(write=True, operation="workflow_start") as db:
         meta = states._get(db, key)
         require(meta.active and meta.current_version == states._positive(version), "stale operation")
         starts, ends, spent = _journal(db, key)
@@ -138,9 +138,13 @@ def operation(iid, version, step):
         require(remaining >= 1_000_000, "active time exhausted")
         yield finish, ends, remaining // 1_000_000
     except Exception as exc:
-        with states._transaction(write=True) as db:
-            _append(db, key, step, "failed", version, monotonic_ns() - began,
-                    {"error": type(exc).__name__})
+        try:
+            with states._transaction(write=True, operation="workflow_failure") as db:
+                _append(db, key, step, "failed", version, monotonic_ns() - began,
+                        {"error": type(exc).__name__})
+        except states.StorageError:
+            # Already diagnosed by the transaction. Keep the original failure and its cause.
+            exc.add_note("Workflow failure receipt could not be persisted.")
         raise
 
 

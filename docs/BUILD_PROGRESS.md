@@ -1,5 +1,29 @@
 # Build progress
 
+## B13F-M · Final maintenance closure · 2026-12-29 ET
+
+Uma accepted B13F-S, UI, W, A and H together after technical review and the independent rechecks in T13F-M. This closes the outstanding maintenance holds for shared reads and diagnostics, Welcome Uma, Investigation Summary, held-decision wording, selectable Agent Workflow and Step Inspector, and all five static Hub profiles with corrected focus order. Latest launch checks passed. One local commit authorized on main after c5b1533. RIA-01 checkpoint verification next. No restart, publication or WP14.
+
+## B13F-H · Agent Hub focus order · 2026-12-29 ET
+
+Uma authorized the targeted accessibility correction following RIA-03 group 6 failure. React now commits the selected profile before native dialog opening. Existing visual acceptance, Workflow results and review safeguards retained. T13F-H passed locally. Combined restart remains on hold for RIA-01, Uma and targeted independent recheck. WP14 paused.
+
+## B13F-A · Agent Workflow and Agent Hub · 2026-12-29 ET
+
+Uma approved Option A and the five static profiles. Implemented selectable saved steps, synchronized timeline and inspector, and a read-only Agent Hub. T13F-A covers isolated frontend regression. Earlier storage and wording corrections retained. Awaiting RIA-01 review and visual acceptance. No restart, checkpoint or WP14 authority.
+
+## B13F-W · Held decision wording · 2026-12-29 ET
+
+Uma authorized the RIA-01 wording correction only. Removed the generic clarification line from the held decision panel. Summary, recorded decision, explicit Resume, evidence restrictions and backend remain unchanged. T13F-W completed. Awaiting RIA-01 and visual acceptance. WP14 stays paused.
+
+## B13F-UI · Two approved refinements · 2026-12-29 ET
+
+Uma authorized the Command Center greeting and three-question Human Review summary. Implemented on the independently checked storage baseline with a separate build and isolated sessions. T13F-UI covers all ten claims. Existing acceptance and original incidents stand. Pending RIA-01 review and Uma’s visual acceptance. No restart, checkpoint or WP14 authority.
+
+## B13F-S · Scenario B maintenance · 2026-12-29 ET
+
+Three owner-reported HTTP 503s followed earlier acceptance. Reproductions implicated overlapping SQLite reads and commits. Implemented approved Option A and sanitized diagnostics on c5b1533. T13F-S records the 64-start repeat, denial controls and regression. The original failures and accepted boundaries stand. Await RIA-01 and Uma. WP14 remains paused.
+
 ## B13F — WP13 formally accepted · 2026-12-29 ET
 
 Uma accepted WP13D and WP13E after the RIA-01 review, following earlier WP13B/C acceptance. T13E records independent result b18ad01d-9b0e-4b32-8a13-6536e48c9009. F11 local human review and explicit resume, F13 synthetic workbench and F22 approved simulation preview/download closed under H22–H24. One local checkpoint authorized for RIA-01 verification. No publication or WP14 authority.
