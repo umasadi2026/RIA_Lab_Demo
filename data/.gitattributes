@@ -1,0 +1,10 @@
+# Frozen inputs must match the original SHA-256 values on every checkout.
+sources/healthcare_sources.db binary
+documents/DOC-001.pdf binary
+documents/DOC-002.pdf binary
+documents/DOC-003.pdf binary
+documents/DOC-004.pdf binary
+documents/DOC-005.pdf binary
+registries/business_rules.json -text
+registries/semantic_mappings.json -text
+registries/minimal_business_context.md -text

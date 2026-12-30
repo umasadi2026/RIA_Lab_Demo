@@ -1,5 +1,11 @@
 # Test results
 
+## Private sample portability · 2026-12-30
+
+All nine original hashes matched before and after staged export. Immutable SQLite integrity and foreign keys passed. The database contains six expected tables and 53 rows including five document references. Five one-page fictional PDFs had no attachments. Checks found no credential, contact or answer-key indicators. Only the named inputs are allowed. Git treated PDF structure as text on the first whitespace check. Explicit binary attributes resolved that without changing the files.
+
+In a disposable export, 41 source tests and six local workflow tests passed. The offline npm cache lacked Vite. The locked install and build then succeeded. The default test client received the expected local-only refusal (403). With the loopback address, the in-process demo served the landing page, three assets and all ten cases (eight unstarted, two suppressed). Used the existing Python environment matching 45 locked dependencies. No second physical machine, new model trial or production validation.
+
 ## T13F-M · Maintenance acceptance · 2026-12-29 ET
 
 Retain T13F-S, UI, W, A and H below, including the failures. RIA-03 storage passed 8/8 (02380290-85f1-486a-8351-a1e23f237eb3), including 40/40 fresh Starts and eight synchronized overlaps. Genuine storage denial remains blocking. Earlier WP12 503 attribution remains unknown.

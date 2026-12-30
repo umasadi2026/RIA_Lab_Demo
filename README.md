@@ -12,7 +12,27 @@ The frozen V1.0 synthetic set covers ten patients, encounters, claims and remitt
 
 Consult [Lessons learned](docs/LESSONS_LEARNED.md) when planning the next milestone. During routine documentation updates, append any new reusable lesson from a decision, failure or retest. No separate review or entry is needed when nothing new was learned.
 
-## Local setup through WP03
+## Run the synthetic demo on another Windows computer
+
+The private repository includes the nine frozen V1.0 inputs. The names, dates of birth, membership identifiers and payer letters are fictional. Keep the repository private. Never substitute real patient records. Each launch creates a new local session. Previous investigations, private evaluation material and credentials are intentionally excluded. No API key is required.
+
+Use Windows x64 with Python 3.14.11, Git for Windows, Xpdf 4.06 and Node.js with npm (tested toolchain Node 26.15.1 and npm 11.21.3). Sign in to GitHub with an account that can read the private repository. From the parent folder in PowerShell, run the following commands, stopping if any command fails.
+
+```powershell
+git clone https://github.com/umasadi2026/RIA_Lab_Demo.git
+Set-Location RIA_Lab_Demo
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r requirements-win-amd64-py314.lock
+New-Item -ItemType Directory -Force runtime | Out-Null
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe -B -c "from backend.agents.a05_runtime import _pins; _pins(); print('All nine source hashes verified')"
+.\.venv\Scripts\python.exe -B -m frontend.demo
+```
+
+Open [the local workbench](http://127.0.0.1:8130/) after the server starts. Expect eight unstarted and two already-paid cases. Press Ctrl+C in PowerShell to stop. Document-dependent cases may pause for human review. The demo does not run live AI extraction, send claims or make payments.
+
+## Environment and source checks
 
 Open PowerShell in the existing RIA_Lab_Demo root. Verify the local tools without activating the environment.
 
@@ -24,7 +44,7 @@ npm.cmd --version
 git --version
 ```
 
-For a fresh checkout, recreate the ignored environment with `python -m venv .venv` using Python 3.14.11. Empty directories may be absent from Git. Leave the tracked template blank. No credentials, dependency installation or application startup are needed at this stage.
+Leave the tracked environment template blank. The checks below help diagnose a missing PDF reader or a source mismatch.
 
 ### PDF runtime and tool checks
 
@@ -40,7 +60,7 @@ $reader
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests/unit -v
 ```
 
-The smoke tests also require the nine local files from the [WP02 manifest](docs/TEST_RESULTS.md#wp02-baseline). Verify the approved copies under data/sources, data/documents and data/registries. Git excludes them.
+The [original manifest](docs/TEST_RESULTS.md#wp02-baseline) lists the nine included files and their SHA-256 hashes. If a hash differs, stop and check a fresh clone. Do not edit or regenerate the sources.
 
 ## Planned stack
 

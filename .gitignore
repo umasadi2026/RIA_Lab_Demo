@@ -68,10 +68,19 @@ tests/private/
 *expected_outcomes*
 *expected_answers*
 
-# Source assets pending explicit review
-data/sources/
-data/documents/
-data/registries/
+# Keep new source material local. Only the reviewed synthetic V1.0 files ship.
+/data/sources/*
+/data/documents/*
+/data/registries/*
+!/data/sources/healthcare_sources.db
+!/data/documents/DOC-001.pdf
+!/data/documents/DOC-002.pdf
+!/data/documents/DOC-003.pdf
+!/data/documents/DOC-004.pdf
+!/data/documents/DOC-005.pdf
+!/data/registries/business_rules.json
+!/data/registries/semantic_mappings.json
+!/data/registries/minimal_business_context.md
 scenario_master.*
 validation_results.*
 *.zip

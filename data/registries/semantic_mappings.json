@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "scope": "synthetic POC; no automated discovery or enterprise ontology",
+  "source_database": "structured/healthcare_sources.db",
+  "document_path_base": "runtime",
+  "currency": "USD",
+  "amount_unit": "integer cents",
+  "tables": {
+    "patients": {
+      "source": "Patient Registration",
+      "grain": "One per patient",
+      "primary_key": "patient_id"
+    },
+    "encounters": {
+      "source": "EHR",
+      "grain": "One per MRI encounter",
+      "primary_key": "encounter_id"
+    },
+    "claims": {
+      "source": "Billing / RCM",
+      "grain": "One per original single-line claim",
+      "primary_key": "claim_id"
+    },
+    "remittances": {
+      "source": "Payer Remittance",
+      "grain": "One per initial adjudication",
+      "primary_key": "remittance_id"
+    },
+    "authorizations": {
+      "source": "Prior Authorization",
+      "grain": "One per source authorization record",
+      "primary_key": "auth_record_id"
+    },
+    "document_index": {
+      "source": "Document Repository",
+      "grain": "One per PDF",
+      "primary_key": "document_id"
+    }
+  },
+  "relationships": [
+    {
+      "id": "REL01",
+      "from": "patients.patient_id",
+      "to": "encounters.patient_id",
+      "type": "direct",
+      "cardinality": "1:1 in fixture"
+    },
+    {
+      "id": "REL02",
+      "from": "encounters.encounter_id",
+      "to": "claims.encounter_id",
+      "type": "direct",
+      "cardinality": "1:1 in fixture"
+    },
+    {
+      "id": "REL03",
+      "from": "claims.claim_id",
+      "to": "remittances.claim_id",
+      "type": "direct",
+      "cardinality": "1:1 in fixture"
+    },
+    {
+      "id": "REL04",
+      "from": "patients",
+      "to": "authorizations",
+      "type": "candidate",
+      "match_fields": [
+        "payer_id",
+        "member_id"
+      ],
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "REL05",
+      "from": "patients",
+      "to": "document_index",
+      "type": "candidate",
+      "match_fields": [
+        "payer_id",
+        "member_id"
+      ],
+      "filter": {
+        "document_type": "PAYER_CORRESPONDENCE"
+      },
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "REL06",
+      "from": "claim context",
+      "to": "authorization evidence",
+      "type": "validated_candidate",
+      "required_equal": [
+        "member_id",
+        "payer_id",
+        "plan_id",
+        "procedure_code",
+        "facility_id"
+      ],
+      "claim_plan_source": "patients.plan_id via encounter",
+      "date_condition": "effective_start_date <= claims.service_date <= effective_end_date",
+      "required_status": "APPROVED",
+      "conflict_policy": "unresolved conflict blocks acceptance; missing fields are unknown"
+    },
+    {
+      "id": "REL07",
+      "from": "document_index.document_id",
+      "to": "PDF page",
+      "type": "provenance",
+      "path_column": "file_path",
+      "page_base": 1,
+      "required_extraction_fields": [
+        "authorization_id",
+        "member_id",
+        "payer_id",
+        "plan_id",
+        "procedure_code",
+        "facility_id",
+        "effective_start_date",
+        "effective_end_date",
+        "authorization_status"
+      ]
+    },
+    {
+      "id": "REL08",
+      "from": "payer context",
+      "to": "document_index",
+      "type": "policy",
+      "match_fields": [
+        "payer_id"
+      ],
+      "filter": {
+        "document_type": "PAYER_POLICY",
+        "member_id": null
+      }
+    }
+  ],
+  "null_semantics": "NULL means absent/unknown, never zero or evidence of no approval",
+  "source_integrity": "never edit source rows; return candidate evidence and source primary key or PDF document_id/page/excerpt"
+}

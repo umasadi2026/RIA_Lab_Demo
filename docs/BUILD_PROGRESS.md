@@ -1,5 +1,9 @@
 # Build progress
 
+## Private demo portability · 2026-12-30
+
+Uma authorized private GitHub inclusion of the reviewed synthetic sample. The nine original files are individually allowed with byte-preserving Git attributes. See the README for Windows setup and the portability checks in TEST_RESULTS.md. Historical runtime stores, additional source material, credentials and private evaluation answers remain excluded. No change to demonstration limits or approval gates. WP14 remains paused.
+
 ## B13F-M · Final maintenance closure · 2026-12-29 ET
 
 Uma accepted B13F-S, UI, W, A and H together after technical review and the independent rechecks in T13F-M. This closes the outstanding maintenance holds for shared reads and diagnostics, Welcome Uma, Investigation Summary, held-decision wording, selectable Agent Workflow and Step Inspector, and all five static Hub profiles with corrected focus order. Latest launch checks passed. One local commit authorized on main after c5b1533. RIA-01 checkpoint verification next. No restart, publication or WP14.

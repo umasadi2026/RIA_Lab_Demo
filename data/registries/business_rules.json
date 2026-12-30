@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "policy_id": "POL-001",
+  "synthetic_only": true,
+  "min_exposure_cents": 50000,
+  "currency": "USD",
+  "exposure_formula": "max(0, expected_payment_cents - paid_amount_cents)",
+  "policy_document_id": "DOC-005",
+  "rules": [
+    {
+      "id": "BR01",
+      "name": "Authorization-related denial",
+      "condition": "Remittance adjudication_status=DENIED and denial_category=AUTHORIZATION",
+      "action": "Consider investigation"
+    },
+    {
+      "id": "BR02",
+      "name": "Exposure threshold",
+      "condition": "max(0, expected_payment_cents - paid_amount_cents) >= 50000",
+      "action": "Qualify for investigation if other gates pass"
+    },
+    {
+      "id": "BR03",
+      "name": "No duplicate or paid investigation",
+      "condition": "Paid remittance or existing active investigation for claim",
+      "action": "Suppress new investigation"
+    },
+    {
+      "id": "BR04",
+      "name": "Validate applicable approval",
+      "condition": "Compare member, payer, plan, procedure, facility; service date within inclusive validity; APPROVED; no unresolved conflicting evidence",
+      "action": "Candidate supporting evidence, not a payment guarantee"
+    },
+    {
+      "id": "BR05",
+      "name": "Search alternative evidence",
+      "condition": "No structured match, incomplete evidence, or relevant indexed patient correspondence exists",
+      "action": "Retrieve relevant correspondence; review possible conflicts even when a structured approval exists"
+    },
+    {
+      "id": "BR06",
+      "name": "Conflicting evidence",
+      "condition": "Statuses or applicability materially conflict and no trustworthy resolution",
+      "action": "Escalate for human clarification; never choose favorable evidence arbitrarily"
+    },
+    {
+      "id": "BR07",
+      "name": "Permitted correction",
+      "condition": "Validated applicable approval and NULL authorization_reference, fictional policy POL-001 applies",
+      "action": "Recommend mock corrected claim with authorization reference and evidence; no external submit"
+    },
+    {
+      "id": "BR08",
+      "name": "Insufficient evidence",
+      "condition": "Missing, ambiguous, unvalidated or contradictory material field remains",
+      "action": "Request human clarification"
+    },
+    {
+      "id": "BR09",
+      "name": "Approval gate",
+      "condition": "Any proposed claim correction or downstream financial action",
+      "action": "Pause until human approves; mock preparation only"
+    }
+  ],
+  "human_approval_required_for_mock_correction": true
+}
