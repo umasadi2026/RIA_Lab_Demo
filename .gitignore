@@ -89,6 +89,11 @@ validation_results.*
 /docs/**/*.docx
 /docs/**/*.doc
 
+# Approved project reports only
+!/docs/project reports/SemantiQ_01_Project_Overview_V2.1.docx
+!/docs/project reports/SemantiQ_02_AI_Capability_Assessment_V2.1.docx
+!/docs/project reports/SemantiQ_03_Agentic_System_Design_V2.2.docx
+
 # Operating system
 .DS_Store
 Thumbs.db
