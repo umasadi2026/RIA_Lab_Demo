@@ -2,6 +2,14 @@
 
 SemantiQ Weave’s standalone proof of concept helps revenue cycle analysts investigate MRI claims denied for authorization reasons. It will link claims to original evidence, quantify potential exposure and recommend a next step for human review.
 
+## Explore the demo
+
+- [Watch the narrated demo](https://raw.githubusercontent.com/umasadi2026/RIA_Lab_Demo/main/docs/project%20reports/SemantiQ_07_Claims_Demo_Narrated_V1.5.mp4) (MP4, 3 min 27 sec) — Follow a denied claim from investigation through human review.
+- [Read the final project report](docs/project%20reports/SemantiQ_10_Project_Report_V1.0.pdf) (PDF, 9 pages) — Explore the synthetic data, agent workflow, development decisions and test results.
+- [View the sample corrected claim](docs/project%20reports/SemantiQ_08_CLM-001_Simulated_Correction.pdf) (PDF, 1 page) — Compare the original claim with the simulated correction. Nothing was submitted to a payer.
+
+## Business question
+
 The business question is whether selective AI improves evidence completeness, accuracy or analyst effort enough to justify its cost. Compare manual review, fixed automation, automation with document extraction and coordinated agents on identical inputs. Exposure does not establish collections or ROI.
 
 ## Scope
@@ -14,9 +22,9 @@ Consult [Lessons learned](docs/LESSONS_LEARNED.md) when planning the next milest
 
 ## Run the synthetic demo on another Windows computer
 
-The private repository includes the nine frozen V1.0 inputs. The names, dates of birth, membership identifiers and payer letters are fictional. Keep the repository private. Never substitute real patient records. Each launch creates a new local session. Previous investigations, private evaluation material and credentials are intentionally excluded. No API key is required.
+The repository includes the nine frozen V1.0 inputs. The names, dates of birth, membership identifiers and payer letters are fictional. Never substitute real patient records. Each launch creates a new local session. Previous investigations, private evaluation material and credentials are intentionally excluded. No API key is required.
 
-Use Windows x64 with Python 3.14.11, Git for Windows, Xpdf 4.06 and Node.js with npm (tested toolchain Node 26.15.1 and npm 11.21.3). Sign in to GitHub with an account that can read the private repository. From the parent folder in PowerShell, run the following commands, stopping if any command fails.
+Use Windows x64 with Python 3.14.11, Git for Windows, Xpdf 4.06 and Node.js with npm (tested toolchain Node 26.15.1 and npm 11.21.3). From the parent folder in PowerShell, run the following commands, stopping if any command fails.
 
 ```powershell
 git clone https://github.com/umasadi2026/RIA_Lab_Demo.git
